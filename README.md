@@ -45,7 +45,7 @@ Try all our product features in a pre-configured playground environment
 
 <summary><strong>Local Deployment (Docker)</strong></summary>
 
-[Set up Docker Locally →](setup-hyperswitch-locally/run-hyperswitch.md)\
+[Set up Docker Locally →](https://docs.hyperswitch.io/self-hosting/want-to-explore/readme-1/unified-local-setup-using-docker)\
 Perfect for developers who want local control and flexibility.
 
 </details>
@@ -54,7 +54,7 @@ Perfect for developers who want local control and flexibility.
 
 <summary><strong>Local Deployment (Helm charts)</strong></summary>
 
-[Set up Docker Locally →](setup-hyperswitch-locally/run-hyperswitch.md)\
+[Set up Helm Charts Locally →](https://docs.hyperswitch.io/self-hosting/want-to-explore/readme/deploy-on-local-using-helm-charts-and-minikube)\
 Perfect for architects and infrastructure teams who want view all available components.
 
 </details>
