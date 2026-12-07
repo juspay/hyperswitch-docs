@@ -54,7 +54,7 @@ Perfect for developers who want local control and flexibility.
 
 <summary><strong>Local Deployment (Helm charts)</strong></summary>
 
-[Set up Docker Locally →](setup-hyperswitch-locally/run-hyperswitch.md)\
+[Set up Helm Charts Locally →](https://docs.hyperswitch.io/self-hosting/hyperswitch-open-source/deploy-on-kubernetes-using-helm/deploy-on-local-using-helm-charts-and-minikube)\
 Perfect for architects and infrastructure teams who want view all available components.
 
 </details>
