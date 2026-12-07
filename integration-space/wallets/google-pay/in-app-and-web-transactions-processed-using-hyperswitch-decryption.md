@@ -20,6 +20,10 @@ There are few prerequisites that need to be fulfilled before integrating Google 
 
 ## **Configuring Google Pay on Hyperswitch**
 
+{% hint style="info" %}
+To let Hyperswitch generate and hold the Google Pay DIRECT key pair instead, see [Managed Apple Pay Certificates and Google Pay Keys](../managed-apple-pay-certificates-and-google-pay-keys.md).
+{% endhint %}
+
 To configure Google Pay on Hyperswitch follow the steps given below -
 
 1. Login to [Hyperswitch dashboard](https://app.hyperswitch.io/)

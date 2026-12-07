@@ -138,6 +138,7 @@
 * [Google Pay](wallets/google-pay/README.md)
   * [In-App and Web Transactions Processed Using Hyperswitch Decryption](wallets/google-pay/in-app-and-web-transactions-processed-using-hyperswitch-decryption.md)
   * [In-App and Web Transactions Processed Using PSP Decryption](wallets/google-pay/in-app-and-web-transactions-processed-using-psp-decryption.md)
+* [Managed Apple Pay Certificates and Google Pay Keys](wallets/managed-apple-pay-certificates-and-google-pay-keys.md)
 * [PayPal](wallets/paypal.md)
 * [Samsung Pay](wallets/samsung-pay.md)
 

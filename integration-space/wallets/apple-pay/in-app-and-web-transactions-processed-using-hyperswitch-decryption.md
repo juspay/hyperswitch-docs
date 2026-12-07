@@ -107,6 +107,10 @@ base64 -i certificate_sandbox.key
 
 #### **Creating Apple Pay Payment Processing Certificate**
 
+{% hint style="info" %}
+Hyperswitch can generate the payment processing key and CSR for you, so you never handle the private key. See [Managed Apple Pay Certificates and Google Pay Keys](../managed-apple-pay-certificates-and-google-pay-keys.md).
+{% endhint %}
+
 <figure><img src="../../.gitbook/assets/payment_processing_details_at_hyperswitch.png" alt=""><figcaption></figcaption></figure>
 
 You can create an Apple Payment Processing Certificate and Payment Processing Key by following the steps mentioned below
