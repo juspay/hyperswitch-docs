@@ -121,7 +121,7 @@ Best practices include:
 
 * Horizontal scaling
 * Load balancing
-* Health checks
+* Health checks (self-hosted deployments)
 * Observability and alerting
 
 See:
