@@ -214,6 +214,7 @@ Pass the CVC token returned by `tokenize()` (section 2.4) in `payment_method_dat
 ```json
 {
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_token": "token_...",
   "payment_method_data": {
     "card_token": {

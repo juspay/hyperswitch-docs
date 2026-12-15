@@ -172,6 +172,7 @@ curl -X POST "https://sandbox.hyperswitch.io/payments/{payment_id}/confirm" \
   -d '{
     "client_secret": "<client_secret>",
     "payment_method": "card",
+    "payment_method_type": "credit",
     "payment_method_data": {
       "card": {
         "card_number": "4242424242424242",
@@ -196,6 +197,7 @@ curl -X POST "https://sandbox.hyperswitch.io/payments/{payment_id}/confirm" \
   -H "Content-Type: application/json" \
   -d '{
     "payment_method": "card",
+    "payment_method_type": "credit",
     "payment_token": "<payment_token>",
     "payment_method_data": {
       "card_token": {

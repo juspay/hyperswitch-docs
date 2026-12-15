@@ -1835,16 +1835,22 @@ Create the initial payment with `setup_future_usage`:
 * `on_session`: for future customer-present payments
 * `off_session`: for merchant-initiated payments
 
-Include `customer_acceptance` in the request. The response returns a `payment_method_id` to store for future transactions.
+Include `customer_id` and `customer_acceptance` in the request. Without consent, the payment can succeed without saving the card. Check for `payment_method_id` in the response or retrieve the payment with `GET /payments/{payment_id}` after confirmation.
 
 **MIT (subsequent payments)**
 
+Send a new `POST /payments` request with the same customer ID and the saved card's `payment_method_id`.
+
 ```json
 {
+  "amount": 10000,
+  "currency": "USD",
+  "confirm": true,
+  "customer_id": "cus_123",
   "off_session": true,
   "recurring_details": {
     "type": "payment_method_id",
-    "data": "pm_lmTnIO5EdCiiMgRPrV9x"
+    "data": "pm_..."
   }
 }
 ```

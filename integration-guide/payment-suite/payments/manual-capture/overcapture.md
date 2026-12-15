@@ -67,6 +67,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
   "capture_method": "manual",
   "enable_overcapture": true,
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_method_data": {
     "card": {
       "card_number": "4242424242424242",
@@ -105,7 +106,7 @@ Two fields, and they do not mean the same thing.
   "is_overcapture_enabled": true,
   "capture_method": "manual",
   "payment_method": "card",
-  "payment_method_type": "debit",
+  "payment_method_type": "credit",
   "created": "2025-09-24T11:29:55.629Z",
   "expires_on": "2025-09-24T11:44:55.629Z"
 }

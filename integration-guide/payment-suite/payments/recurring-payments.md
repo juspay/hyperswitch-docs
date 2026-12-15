@@ -20,30 +20,74 @@ When setting up subscription there are two distinct implementation flows. The co
 
 **Required API Configuration**
 
-Include below parameter and values while calling the [payments](https://api-reference.hyperswitch.io/v1/payments/payments--create) API.
+Use these settings in [Payments – Create](https://api-reference.hyperswitch.io/v1/payments/payments--create).
 
 | Parameter            | Value                  |
 | -------------------- | ---------------------- |
-| `amount`             | >0 (Greater than zero) |
+| `amount`             | Greater than zero |
 | `setup_future_usage` | `off_session`          |
+| `customer_acceptance` | The customer's consent to save the card |
+| `customer_id` | The customer who owns the card |
+| `payment_method_type` | `credit` or `debit` |
 
-**Run-Ready API Example (CIT with Charge)**
+**Charge $100 and save the card**
 
-```json
+For USD, specify the amount in cents. `10000` is $100. Use `setup_future_usage: off_session` for later merchant-initiated charges. Use `on_session` for a future checkout with the customer present. Send the card type and the customer's actual consent details in the first `POST /payments` request.
+
+Leave out `payment_type` when charging the customer. On Checkout.com and Stripe, a successful `setup_mandate` request does not collect money, even if you specify a positive amount.
+
+```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
-    "amount": 6540,
+    "amount": 10000,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
-    "setup_future_usage":"off_session", 
-    "customer_id": "customer123",
-    "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "confirm": true,
+    "customer_id": "cus_123",
+    "setup_future_usage": "off_session",
+    "customer_acceptance": {
+        "acceptance_type": "online",
+        "accepted_at": "2026-12-11T10:00:00Z",
+        "online": { "ip_address": "127.0.0.1", "user_agent": "Mozilla/5.0" }
+    },
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_method_data": {
+        "card": {
+            "card_number": "4242424242424242",
+            "card_exp_month": "10",
+            "card_exp_year": "30",
+            "card_holder_name": "Jo Doe",
+            "card_cvc": "123"
+        }
+    }
 }'
 ```
+
+**Charge the saved card later**
+
+Check the first response for `"status": "succeeded"`, `"setup_future_usage": "off_session"` and a `payment_method_id`. If the ID is missing, retrieve the payment with `GET /payments/{payment_id}` to check whether the card was saved. If you requested `off_session` but the response shows `on_session`, check whether you sent `payment_method_type`. Without the card type, the first charge can succeed but the next charge can fail with `400` `IR_39`.
+
+Replace `pm_...` below with the ID from a payment that returned `off_session`. Send a new `POST /payments` request with the same `customer_id` and `off_session: true`. Use `recurring_details.data` for the ID. A top-level `payment_method_id` is rejected.
+
+```bash
+curl --location 'https://sandbox.hyperswitch.io/payments' \
+--header 'Content-Type: application/json' \
+--header 'api-key: <enter your Hyperswitch API key here>' \
+--data-raw '{
+    "amount": 10000,
+    "currency": "USD",
+    "confirm": true,
+    "customer_id": "cus_123",
+    "off_session": true,
+    "recurring_details": { "type": "payment_method_id", "data": "pm_..." }
+}'
+```
+
+For a $0 setup, change the first request to use `"amount": 0` and `"payment_type": "setup_mandate"`. The later charge stays the same.
+
+If you have a network transaction ID from another processor, send `"off_session": true`, `"payment_method": "card"` and the card's `payment_method_type`. Use `network_transaction_id_and_card_details` as the `recurring_details.type`. Put `network_transaction_id`, `card_number`, `card_exp_month` and `card_exp_year` directly in `recurring_details.data`.
 
 #### 2. Zero Dollar Authorization (Mandate-Only Setup)
 
@@ -51,37 +95,50 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 
 **Required API Configuration**
 
-Pass below parameters while calling payments API for [Zero Dollar Auth](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/zero-amount-authorization-1)
+Use these settings for [zero dollar authorization](authorizations/zero-amount-authorization-1.md).
 
-| Parameter            | Value          |
-| -------------------- | -------------- |
-| `setup_future_usage` | `off_session`  |
-| `amount`             | `0`            |
-| `payment_type`       | `payment_type` |
+| Parameter             | Value                                  |
+| --------------------- | -------------------------------------- |
+| `setup_future_usage`  | `off_session`                          |
+| `amount`              | `0`                                    |
+| `payment_type`        | `setup_mandate`                        |
+| `customer_acceptance` | The customer's consent to save the card |
+| `customer_id` | The customer who owns the card |
+| `payment_method_type` | `credit` or `debit` |
 
-**Run-Ready API Example (Zero Auth Mandate)**
+**Set up a card without a charge**
 
-```json
-curl --location 'http://sandbox.hyperswitch.io/payments' \
+```bash
+curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
-"amount": 0,
-"currency": "USD",
-"confirm": false,
-"customer_id": "zero_auth_test_customer",
-"email": "m.arjunkarthik@gmail.com",
-"name": "John Doe",
-"phone": "999999999",
-"phone_country_code": "+1",
-"description": "Its my first payment request",
-"profile_id": <enter the relevant profile id>,
-"setup_future_usage": "off_session"
+    "amount": 0,
+    "payment_type": "setup_mandate",
+    "currency": "USD",
+    "confirm": true,
+    "customer_id": "cus_123",
+    "setup_future_usage": "off_session",
+    "customer_acceptance": {
+        "acceptance_type": "online",
+        "accepted_at": "2026-12-11T10:00:00Z",
+        "online": { "ip_address": "127.0.0.1", "user_agent": "Mozilla/5.0" }
+    },
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_method_data": {
+        "card": {
+            "card_number": "4242424242424242",
+            "card_exp_month": "10",
+            "card_exp_year": "30",
+            "card_holder_name": "Jo Doe",
+            "card_cvc": "123"
+        }
+    }
 }'
 ```
 
-Once the CIT is successful, Hyperswitch returns a `payment_method_id` . This `payment_method_id` can be used by the merchant for all subsequent MIT recurring payments. Hyperswitch also returns the `network_transaction_id` (NTID) in its response to allow PCI compliant merchants to direct pass card + NTID for processing MIT recurring payments
+Use the returned `payment_method_id` for the later charge shown above. If the processor returns a `network_transaction_id` (NTID), PCI-compliant merchants can also submit the card and NTID together for subsequent payments.
 
 The `payment_method_id` serves as a unique identifier mapped to a specific combination of a Customer ID and a unique Payment Instrument (e.g., a specific credit card, digital wallet, or bank account). A single customer can have multiple payment methods, each assigned a distinct ID. However, the same payment instrument used by the same customer will always resolve to the same `payment_method_id`. This uniqueness applies across all payment types, including cards, wallets, and bank details.
 
@@ -98,22 +155,21 @@ Internally the payment\_method\_id is mapped to a bunch of credentials - PSP tok
 
 ### Customer Consent Capture (Mandate Compliance)
 
-If you are not using Hyperswitch SDK, then `customer_acceptance` (customer's consent)is required along with the other parameters [confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request to store the card.
+When saving a card from your server, send `customer_acceptance` with `setup_future_usage` in the [create](https://api-reference.hyperswitch.io/v1/payments/payments--create) or [confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request. Without consent, the payment can succeed without saving the card.
 
-```bash
-"customer_acceptance": {
+```json
+{
+    "customer_acceptance": {
         "acceptance_type": "online",
-        "accepted_at": "1963-05-03T04:07:52.723Z",
-        "online": {
-            "ip_address": "in sit",
-            "user_agent": "amet irure esse"
-        }
+        "accepted_at": "2026-12-11T10:00:00Z",
+        "online": { "ip_address": "127.0.0.1", "user_agent": "Mozilla/5.0" }
     }
+}
 ```
 
-If you are using the Hyperswitch SDK, the `customer_acceptance` is sent in the [confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request on the basis of customer clicking the save card radio button
+When the customer chooses to save the card, check that the SDK sends `customer_acceptance` in the [confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request.
 
-**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/customization#id-6.-handle-saved-payment-methods) property during SDK integration
+**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](../../payment-experience/pay-then-vault/web/customization.md) property during SDK integration
 
 ***
 
@@ -136,13 +192,13 @@ Submit a processor-issued token that represents the previously authorized paymen
 Provide the original network transaction identifier along with the associated primary card data required for authorization.
 
 {% hint style="info" %}
-⚠️ **PSP Configuration Required**
+⚠️ **Stripe configuration**
 
-This feature is not enabled by default and must be explicitly enabled by PSP.
+When using Stripe, check whether your account supports the MIT exemption.
 
 You may receive errors such as `Received unknown parameter: payment_method_options[card][mit_exemption]`, follow the steps below to request activation.
 
-Email the PSP Support requesting:
+Contact Stripe support to request the following.
 
 * Access to the `mit_exemption` parameter for MIT (Merchant Initiated Transaction) payments
 * Ability to pass `network_transaction_id` in the parameter: `payment_method_options[card][mit_exemption][network_transaction_id]`
@@ -204,16 +260,16 @@ flowchart TD
 To start routing MIT payments across all supported connectors in addition to the connector through which the recurring payment was set up, use the below API to enable it for a business profile
 
 ```bash
-curl --location 'http://sandbox.hyperswitch.io/account/:merchant_id/business_profile/:profile_id/toggle_connector_agnostic_mit' \
+curl --location 'https://sandbox.hyperswitch.io/account/<merchant_id>/business_profile/<profile_id>/toggle_connector_agnostic_mit' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'api-key: api_key' \
+--header 'api-key: <enter your Hyperswitch API key here>' \
 --data '{
     "enabled": true
 }'
 ```
 
-All the payment methods saved with `setup_future_usage : off_session` after enabling this feature would now be eligible to be routed across the list of supported connectors during the subsequent MIT payments
+For example, a card saved with Checkout.com can be charged through Authorize.net. For this flow, enable connector-agnostic MIT on the profile, save the card with `setup_future_usage: off_session` and ensure a network transaction ID is stored. The destination connector must support network transaction IDs and be enabled for them in your deployment.
 
 ***
 

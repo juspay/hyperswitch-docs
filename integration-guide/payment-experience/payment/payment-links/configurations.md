@@ -227,8 +227,8 @@ Refer to API reference for updating business profile [here](https://api-referenc
 ```
 curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE_ID}}' \
     --header 'Content-Type: application/json' \
-    --header 'api-key: {{ADMIN_API_KEY}}' \
-    '{
+    --header 'api-key: {{API_KEY}}' \
+    --data '{
         "payment_link_config": {
             "theme": "#4E6ADD",
             "logo": "https://hyperswitch.io/favicon.ico",

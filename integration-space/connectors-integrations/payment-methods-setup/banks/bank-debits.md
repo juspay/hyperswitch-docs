@@ -41,6 +41,8 @@ US based Bank Debit payment method that is extensively used for recurring paymen
 
 Since ACH Direct Debit is a delayed notification payment method, it can take up to 4 business days for the payment status to be updated.
 
+For an initial Stripe ACH debit with a mandate, include `customer_id`, `setup_future_usage: off_session` and `mandate_data` with the customer's acceptance. Set `payment_method_type` to `ach` and omit `bank_name`. The bank name field does not accept `ACH`. See the [mandate example](#mandate-lifecycle).
+
 ### SEPA
 
 SEPA allows direct bank debits payment for EUR denominated bank accounts in the SEPA region (list of countries). The customer accepts a mandate that authorizes the merchant to debit the account.
@@ -80,40 +82,54 @@ Settlement is delayed because bank debit rails (ACH, SEPA, BACS, BECS) operate o
 
 ### Mandate Lifecycle
 
-Bank debits in Hyperswitch are mandate-first: every bank debit — including a one-time debit — requires a mandate to be established before funds can be pulled.
+The following example sets up a mandate for recurring Stripe ACH debits.
 
 **Step 1 — Create mandate (CIT)**
 
-Send `setup_future_usage: off_session` on the initial payment. The customer completes bank account authorization (form + consent checkbox, or Open Banking AIS account linking). A `mandate_id` is returned on success.
+Send `POST /payments` with the customer's ID and actual consent details. If the status is `requires_customer_action`, have the customer complete the authorization before using the mandate.
 
 ```json
 {
+  "amount": 6540,
+  "currency": "USD",
+  "confirm": true,
+  "customer_id": "cus_xyz",
+  "payment_type": "new_mandate",
   "payment_method": "bank_debit",
+  "payment_method_type": "ach",
   "payment_method_data": {
     "bank_debit": {
       "ach_bank_debit": {
         "account_number": "000123456789",
         "routing_number": "110000000",
-        "card_holder_name": "John Doe",
-        "bank_account_holder_name": "John Doe",
-        "bank_name": "ACH",
-        "bank_type": "Checking",
-        "bank_holder_type": "Personal"
+        "bank_account_holder_name": "Test Account"
       }
     }
   },
+  "billing": {
+    "address": { "country": "US", "first_name": "Test", "last_name": "Account" },
+    "email": "test@example.com"
+  },
   "setup_future_usage": "off_session",
-  "customer_id": "cus_xyz"
+  "mandate_data": {
+    "customer_acceptance": {
+      "acceptance_type": "online",
+      "accepted_at": "2026-12-11T10:00:00Z",
+      "online": { "ip_address": "127.0.0.1", "user_agent": "Mozilla/5.0" }
+    },
+    "mandate_type": { "multi_use": { "amount": 8000, "currency": "USD" } }
+  }
 }
 ```
 
 **Step 2 — Subsequent debits (MIT)**
 
-Use the returned `mandate_id` for all future charges. The customer is not involved.
+For a later charge without the customer present, send `POST /payments` with the same customer ID. Replace `man_xyz` with the ID of the active mandate.
 
 ```json
 {
-  "mandate_id": "man_xyz",
+  "recurring_details": { "type": "mandate_id", "data": "man_xyz" },
+  "confirm": true,
   "off_session": true,
   "customer_id": "cus_xyz",
   "amount": 5000,

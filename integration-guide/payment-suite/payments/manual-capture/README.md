@@ -114,12 +114,12 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 --header 'api-key: <api key>' \
 --data '{
     "payment_method": "card",
-    "client_secret": "<client_secret_of_the_original_payment>",
+    "payment_method_type": "credit",
     "payment_method_data": {
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "123"
         }
@@ -129,7 +129,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 
 #### Step 3. Capture
 
-Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). Omit `amount_to_capture` and the whole of `amount_capturable` is captured. Pass it to capture less.
+Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). For `manual`, omit `amount_to_capture` and the whole of `amount_capturable` is captured. Pass it to capture less.
 
 **Sample curl:**
 
@@ -140,7 +140,6 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>/capture' \
 --header 'api-key: <api key>' \
 --data '{
     "amount_to_capture": 6540,
-    "statement_descriptor_name": "Joseph",
     "statement_descriptor_suffix": "JS"
 }'
 ```
@@ -155,9 +154,13 @@ This is the part that decides whether you lose the remainder, and `capture_metho
 
 **`manual`.** One capture, and the payment lands in a terminal state. Capture the full amount and the payment is `succeeded`. Capture less and the payment is `partially_captured`, `amount_capturable` is set to `0`, and the rest of the hold is not capturable through Hyperswitch again. There is no second capture call.
 
+Cancelling a `manual` payment that is already `partially_captured` changes its status to `cancelled` without voiding an additional amount at the processor. The captured amount is unchanged. A payment in `cancelled` is not eligible for a refund through the Refunds API.
+
 What that changes is Hyperswitch's own bookkeeping: the remainder is no longer capturable here. It is not a void, and Hyperswitch does not send one for the untouched part. What the processor and issuer do with the remaining hold, whether a partial capture releases it right away or it sits until the authorization ages out, is the connector's behavior, not Hyperswitch's. Ask your connector if you need to know when the customer stops seeing the hold.
 
 **`manual_multiple`.** Each capture creates a capture record. After a capture that does not exhaust the hold, the payment is `partially_captured_and_capturable` and `amount_capturable` becomes the authorized amount minus everything already blocked by earlier captures. That remainder stays capturable, so you can call the capture endpoint again. When the captures add up to the authorized amount, the payment becomes `succeeded`.
+
+To stop capturing and request a void of the remaining authorization, send `POST /payments/{payment_id}/cancel`. With Checkout.com, a partially captured `manual_multiple` payment becomes `partially_captured`, `amount_capturable` becomes `0`, and `amount_received` keeps the captured amount.
 
 `amount_captured` tracks what you actually took, and it is the ceiling for refunds. A payment is refundable only in `succeeded` or `partially_captured`. A `manual_multiple` payment sitting in `partially_captured_and_capturable` is not refundable yet. See [Refunds](../../refunds.md).
 
@@ -171,7 +174,7 @@ What that changes is Hyperswitch's own bookkeeping: the remainder is no longer c
 | `partially_captured_and_capturable` | Part captured, remainder still capturable. Not terminal. Not refundable until it becomes terminal.                |
 | `processing`                        | A `manual_multiple` capture is in flight and no capture has been charged yet. The capture endpoint still accepts calls in this state. |
 | `partially_authorized_and_requires_capture` | The processor authorized less than you asked for. Capture against the smaller authorized amount.           |
-| `cancelled`                         | Voided before any capture.                                                                                        |
+| `cancelled`                         | Cancelled before capture, or after a partial `manual` capture. Any amount already captured is unchanged.                                                                                        |
 | `cancelled_post_capture`            | Voided after a capture. A payment in this state cannot be refunded.                                               |
 
 `processing` on a `manual_multiple` payment means a capture has been sent and none has been charged yet. Where it goes next depends on what the captures add up to: if the charged total reaches the authorized amount the payment is `succeeded`, and if a capture is charged while the total is still short it is `partially_captured_and_capturable`.

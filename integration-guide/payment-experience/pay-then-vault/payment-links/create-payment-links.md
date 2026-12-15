@@ -4,15 +4,15 @@ description: Create Payment Links
 
 # Create Payment Links
 
-Payment links are created using [Payments Create](https://api-reference.hyperswitch.io/v1/payments/payments--create) API. `payment_link` field should be sent as true in the request. Payment links cannot be confirmed during creation, hence `confirm` cannot be true.
+Use [Payments Create](https://api-reference.hyperswitch.io/v1/payments/payments--create) to create a payment link. Send `"payment_link": true` and `return_url` in the same request. Replace `https://example.com/done` with your redirect URL. Omit `confirm` or set it to `false`. The hosted URL is in `payment_link.link` in the response.
 
-Each field in the request uses a fallback logic. Below is the order of preference -
+Payment link UI settings use the following order of preference.
 
 * Config sent during payment link creation
 * Config set for the business profile
 * Default values for payment link config
 
-Refer to [this](../../../../explore-hyperswitch/payment-flows-and-management/quickstart/payment-links/configurations/#list-of-defaults-for-the-payment-link-ui-config) section for a default UI for payment links.
+See the [default payment link UI settings](configurations.md#list-of-defaults-for-the-payment-link-ui-config).
 
 #### Create Payment link using business profile config
 
@@ -22,11 +22,12 @@ Creating a payment link uses the UI config set for the given profile in the requ
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
-    '{
+    --data '{
         "amount": 100,
         "currency": "USD",
         "payment_link": true,
-        "profile_id": "pro_YXlbYtgiANENrZgxdL8Q"
+        "return_url": "https://example.com/done",
+        "profile_id": "{{PROFILE_ID}}"
     }'
 ```
 
@@ -38,11 +39,12 @@ You can set payment link's UI during payment link creation.
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
-    '{
+    --data '{
         "amount": 100,
         "currency": "USD",
         "payment_link": true,
-        "profile_id": "pro_YXlbYtgiANENrZgxdL8Q",
+        "return_url": "https://example.com/done",
+        "profile_id": "{{PROFILE_ID}}",
         "payment_link_config": {
             "theme": "#4E6ADD",
             "logo": "https://hyperswitch.io/favicon.ico",
@@ -76,11 +78,12 @@ If you've set multiple payment link configs in the profile, the style ID can be 
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
-    '{
+    --data '{
         "amount": 100,
         "currency": "USD",
         "payment_link": true,
-        "profile_id": "pro_YXlbYtgiANENrZgxdL8Q",
+        "return_url": "https://example.com/done",
+        "profile_id": "{{PROFILE_ID}}",
         "payment_link_config_id": "style1"
     }'
 ```

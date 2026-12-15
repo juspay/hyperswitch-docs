@@ -310,6 +310,7 @@ Pass the CVC token from `result.card.tokens` (section 2.5) in `payment_method_da
 ```json
 {
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_token": "token_...",
   "payment_method_data": {
     "card_token": {

@@ -76,7 +76,6 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
     "description": "Its my first payment request",
     "authentication_type": "three_ds",
     "return_url": "https://google.com",
-    "setup_future_usage": "on_session",
     "browser_info": {
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36",
         "accept_header": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8",
@@ -119,7 +118,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4000000000002370",
             "card_exp_month": "08",
-            "card_exp_year": "25",
+            "card_exp_year": "30",
             "card_holder_name": "joseph Doe",
             "card_cvc": "999"
         }
