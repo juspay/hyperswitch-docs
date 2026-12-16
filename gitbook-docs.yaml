@@ -1,0 +1,24 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Hyperswitch Documentation
+  structure:
+    - type: space
+      key: space-docs
+      title: Documentation
+      path: docs
+      default: true
+      content:
+        directory: ./
+    - type: space
+      key: space-integrations
+      title: Integrations
+      path: integrations
+      content:
+        directory: ./integration-space
+    - type: space
+      key: space-self-hosting
+      title: Self-Hosting
+      path: self-hosting
+      content:
+        directory: ./self-hosting-space
