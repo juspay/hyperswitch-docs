@@ -2,7 +2,7 @@
 description: 'Visual customization: Colors, shapes, specific UI components'
 ---
 
-# Customization
+# Customization (React Native)
 
 How to theme and tailor each piece of the SDK: **presentPaymentSheet**, **PaymentElement**, **CardCVCElement**, **ApplePayButton** and **GooglePayButton**.
 

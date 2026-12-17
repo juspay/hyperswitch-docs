@@ -1,3 +1,7 @@
+---
+description: How the Hyperswitch Web SDK finds, shows and applies offers during checkout
+---
+
 # How the SDK works
 
 {% hint style="info" %}

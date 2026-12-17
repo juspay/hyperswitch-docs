@@ -50,7 +50,7 @@ If the connector doesn't support manual capture, Post-Authorization manual revie
 
 ### FRM workflow
 
-<figure><img src="../../../.gitbook/assets/image (81).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (81).png" alt="Sequence diagram of fraud checks before and after payment authorization, between the merchant, Hyperswitch, FRM processor and payment processor"><figcaption></figcaption></figure>
 
 ### FRM status and decisions
 

@@ -9,7 +9,7 @@ metaLinks:
 
 Hyperswitch comprises two distinct app services: **Router** and **Scheduler** which in turn consists of **Producer** and **Consumer**, where each service has its specific responsibilities to process payment-related tasks efficiently.
 
-<figure><img src="https://github.com/juspay/hyperswitch/raw/main/docs/imgs/hyperswitch-architecture.png" alt=""><figcaption><p>Typical Deployment</p></figcaption></figure>
+<figure><img src="https://github.com/juspay/hyperswitch/raw/main/docs/imgs/hyperswitch-architecture.png" alt="Hyperswitch architecture with a web layer of proxies, an app layer with the router, scheduler and locker, and a storage layer with Redis and PostgreSQL"><figcaption><p>Typical Deployment</p></figcaption></figure>
 
 ### Router
 
@@ -43,7 +43,7 @@ The application utilizes a Rust locker built with a GDPR compliant PII (personal
 
 ### Monitoring
 
-<figure><img src="https://github.com/juspay/hyperswitch/raw/main/docs/imgs/hyperswitch-monitoring-architecture.png" alt=""><figcaption><p>HyperSwitch Monitoring Architecture</p></figcaption></figure>
+<figure><img src="https://github.com/juspay/hyperswitch/raw/main/docs/imgs/hyperswitch-monitoring-architecture.png" alt="Monitoring setup: logs go to Grafana Loki, and metrics and traces go through OpenTelemetry to Prometheus and Grafana Tempo"><figcaption><p>HyperSwitch Monitoring Architecture</p></figcaption></figure>
 
 The monitoring services in Hyperswitch ensure the effective collection and analysis of metrics to monitor the system's performance.
 

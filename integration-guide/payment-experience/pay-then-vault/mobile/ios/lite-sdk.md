@@ -2,7 +2,7 @@
 description: Integrate Hyperswitch Lite SDK to your iOS app
 ---
 
-# Lite SDK
+# Lite SDK (iOS)
 
 #### Key Features of Lite SDK
 

@@ -4,7 +4,7 @@ description: >-
   match your brand guidelines.
 ---
 
-# Customization
+# Customization (iOS)
 
 {% hint style="info" %}
 You can customize the iOS Unified Checkout to support your checkout context and brand guidelines by changing fonts, colours, shapes and layouts.

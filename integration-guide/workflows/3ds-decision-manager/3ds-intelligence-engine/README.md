@@ -45,7 +45,7 @@ Merchants know their business best. Using their own insights, they can override 
   * If _BIN range in between 400000 and 420000_ and _Customer Device = "Gaming Console"_\
     then ThreeDS Preference = "Challenge Requested"
 
-<figure><img src="../../../../.gitbook/assets/Intelligence_1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Intelligence_1.png" alt="3DS Exemption Rules page showing three active rules based on amount, currency, card network and issuer country"><figcaption></figcaption></figure>
 
 #### Advanced Analytics for Continuous Optimization
 
@@ -67,7 +67,7 @@ The 3DS intelligence engine is a stand alone product that can be modularly used 
 
 The above flow diagram represents how the 3DS Intelligence Engine makes the exemption decision and how it is integrated in the transaction lifecycle.
 
-<figure><img src="../../../../.gitbook/assets/3DSIEPIC-2.drawio (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/3DSIEPIC-2.drawio (3).png" alt="3DS intelligence flow: the merchant sends payment data to 3DS Intelligence, which applies exemption rules and calls the 3DS server, network and issuer before authorization"><figcaption></figcaption></figure>
 
 The steps involved are:
 

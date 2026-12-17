@@ -36,6 +36,8 @@ metaLinks:
 # Manual Capture
 
 {% embed url="https://youtu.be/XtOMZVhvLwQ" %}
+Video: manual capture
+{% endembed %}
 
 In most online payments the merchant captures funds in one step, right after the issuer authorizes. Hyperswitch calls that the automatic capture flow.
 

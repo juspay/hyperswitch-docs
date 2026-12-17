@@ -1,5 +1,5 @@
 ---
-icon: lock-hashtag
+description: Collect cards through your chosen vault's secure components with a single Hyperswitch SDK integration
 ---
 
 # Tokenized Card Collection

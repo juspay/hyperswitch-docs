@@ -1,5 +1,5 @@
 ---
-icon: trowel
+description: Listen to SDK events such as card expiry, payment method changes and surcharge information
 ---
 
 # Custom Events

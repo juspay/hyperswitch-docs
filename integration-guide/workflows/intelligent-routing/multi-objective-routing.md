@@ -8,7 +8,7 @@ In Multi-Objective Routing, the transactions are routed across PSPs based on the
 
 **Economic value:** the expected value of routing a transaction to a given PSP, calculated as **auth rate × settlement value, where settlement value = transaction amount − cost of processing**. Cost of processing is the sum of issuer, network, and acquirer fees for that PSP on that transaction, read from settlement data rather than estimated.
 
-<figure><img src="../../../.gitbook/assets/image (152).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (152).png" alt="Formula: economic value equals auth rate multiplied by settlement value, where settlement value is the transaction amount minus processing costs"><figcaption></figcaption></figure>
 
 ### Configurations
 
@@ -43,6 +43,8 @@ There are two ways in which you can provide the cost data:
 Follow this video guide to learn more:
 
 {% embed url="https://drive.google.com/file/d/1Fv3ZCCAwXO6BT5svDaIqOu3Y-soiiCun/view?usp=drive_link" %}
+Video: uploading settlement reports for cost data
+{% endembed %}
 
 ### Demo Playground
 
@@ -53,6 +55,8 @@ You can use the Decision Simulator to run various scenarios to see the behaviour
 Follow this video guide to learn more:
 
 {% embed url="https://drive.google.com/file/d/1sT45F1RMC8al1yQwm71pWVvZkE87Wlan/view?usp=drive_link" %}
+Video: running a routing simulation in the Decision Simulator
+{% endembed %}
 
 ### FAQs
 

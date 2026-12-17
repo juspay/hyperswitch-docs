@@ -5,7 +5,7 @@ description: >-
   flexibility to customize your checkout UI.
 ---
 
-# Headless SDK
+# Headless SDK (iOS)
 
 #### Customize the payment experience using Headless functions
 

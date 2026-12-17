@@ -5,7 +5,7 @@ description: >-
   flexibility to customize your checkout UI.
 ---
 
-# Headless SDK
+# Headless SDK (React Native)
 
 Fetch a customer's saved payment methods without rendering any UI, and even confirm one-click payments headlessly.
 

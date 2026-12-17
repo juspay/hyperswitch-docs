@@ -13,7 +13,7 @@ Self-hosted Hyperswitch deployments can run the routing service in their own inf
 Hosted Hyperswitch merchants usually do not need this setup. Use this guide only when you are running Hyperswitch yourself.
 {% endhint %}
 
-<figure><img src="../../../.gitbook/assets/image (35).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (35).png" alt="Self-deployed Intelligent Routing running in your data center, returning ranked PSPs to your payments engine and receiving feedback"><figcaption></figcaption></figure>
 
 ## Run The Routing Service
 

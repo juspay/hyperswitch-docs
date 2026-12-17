@@ -1,5 +1,5 @@
 ---
-icon: js
+description: Reference for the constructors, methods and options in the Hyperswitch JavaScript SDK
 ---
 
 # JS

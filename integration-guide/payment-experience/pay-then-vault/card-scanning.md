@@ -7,7 +7,7 @@ description: >-
 
 # Card Scanning
 
-<figure><img src="../../../.gitbook/assets/image (4) (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (4) (2).png" alt="Illustration of a phone scanning a payment card to fill in the card form"><figcaption></figcaption></figure>
 
 **Key Features of Juspay Hyperswitch's Card Scanning Technology**
 

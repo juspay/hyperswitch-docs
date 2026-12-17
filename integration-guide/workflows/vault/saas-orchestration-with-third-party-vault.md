@@ -48,7 +48,7 @@ In this approach, the Hyperswitch SDK is used to capture card details, but card 
 
 1. The merchant can perform the [MIT or Recurring transactions](../../payment-suite/payments/recurring-payments.md) using `payment_method_id`
 
-<figure><img src="../../../.gitbook/assets/vault-saas-pay-third-party-vault.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/vault-saas-pay-third-party-vault.png" alt="Sequence diagram of hosted Hyperswitch with a third-party vault, covering new card and saved card payments"><figcaption></figcaption></figure>
 
 #### 2. Juspay Hyperswitch managed client with Third-Party Vault's card form
 
@@ -79,7 +79,7 @@ In this flow, the Third-Party Vault SDK is layered directly onto the Hyperswitch
 
 1. The merchant can perform the [MIT or Recurring transactions](../../payment-suite/payments/recurring-payments.md) using `payment_method_id`
 
-<figure><img src="../../../.gitbook/assets/vault-saas-pay-third-party-vault-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/vault-saas-pay-third-party-vault-2.png" alt="Sequence diagram of hosted Hyperswitch loading a third-party vault SDK to collect and tokenize a card before payment"><figcaption></figcaption></figure>
 
 #### 3. Merchant managed client with third-party vault's card form
 

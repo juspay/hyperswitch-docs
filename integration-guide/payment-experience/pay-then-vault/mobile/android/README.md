@@ -22,7 +22,7 @@ Revolutionize your app's payment capabilities with the Juspay Hyperswitch Androi
 {% endcolumn %}
 
 {% column width="45%" %}
-<figure><img src="https://1943537505-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fkf7BGdsPkCw9nalhAIlE%2Fuploads%2FG2aeOeCmLQDVvvTA3wFt%2Fimage.png?alt=media&#x26;token=9b684d66-64f7-43d3-82bb-cdb3c3661816" alt="" width="240"><figcaption></figcaption></figure>
+<figure><img src="https://1943537505-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2Fkf7BGdsPkCw9nalhAIlE%2Fuploads%2FG2aeOeCmLQDVvvTA3wFt%2Fimage.png?alt=media&#x26;token=9b684d66-64f7-43d3-82bb-cdb3c3661816" alt="Payment sheet on an Android phone with PayPal, Google Pay, card, Klarna and Afterpay options" width="240"><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
