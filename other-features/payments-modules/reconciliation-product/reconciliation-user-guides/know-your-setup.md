@@ -1,3 +1,7 @@
+---
+description: Understand the accounts and reconciliation rules set up for you before you upload any files
+---
+
 # Know your setup
 
 ## Guide 1: Know Your Setup

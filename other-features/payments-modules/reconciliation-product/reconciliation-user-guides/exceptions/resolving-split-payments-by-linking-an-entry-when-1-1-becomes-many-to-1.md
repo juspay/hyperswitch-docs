@@ -1,3 +1,7 @@
+---
+description: Link an extra entry when one order was paid in several parts but settled as a single payment
+---
+
 # Resolving Split Payments by Linking an Entry (When 1:1 Becomes Many-to-1)
 
 _Time needed: \~15 minutes · Works on the Exceptions screen_

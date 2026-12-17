@@ -1,5 +1,5 @@
 ---
-icon: badge-percent
+description: Run card-based promotions with eligibility, budget and usage limits in your existing checkout
 ---
 
 # Offer Engine

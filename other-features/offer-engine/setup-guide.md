@@ -1,3 +1,7 @@
+---
+description: Enable Offers for a merchant on Hyperswitch Cloud or a self-hosted deployment
+---
+
 # Setup Guide
 
 {% hint style="info" %}

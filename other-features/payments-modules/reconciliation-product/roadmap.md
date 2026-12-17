@@ -1,4 +1,5 @@
 ---
+description: Planned reconciliation improvements for cashflow visibility and checking files before processing
 metaLinks:
   alternates:
     - roadmap.md

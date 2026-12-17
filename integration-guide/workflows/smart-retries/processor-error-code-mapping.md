@@ -1,5 +1,5 @@
 ---
-icon: signs-post
+description: How Hyperswitch translates processor decline codes into common errors and decides whether to retry
 ---
 
 # Understanding Decline Codes

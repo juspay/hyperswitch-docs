@@ -3,7 +3,7 @@ description: Listen to Card Form SDK events in your React Native integration
 icon: square-sliders-vertical
 ---
 
-# Customization
+# Customization (Payment Methods SDK, React Native)
 
 The React Native Card Form SDK emits events for each card field and for the card form as a whole. Use them to enable your submit button, show field-level feedback, or react to the card being entered. No event carries card data.
 

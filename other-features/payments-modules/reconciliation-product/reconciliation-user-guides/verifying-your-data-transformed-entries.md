@@ -1,3 +1,7 @@
+---
+description: Check that each row in your uploaded files became a correct, standard entry
+---
+
 # Verifying Your Data (Transformed Entries)
 
 _Time needed: \~10 minutes · Do this after uploading your files (Guide 2)_

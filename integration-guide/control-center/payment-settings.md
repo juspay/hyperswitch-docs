@@ -1,3 +1,7 @@
+---
+description: Configure checkout details, retries, authentication, vault services and webhooks for a business profile
+---
+
 # Payment Settings
 
 ## Payment settings

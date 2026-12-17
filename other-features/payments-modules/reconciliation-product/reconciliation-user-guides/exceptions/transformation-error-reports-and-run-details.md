@@ -1,3 +1,7 @@
+---
+description: Check which rows in an uploaded file succeeded, were skipped or failed, and download the error report
+---
+
 # Transformation Error Reports & Run Details
 
 _Time needed: \~10 minutes · Works from the Pipelines screen_

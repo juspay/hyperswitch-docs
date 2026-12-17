@@ -1,3 +1,7 @@
+---
+description: Set up OpenID Connect single sign-on so your team can log in to the Control Center with your identity provider
+---
+
 # Configure SSO for the Hyperswitch Control Center
 
 ## Set up Single Sign-On (SSO)

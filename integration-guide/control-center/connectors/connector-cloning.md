@@ -1,3 +1,7 @@
+---
+description: Copy a connector's credentials, webhook setup and payment methods to another business profile
+---
+
 # Connector Cloning
 
 ## Cloning a payment connector to another business profile

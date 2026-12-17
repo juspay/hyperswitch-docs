@@ -1,5 +1,5 @@
 ---
-icon: book-atlas
+description: Reference for the configuration, props, options and results in the Hyperswitch React Native SDK
 ---
 
 # React Native Reference

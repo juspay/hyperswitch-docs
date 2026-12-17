@@ -3,7 +3,7 @@ description: Customize your Web unified checkout for Juspay Hyperswitch
 icon: server
 ---
 
-# Customization
+# Customization (Web)
 
 #### 1. Layouts
 

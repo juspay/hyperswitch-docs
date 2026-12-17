@@ -1,5 +1,5 @@
 ---
-icon: wave
+description: How the Hyperswitch SDK and server handle a payment, and how the flow varies by payment method
 metaLinks:
   alternates:
     - sdk-payment-flows.md
