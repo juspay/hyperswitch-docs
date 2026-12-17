@@ -75,12 +75,12 @@ Stripe connects to Hyperswitch as a `PaymentGateway` connector using `HeaderKey`
 
 1. You need to be registered with Stripe. Sign up at [dashboard.stripe.com/register](https://dashboard.stripe.com/register).
 2. You should have a registered Hyperswitch account, accessible from the [Hyperswitch control center](https://app.hyperswitch.io/).
-3. Request Stripe support to enable raw card data handling for your Stripe account (see [PCI compliance details](https://docs.hyperswitch.io/security-and-compliance/pci-compliance#docs-internal-guid-959e0903-7fff-fc13-1542-001b2640a715-1)). Without this, Hyperswitch cannot pass card data to Stripe directly — all card payments will fail at the Stripe API level before authorization.
+3. Request Stripe support to enable raw card data handling for your Stripe account (use this [email template](https://docs.hyperswitch.io/other-features/security-and-compliance/pci-compliance#email-template-for-enabling-raw-cards-on-stripe)). Without this, Hyperswitch cannot pass card data to Stripe directly — all card payments will fail at the Stripe API level before authorization.
 4. Enter your Country, Business Label, and Stripe Secret Key in the Hyperswitch control center. The secret key is found in your Stripe dashboard under **Developers → API keys**. Use the **Secret Key**, which starts with `sk_`. Do not use the publishable key (`pk_`).
 5. Select the payment methods you want to use with Stripe. These must match the methods enabled in your Stripe dashboard under **Settings → Payments → Payment methods**.
 6. Navigate to **Developers → Webhooks** in your Stripe dashboard and create a new webhook endpoint.
 
-[Steps to activate Stripe on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Stripe on the Hyperswitch control center](https://docs.hyperswitch.io/other-features/connectors/activate-connector-on-hyperswitch)
 
 ***
 

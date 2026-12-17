@@ -23,7 +23,7 @@ Stripe is a suite of APIs powering online payment processing and commerce soluti
 
 1. You need to be registered with Stripe in order to proceed. In case you aren't, you can quickly set up your Stripe account [here](https://dashboard.stripe.com/register).
 2. You should have a registered Hyperswitch account. You can access your account from the [Hyperswitch control center](https://app.hyperswitch.io/).
-3. Enable handling raw card data for your Stripe account by sending a request to Stripe support (visit [here](https://docs.hyperswitch.io/security-and-compliance/pci-compliance#docs-internal-guid-959e0903-7fff-fc13-1542-001b2640a715-1) for more details). This will enable Hyperswitch to securely handle your customer's payment details in a PCI-compliant manner.
+3. Enable handling raw card data for your Stripe account by sending a request to Stripe support (use this [email template](../../security-and-compliance/pci-compliance.md#email-template-for-enabling-raw-cards-on-stripe)). This will enable Hyperswitch to securely handle your customer's payment details in a PCI-compliant manner.
 4. Enter your Country, Business Label, and Stripe API Key. The Stripe API key can be found in your Stripe dashboard under [Developers -> API keys](https://dashboard.stripe.com/test/apikeys) as **Secret Key**.
    * Note: Ensure you use the Secret Key, which starts with `sk`.
 5. Select all the payment methods you wish to use Stripe for. Ensure that these match the ones configured on your Stripe dashboard under **Settings -> Payments -> Payment methods**.
@@ -44,4 +44,4 @@ This will ensure that if your Stripe transaction was sent through Hyperswitch:
 * Stripe sends webhooks to the Hyperswitch endpoint configured in Step 2.
 * Hyperswitch forwards these webhooks to your endpoint configured in Step 1.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Stripe on the Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Stripe on the Hyperswitch control center.

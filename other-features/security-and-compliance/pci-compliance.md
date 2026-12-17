@@ -36,6 +36,15 @@ Many payment processors disable raw card acceptance by default. To enable it:
 * Stripe no longer allows raw card acceptance via its Merchant Dashboard.
 * If required, share Hyperswitch's PCI DSS Attestation of Compliance (AOC) with Stripe support.
 
+### Email template for enabling raw cards on Stripe
+
+Contact [Stripe support](https://support.stripe.com/questions/enabling-access-to-raw-card-data-apis). You can use the following text in the email:
+
+* Attach our PCI DSS AoC certificate and copy our Support team (support.global@juspay.io).
+* Stripe Account id: <`Enter your account id:` you can find it [here](https://dashboard.stripe.com/settings/user)>
+* A detailed business description: <`One sentence about your business`>. The business operates across `xx` countries and has customers across the world.
+* Feature Request: We are using Hyperswitch, a Level 1 PCI DSS v4.0 compliant Payments Orchestrator, to manage payments on our website. In addition to Stripe, since we are using other processors as well to process payments across multiple geographies, we wanted to use Hyperswitch to collect card details and send the raw card data to Stripe. So, please enable raw card data APIs on our Stripe account. We've attached Hyperswitch's PCI DSS AoC for reference.
+
 ### Accessing the PCI AOC Document:
 
 * A redacted version of Hyperswitch's PCI DSS Attestation of Compliance (AOC) is available to Cloud users under NDA. It can be downloaded from the Compliance section in the Dashboard.
