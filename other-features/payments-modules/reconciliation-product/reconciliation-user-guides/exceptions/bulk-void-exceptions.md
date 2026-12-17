@@ -1,3 +1,7 @@
+---
+description: Set aside up to 100 reconciliation exceptions at once when you already know what happened
+---
+
 # Bulk void exceptions
 
 

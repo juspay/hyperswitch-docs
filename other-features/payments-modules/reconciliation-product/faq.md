@@ -1,3 +1,7 @@
+---
+description: Answers about reconciliation files, matching, exceptions, reporting, configuration and security
+---
+
 # FAQ
 
 ### Table of Contents

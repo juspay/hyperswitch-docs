@@ -1,3 +1,7 @@
+---
+description: Log in to the Control Center, understand accounts and modes, and make your first test payment
+---
+
 # Getting Started
 
 ## Getting Started with the Control Center

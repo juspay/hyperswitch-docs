@@ -1,3 +1,7 @@
+---
+description: Connect payment processors and other connectors to a business profile from the Control Center
+---
+
 # Connectors
 
 ## Connectors

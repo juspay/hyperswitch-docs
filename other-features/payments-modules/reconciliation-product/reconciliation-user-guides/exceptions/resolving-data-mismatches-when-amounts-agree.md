@@ -1,3 +1,7 @@
+---
+description: Resolve exceptions where the amounts match but other details, such as status, do not
+---
+
 # Resolving Data Mismatches When Amounts Agree
 
 _Time needed: \~10 minutes · Works on the Exceptions screen_

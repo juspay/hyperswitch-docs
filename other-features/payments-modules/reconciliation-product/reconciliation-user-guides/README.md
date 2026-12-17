@@ -1,3 +1,7 @@
+---
+description: Check that every payment reached your bank account for the right amount, one dashboard screen at a time
+---
+
 # Reconciliation User Guides
 
 This guide shows you how to use Hyperswitch Reconciliation to answer one simple question:

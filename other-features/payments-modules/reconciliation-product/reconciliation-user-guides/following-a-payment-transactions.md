@@ -1,3 +1,7 @@
+---
+description: Trace a payment between systems and understand its reconciliation status
+---
+
 # Following a Payment (Transactions)
 
 _Time needed: \~15 minutes · Do this after your files are uploaded and verified (Guides 2–3)_

@@ -1,4 +1,5 @@
 ---
+description: How the Hyperswitch router handles payment requests, connectors and asynchronous jobs
 metaLinks:
   alternates:
     - router.md

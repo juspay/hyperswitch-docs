@@ -3,7 +3,7 @@ description: Integrate Hyperswitch Lite SDK to your iOS app
 icon: mobile
 ---
 
-# Lite SDK
+# Lite SDK (iOS)
 
 #### Key Features of Lite SDK
 

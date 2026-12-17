@@ -3,7 +3,7 @@ description: 'Visual customization: Colors, shapes, specific UI components'
 icon: square-sliders-vertical
 ---
 
-# Customization
+# Customization (Flutter)
 
 {% hint style="info" %}
 You can customize the Juspay Hyperswitch Flutter Unified Checkout to support visual customization, which allows you to match the design of your app.
