@@ -1,5 +1,5 @@
 ---
-icon: globe-www
+description: Integrate the Hyperswitch Vault SDK into your web app to save payment methods
 ---
 
 # Web
