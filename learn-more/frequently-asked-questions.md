@@ -1085,13 +1085,16 @@ https://docs.hyperswitch.io/explore-hyperswitch/security-and-compliance/security
 | Tempo                   | Distributed tracing          |
 | CloudWatch              | AWS infrastructure metrics   |
 
-**Health check endpoint**
+**Health check endpoints (self-hosted deployments)**
 
 ```
-https://live.hyperswitch.io/api/health
+GET /health        # liveness: the router process is up
+GET /health/ready  # deep check
 ```
 
-Verifies database connectivity, Redis connectivity, vault availability, analytics component health, and outgoing network connectivity.
+`/health/ready` checks database connectivity, Redis connectivity, vault availability, analytics component health, outgoing network connectivity, and other dependencies enabled in your deployment.
+
+On Juspay Hyperswitch Cloud, Don't call health endpoints from your integration or use them to block or reroute payments. Follow the [Hyperswitch status page](https://status.hyperswitch.io/) for incidents.
 
 **Kubernetes readiness probe**
 
@@ -1680,7 +1683,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--create
 
 <summary>How does Hyperswitch ensure high availability and fault tolerance?</summary>
 
-**Health check endpoint**
+**Health check endpoint (self-hosted deployments)**
 
 ```
 curl http://localhost:8080/health/ready
