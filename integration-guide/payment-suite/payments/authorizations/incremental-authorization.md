@@ -34,7 +34,7 @@ Incremental authorization can help businesses to fulfill the following use-cases
 
 **Step 1:** To use Incremental authorization you can set the value of the [request\_incremental\_authorization](https://api-reference.hyperswitch.io/v1/payments/payments--create) field to true in the payments/create API call.
 
-```
+```bash
 curl --request POST \
   --url https://sandbox.hyperswitch.io/payments \
   --header 'Content-Type: application/json' \
@@ -51,7 +51,7 @@ curl --request POST \
 
 **Step 3:** Use the below curl to make the Incremental authorization requests.
 
-```
+```bash
 curl --request POST \
   --url https://sandbox.hyperswitch.io/payments/{payment_id}/incremental_authorization \
   --header 'Content-Type: application/json' \

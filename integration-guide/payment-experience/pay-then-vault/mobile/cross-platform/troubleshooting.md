@@ -12,7 +12,7 @@ This guide helps you resolve common issues encountered when integrating Juspay H
 
 Add the following versions in your **root `build.gradle`** (or version catalog equivalent):
 
-```
+```gradle
 ext {
     androidXBrowser = "1.8.0"
     androidXAnnotation = "1.7.1"
@@ -23,7 +23,7 @@ ext {
 
 If you are using the **old architecture (Fabric/TurboModules disabled)**, run the pod install with the following command:
 
-```
+```bash
 RCT_NEW_ARCH_ENABLED=0 pod install --verbose
 ```
 

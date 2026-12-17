@@ -59,13 +59,13 @@ Note: Above subspec installs both Hyperswitch SDK and Scan Card dependencies to 
 
 Run the following command:
 
-```
+```bash
 pod install
 ```
 
 To update to the latest version of the SDK, run:
 
-```
+```bash
 pod install --repo-update
 ```
 

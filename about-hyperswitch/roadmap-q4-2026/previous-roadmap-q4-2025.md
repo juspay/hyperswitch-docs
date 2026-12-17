@@ -45,7 +45,7 @@ Earlier this year, Hyperswitch was made more modular to provide businesses with 
 2. **Vault:** Simplifying PCI compliance and data privacy regulations through a standalone Card Vault
 3. **Cost Observability:** Tracking and reducing payment processing costs via PSP reports.
 4. **Authentication:** Data driven 3DS routing decision system and unified authentication SDK to encompass the diversity of authentication products.
-5. ​​**Alternate Payment Method Widgets:** Embracing the ever expanding diversity of payment methods and payment experiences through orchestration, and a simple add-on button to Checkout.
+5. **Alternate Payment Method Widgets:** Embracing the ever expanding diversity of payment methods and payment experiences through orchestration, and a simple add-on button to Checkout.
 6. **Revenue Recovery:** A payment recovery sub-system with a customizable retry engine that reduces passive churn to recover failed subscription payments.
 7. **Reconciliation:** Improving Finops efficiency in multi-acquirer settlement reconciliation.
 

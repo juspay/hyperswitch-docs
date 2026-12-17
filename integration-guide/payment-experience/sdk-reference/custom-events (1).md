@@ -46,7 +46,7 @@ The `surchargeInfo` event is emitted whenever surcharge information is calculate
 
 #### Event Output
 
-```
+```json
 {
   "eventName": "surchargeInfo",
   "payload": {
@@ -137,7 +137,7 @@ The `paymentMethodFlowCancel` event is emitted when the customer starts a paymen
 
 #### Event Output
 
-```
+```json
 {
   "eventName": "paymentMethodFlowCancel",
   "payload": {
@@ -282,7 +282,7 @@ The `resize` event is emitted when the height of the payment element changes, fo
 
 #### Event Output
 
-```
+```json
 {
   "height": 512,
   "isReady": true

@@ -43,7 +43,7 @@ Payment link configurations work in a flexible, cascading manner that gives you 
 
 **How cascading works:**
 
-```
+```text
 Default Style ID
     ↓
 Named Style ID (if specified in payment link creation)
@@ -92,7 +92,7 @@ Write in a way that works for any scenario your customers might encounter:
 
 **Universal example that works everywhere:**
 
-```
+```text
 "By submitting your payment information, you authorize [Your Business Name] to 
 charge your payment method or store your payment details as applicable."
 ```
@@ -142,7 +142,7 @@ Payment links support three main transaction types. Here's the recommended messa
 
 Universal messaging that works for this flow:
 
-```
+```text
 "By submitting your payment information, you authorize [Your Business Name] to 
 charge your payment method or store your payment details as applicable."
 ```
@@ -151,7 +151,7 @@ charge your payment method or store your payment details as applicable."
 
 Authorization happens first, capture occurs later. Use messaging that acknowledges this two-step process:
 
-```
+```text
 "By submitting your payment information, you authorize [Your Business Name] to 
 reserve and later capture payment from your payment method."
 ```
@@ -160,7 +160,7 @@ reserve and later capture payment from your payment method."
 
 Authorization and capture happen together. Use straightforward messaging about the immediate charge:
 
-```
+```text
 "By submitting your payment information, you authorize [Your Business Name] to 
 charge your payment method."
 ```
@@ -169,7 +169,7 @@ charge your payment method."
 
 Cover both storing credentials and future charges with universal language:
 
-```
+```text
 "By submitting your payment information, you authorize [Your Business Name] to 
 charge your payment method or store your payment details as applicable."
 ```

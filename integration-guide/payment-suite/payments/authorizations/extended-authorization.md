@@ -114,7 +114,7 @@ Be aware: With some connectors like Adyen, a failed extended authorization attem
 
 ### Example Request
 
-```
+```bash
 curl --location --request POST '{{basue_url}}/payments/{{payment_id}}/extend_authorization' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
