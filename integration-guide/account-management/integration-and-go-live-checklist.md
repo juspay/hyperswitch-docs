@@ -5,10 +5,10 @@ description: >-
 icon: gift
 metaLinks:
   alternates:
-    - for-saas-setup.md
+    - integration-and-go-live-checklist.md
 ---
 
-# For SaaS Setup
+# Integration and go-live checklist
 
 Refer to this checklist for a seamless transition as you prepare to go live with your integration.
 
@@ -45,8 +45,8 @@ To access the PCI Attestation of Compliance (AOC) document on Juspay Hyperswitch
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#set-up-webhooks)Set up Webhooks <a href="#set-up-webhooks" id="set-up-webhooks"></a>
 
-* [ ] [Configure your webhook endpoint](https://docs.hyperswitch.io/integration-guide/webhooks#configuring-webhooks) on our dashboard to receive notifications for different events.
-* [ ] Update Hyperswitch’s webhook endpoints on your connector’s Dashboard. [Refer here](https://docs.hyperswitch.io/integration-guide/webhooks#configuring-webhooks) for detailed instructions.
+* [ ] [Configure your webhook endpoint](../webhooks.md#configuring-webhooks) on our dashboard to receive notifications for different events.
+* [ ] Update Hyperswitch’s webhook endpoints on your connector’s Dashboard. [Refer here](../webhooks.md#configuring-webhooks) for detailed instructions.
 * [ ] Update the connector secret key in our dashboard for us to authenticate webhooks sent by your connector.
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#secure-your-payments)Secure your Payments <a href="#secure-your-payments" id="secure-your-payments"></a>

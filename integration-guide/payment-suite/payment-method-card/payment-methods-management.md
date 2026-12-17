@@ -2,7 +2,6 @@
 description: >-
   Integrate Hyperswitch's Vault service to store customer payment methods
   securely and eliminate PCI DSS compliance burden
-hidden: true
 icon: bars-progress
 metaLinks:
   alternates:
