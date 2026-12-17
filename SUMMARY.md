@@ -316,24 +316,6 @@
     * [Hyperwidget Integration Guide](integration-guide/payment-experience/pay-then-vault/alternate-payment-method-widgets/hyperwidget-integration-guide.md)
   * [Tokenized Card Collection](integration-guide/payment-experience/pay-then-vault/tokenized-card-collection.md)
 
-## Operations <a href="#operations" id="operations"></a>
-
-* [Getting Started](integration-guide/control-center/getting-started.md "Control Center: Getting Started")
-* [Operations](integration-guide/control-center/operations.md "Payments, Refunds and Customers")
-* [Analytics & operations](integration-guide/account-management/analytics-and-operations/README.md)
-  * [Export Payments Data To Redshift for Analytics](integration-guide/account-management/analytics-and-operations/exporting-payments-data.md)
-  * [Programmatic Report Delivery via Webhook](integration-guide/account-management/analytics-and-operations/programmatic-report-delivery-via-webhook.md)
-* [Reporting](integration-guide/control-center/reporting/README.md)
-  * [Payments Report](integration-guide/control-center/reporting/payments-report.md)
-* [Disputes / Chargebacks](integration-guide/account-management/disputes.md)
-* [Data migration](integration-guide/account-management/data-migration/README.md)
-  * [Data Migration from PSP to Hyperswitch](integration-guide/account-management/data-migration/import-data-to-hyperswitch.md)
-  * [Data Migration From Hyperswitch](integration-guide/account-management/data-migration/export-data-from-hyperswitch.md)
-* [Multi-Tenancy](integration-guide/account-management/multi-tenancy-with-hyperswitch.md)
-* [Embeddable Components](integration-guide/account-management/beta-embeddable-components/README.md)
-  * [Integration Guide](integration-guide/account-management/beta-embeddable-components/integration-guide.md)
-  * [Integration Reference](integration-guide/account-management/beta-embeddable-components/integration-reference.md)
-
 ## Learn more
 
 * [API reference](https://api-reference.hyperswitch.io/introduction)
@@ -347,6 +329,22 @@
 * [Use-Cases](learn-more/use-cases/README.md)
   * [SaaS Platforms](learn-more/use-cases/saas-platforms.md)
   * [Fintech Businesses](learn-more/use-cases/fintech-businesses.md)
+* Operations
+  * [Getting Started](integration-guide/control-center/getting-started.md "Control Center: Getting Started")
+  * [Operations](integration-guide/control-center/operations.md "Payments, Refunds and Customers")
+  * [Analytics & operations](integration-guide/account-management/analytics-and-operations/README.md)
+    * [Export Payments Data To Redshift for Analytics](integration-guide/account-management/analytics-and-operations/exporting-payments-data.md)
+    * [Programmatic Report Delivery via Webhook](integration-guide/account-management/analytics-and-operations/programmatic-report-delivery-via-webhook.md)
+  * [Reporting](integration-guide/control-center/reporting/README.md)
+    * [Payments Report](integration-guide/control-center/reporting/payments-report.md)
+  * [Disputes / Chargebacks](integration-guide/account-management/disputes.md)
+  * [Data migration](integration-guide/account-management/data-migration/README.md)
+    * [Data Migration from PSP to Hyperswitch](integration-guide/account-management/data-migration/import-data-to-hyperswitch.md)
+    * [Data Migration From Hyperswitch](integration-guide/account-management/data-migration/export-data-from-hyperswitch.md)
+  * [Multi-Tenancy](integration-guide/account-management/multi-tenancy-with-hyperswitch.md)
+  * [Embeddable Components](integration-guide/account-management/beta-embeddable-components/README.md)
+    * [Integration Guide](integration-guide/account-management/beta-embeddable-components/integration-guide.md)
+    * [Integration Reference](integration-guide/account-management/beta-embeddable-components/integration-reference.md)
 * [Security and Compliance](other-features/security-and-compliance/README.md)
   * [PCI Compliance](other-features/security-and-compliance/pci-compliance.md)
   * [Data Security](other-features/security-and-compliance/security.md)
