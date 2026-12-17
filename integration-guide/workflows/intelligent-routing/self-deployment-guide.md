@@ -1,6 +1,5 @@
 ---
 description: Self-deploy the routing service used by Hyperswitch Intelligent Routing
-icon: screwdriver-wrench
 metaLinks:
   alternates:
     - self-deployment-guide.md

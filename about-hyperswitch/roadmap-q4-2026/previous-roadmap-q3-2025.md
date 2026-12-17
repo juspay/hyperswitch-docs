@@ -1,6 +1,5 @@
 ---
 description: Jul '25 to Sep '25
-icon: road
 metaLinks:
   alternates:
     - previous-roadmap-q3-2025.md

@@ -2,7 +2,6 @@
 description: >-
   Integrate Juspay Hyperswitch SDK using individual payment widgets for granular
   control over your payment flow.
-icon: grip
 ---
 
 # Widgets

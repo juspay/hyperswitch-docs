@@ -1,6 +1,5 @@
 ---
 description: Best way to validate customer payment data and charge the customer later
-icon: circle-0
 metaLinks:
   alternates:
     - zero-amount-authorization-1.md

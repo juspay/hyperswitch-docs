@@ -1,7 +1,6 @@
 ---
 description: >-
   Deploy Vault Standalone with SaaS Hyperswitch Vault for PCI-compliant merchants to store and retrieve raw payment method data for use with their own payment engine
-icon: shield-check
 ---
 
 # Standalone Vaulting Service with SaaS Hyperswitch General Purpose Vault (PCI Environment)

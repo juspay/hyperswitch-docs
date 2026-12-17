@@ -1,6 +1,5 @@
 ---
 description: Open, Modular, Self-Hostable Payment Infrastructure
-icon: container-storage
 metaLinks:
   alternates:
     - ./

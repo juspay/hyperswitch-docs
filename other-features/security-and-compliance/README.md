@@ -2,7 +2,6 @@
 description: >-
   A brief summary of Hyperswitch infrastructure ensuring compliance and data
   privacy
-icon: arrow-down-up-lock
 metaLinks:
   alternates:
     - ./

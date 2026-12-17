@@ -2,7 +2,6 @@
 description: >-
   Collect and tokenize card details in a JavaScript web page with the
   Hyperswitch Card Form SDK, then execute payments through the REST API.
-icon: globe-pointer
 ---
 
 # Card Form SDK - JS with REST API Integration

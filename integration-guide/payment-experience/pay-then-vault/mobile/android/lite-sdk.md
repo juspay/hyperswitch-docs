@@ -1,6 +1,5 @@
 ---
 description: Integrate Hyperswitch Lite SDK to your Kotlin App
-icon: mobile
 ---
 
 # Lite SDK

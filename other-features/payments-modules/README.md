@@ -2,7 +2,6 @@
 description: >-
   Modular, open-source payments infrastructure allowing businesses to pick and
   integrate only the modules they need.
-icon: diamonds-4
 metaLinks:
   alternates:
     - ./

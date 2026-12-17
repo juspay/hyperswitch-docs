@@ -2,7 +2,6 @@
 description: >-
   Integrate the Hyperswitch Card Form SDK in your iOS app to collect and vault
   card details, then execute payments through the REST API.
-icon: swift
 ---
 
 # iOS with REST API Integration

@@ -1,6 +1,5 @@
 ---
 description: Route payments using merchant-defined conditions such as amount, currency, country, payment method, and customer context
-icon: ruler
 metaLinks:
   alternates:
     - rule-based-routing.md

@@ -2,7 +2,6 @@
 description: >-
   Tokenize cards and manage saved payment methods using Juspay Hyperswitch's
   PCI-compliant Vault SDK - available for React and Vanilla JS
-icon: desktop
 metaLinks:
   alternates:
     - sdk-integration.md

@@ -2,7 +2,6 @@
 description: >-
   Secure card vaulting with Hyperswitch SDK for PCI-DSS compliant payment
   processing
-icon: floppy-disk-circle-arrow-right
 metaLinks:
   alternates:
     - saved-card.md

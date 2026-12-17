@@ -2,7 +2,6 @@
 description: >-
   Embed pre-built white-labeled UI components into your application to integrate
   Hyperswitch payment orchestration seamlessly without redirecting users
-icon: laptop-code
 metaLinks:
   alternates:
     - ./

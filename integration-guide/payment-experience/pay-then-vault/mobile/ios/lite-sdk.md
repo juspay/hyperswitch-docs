@@ -1,6 +1,5 @@
 ---
 description: Integrate Hyperswitch Lite SDK to your iOS app
-icon: mobile
 ---
 
 # Lite SDK

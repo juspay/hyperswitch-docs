@@ -2,7 +2,6 @@
 description: >-
   Track, accept, and challenge disputes across multiple processors from one
   unified interface using Juspay Hyperswitch's Disputes module
-icon: circle-exclamation
 metaLinks:
   alternates:
     - disputes.md

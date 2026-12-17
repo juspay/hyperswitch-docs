@@ -2,7 +2,6 @@
 description: >-
   Customize your Android Unified checkout with fonts, colors, shapes and layouts
   to match your brand guidelines.
-icon: sliders
 ---
 
 # Customization

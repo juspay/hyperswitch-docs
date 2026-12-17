@@ -1,6 +1,5 @@
 ---
 description: Vault card details from cross-platform apps with the React Native SDK
-icon: buffer
 ---
 
 # Cross Platform

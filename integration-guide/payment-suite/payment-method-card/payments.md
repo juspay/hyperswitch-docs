@@ -2,7 +2,6 @@
 description: >-
   Process payments using Payment Method SDK with guest checkout, customer
   checkout, and repeat purchase flows via S2S APIs
-icon: money-bills-simple
 metaLinks:
   alternates:
     - payments.md

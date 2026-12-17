@@ -1,6 +1,5 @@
 ---
 description: Listen to Card Form SDK events in your Android integration
-icon: sliders
 ---
 
 # Customization

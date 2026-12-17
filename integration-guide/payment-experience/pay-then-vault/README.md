@@ -1,6 +1,5 @@
 ---
 description: Process one-time and recurring payments with multiple flow patterns
-icon: vault
 ---
 
 # Pay-Then-Vault
