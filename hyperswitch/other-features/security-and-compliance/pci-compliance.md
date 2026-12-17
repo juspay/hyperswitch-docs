@@ -38,30 +38,12 @@ Many payment processors disable raw card acceptance by default. To enable it:
 
 ### Email template for enabling raw cards on Stripe
 
-Contact [Stripe support](https://support.stripe.com/questions/enabling-access-to-raw-card-data-apis) with the text below. Replace the placeholders, attach Hyperswitch's AOC, and copy **support.global@juspay.io**.
+Contact [Stripe support](https://support.stripe.com/questions/enabling-access-to-raw-card-data-apis). You can use the following text in the email:
 
-```
-Subject: Request to enable raw card data APIs
-
-Hi Stripe team,
-
-Please enable raw card data APIs on our Stripe account.
-
-Stripe account ID: <acct_xxxxxxxxxxxx>
-Business description: <one sentence about your business and the countries you operate in>
-
-We use Juspay Hyperswitch, a PCI DSS v4.0 Level 1 Service Provider, to manage our payments. Hyperswitch collects and stores our customers' card details and sends them to Stripe on our behalf. Our own servers do not store, process, or transmit card data.
-
-We have attached Hyperswitch's PCI DSS Attestation of Compliance (AOC). Please let us know if you need anything else.
-
-Thanks,
-<your name>
-<your company>
-```
-
-{% hint style="info" %}
-This template assumes that Hyperswitch Cloud handles all your card data. If your own servers also handle card data, edit the description to match your setup. Stripe may also ask for your own PCI document, such as an SAQ A that lists Hyperswitch as your third-party service provider in Part 2f.
-{% endhint %}
+* Attach our PCI DSS AoC certificate and copy our Support team (support.global@juspay.io).
+* Stripe Account id: <`Enter your account id:` you can find it [here](https://dashboard.stripe.com/settings/user)>
+* A detailed business description: <`One sentence about your business`>. The business operates across `xx` countries and has customers across the world.
+* Feature Request: We are using Hyperswitch, a Level 1 PCI DSS v4.0 compliant Payments Orchestrator, to manage payments on our website. In addition to Stripe, since we are using other processors as well to process payments across multiple geographies, we wanted to use Hyperswitch to collect card details and send the raw card data to Stripe. So, please enable raw card data APIs on our Stripe account. We've attached Hyperswitch's PCI DSS AoC for reference.
 
 ### Accessing the PCI AOC Document:
 
