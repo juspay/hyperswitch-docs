@@ -7,6 +7,8 @@ A 1:1 rule expects one entry on each side: one order in the OMS, one payment at 
 The rule can't match this on its own — it was told to expect one-to-one. The fix is a one-time manual action: **link the extra entry to the existing transaction**, turning that one transaction into a many-to-1 match.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Resolve_Transaction_Payment_Exceptions_for_Split_Payments__Nm3et72VThqOBAfkOKg5ag" %}
+Walkthrough: resolve exceptions for split payments
+{% endembed %}
 
 ### The example
 

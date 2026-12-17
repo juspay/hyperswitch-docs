@@ -16,6 +16,8 @@ In our demo setup that means **four files**:
 Your own files may have different names — what matters is that each file gets uploaded against the **right account**.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Manually_Uploading_Reconciliation_Files_in_Hyperswitch__18itv8Y7TWCu92MA_VC96g" %}
+Walkthrough: upload reconciliation files manually
+{% endembed %}
 
 ***
 
@@ -23,7 +25,7 @@ Your own files may have different names — what matters is that each file gets 
 
 Go to **Monitor → Pipelines** in the left sidebar.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.03.01 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.03.01 PM.png" alt="Reconciliation menu with Pipelines selected under Monitor"><figcaption></figcaption></figure>
 
 
 
@@ -33,7 +35,7 @@ This page is the home for everything file-related: every upload you (or an autom
 
 Click the **Upload** button at the top right.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.03.18 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.03.18 PM.png" alt="Upload File window with account and ingestion config fields and a file drop area"><figcaption></figcaption></figure>
 
 
 

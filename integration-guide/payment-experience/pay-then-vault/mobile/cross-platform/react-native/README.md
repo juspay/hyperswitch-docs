@@ -5,7 +5,7 @@ icon: react
 
 # React Native
 
-<figure><img src="../../../../../../.gitbook/assets/image (136).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../../../../../../.gitbook/assets/image (136).png" alt="Payment sheet on an Android phone with PayPal, Google Pay, card, Klarna and Afterpay options" width="375"><figcaption></figcaption></figure>
 
 Revolutionize your app's payment capabilities with the Juspay Hyperswitch React Native SDK, delivering a seamless and tailored Global Checkout Experience. The Juspay Hyperswitch Unified Checkout on React native is meticulously designed to provide an all-encompassing, unified, and optimized payment journey, ensuring exceptional conversion rates.
 

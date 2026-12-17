@@ -11,12 +11,14 @@ metaLinks:
 # Analytics & operations
 
 {% embed url="https://youtu.be/z_NzW3_9A_w" %}
+Video: analytics and operations
+{% endembed %}
 
 ### Payment Analytics
 
 Typical payment conversion funnel of a user through Juspay Hyperswitch involves five stages as shown below.
 
-<figure><img src="../../../.gitbook/assets/analytics.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/analytics.png" alt="Conversion funnel: payment created, checkout displayed, payment details entered, payment confirmed, payment successful"><figcaption></figcaption></figure>
 
 #### Understanding the payment conversion funnel <a href="#understanding-the-payment-conversion-funnel" id="understanding-the-payment-conversion-funnel"></a>
 

@@ -34,7 +34,7 @@ The tabs you see depend on your account's enabled features, connected processors
 
 The information at the top helps you confirm which profile you're editing.
 
-<figure><img src="../../.gitbook/assets/Group 1.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Group 1.svg" alt="Payment settings page with profile details and toggles for wallet billing and shipping details, retries and extended authorization"><figcaption></figcaption></figure>
 
 | Field                         | What it means                                                                                                                                                                                                          |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

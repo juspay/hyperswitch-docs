@@ -22,7 +22,7 @@ Through Hyperswitch, merchants can add external vault providers such as VGS, Has
 
 Cards are collected via the Hyperswitch Unified Checkout SDK and sent to the Hyperswitch server, which tokenizes them in an third-party vault. When processing payments, the Hyperswitch server retrieves the raw card details using the vault token and forwards the complete payment request to the PSP.
 
-![](../../../.gitbook/assets/vault-hs-ext-vault-flow.png)
+![Two ways to collect cards with an external vault: the external vault's SDK, or the Hyperswitch SDK and server](../../../.gitbook/assets/vault-hs-ext-vault-flow.png)
 
 <p align="center"><em> Hyperswitch SDKs for Card Collection and vaulting with thrid-party vault</em><br></p>
 
@@ -70,7 +70,7 @@ To integrate with the Hyperswitch Vault and third-party vault, you'll need to co
 
 In this approach, the Hyperswitch SDK is used to capture card details, but card storage and tokenization are handled by a third-party vault. Hyperswitch backend orchestrates payments using tokens issued by the third-party vault.
 
-![](../../../.gitbook/assets/vault-third-party-vault-pay-flow.png)
+![Sequence diagram of hosted Hyperswitch with an external vault, covering new card and saved card payments](../../../.gitbook/assets/vault-third-party-vault-pay-flow.png)
 
 <p align="center"><em>Payment flows with third-party vault integration</em><br></p>
 

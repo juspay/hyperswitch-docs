@@ -19,6 +19,8 @@ In this guide you'll look at both, in two places:
 By the end, you'll be able to answer: _"Which systems is my account reconciling, and what checks run between them?"_ — and you'll be ready to upload your first files in Guide 2.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_To_Navigate_The_Hyperswitch_Recon_Engine_Dashboard__rBR06cgRSL6-HW-9rNXqMQ" %}
+Walkthrough: navigate the Reconciliation dashboard
+{% endembed %}
 
 ***
 
@@ -26,7 +28,7 @@ By the end, you'll be able to answer: _"Which systems is my account reconciling,
 
 Go to **Operate → Overview** in the left sidebar.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 10.51.52 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 10.51.52 PM.png" alt="Account Balance Breakdown diagram connecting the OMS account to PSP1 and PSP2, and both to the Bank account"><figcaption></figcaption></figure>
 
 
 
@@ -41,7 +43,7 @@ With no data uploaded yet, the numbers will all be zero — ignore them for now.
 
 Go to **Configure → Rules Library** in the left sidebar.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 10.52.09 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 10.52.09 PM.png" alt="Rules Library listing four active rules: OMS to PSP1, OMS to PSP2, PSP1 to Bank and PSP2 to Bank"><figcaption></figcaption></figure>
 
 
 

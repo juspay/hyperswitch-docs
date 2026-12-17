@@ -73,7 +73,7 @@ There are multiple stages in a Payment flow depending on the payment methods tha
 
 **e) Confirming the payment:** After the customer clicks pay, the SDK calls the payments/confirm endpoint with the customer's payment method details and post response, it displays the payment status
 
-<figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image.png" alt="Payment flow in five steps: create a client secret, load the SDK, the customer enters details, the SDK sends them securely, and the site shows the result"><figcaption></figcaption></figure>
 
 Here's a more detailed version of the payment flow:
 

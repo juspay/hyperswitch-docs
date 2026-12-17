@@ -9,6 +9,8 @@ metaLinks:
 # Volume-Based Routing
 
 {% embed url="https://youtu.be/xpU3zmyD4b8" %}
+Video: volume-based routing
+{% endembed %}
 
 Volume-Based Routing distributes payment traffic across processors using fixed percentages, independent of transaction attributes. In the dashboard, this strategy is called **Volume Split**. The dashboard labels processors as gateways.
 

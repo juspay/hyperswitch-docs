@@ -16,7 +16,7 @@ A surcharge, sometimes called a checkout fee or service fee, is an additional fe
 
 ## How does it work?
 
-<figure><img src="../../../.gitbook/assets/Surcharge.drawio (1).svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Surcharge.drawio (1).svg" alt="Surcharge flowchart: the surcharge comes from the create request or the surcharge rules, and is added to the original amount before the connector is called"><figcaption></figcaption></figure>
 
 Hyperswitch supports surcharge for most payment processors and you can configure surcharge through two ways:
 
