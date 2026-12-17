@@ -77,19 +77,19 @@ Power only what you need with Hyperswitch’s modular architecture. You can pick
 
 <summary><strong>Power Only What You Need with Hyperswitch’s Modular Architecture</strong></summary>
 
-[Intelligent Routing →](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/intelligent-routing)
+[Intelligent Routing →](integration-guide/workflows/intelligent-routing/README.md)
 
 Dynamically route transactions based on geography, cost, or success rate to reduce failures and fees.
 
-[Revenue Recovery →](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/revenue-recovery)
+[Revenue Recovery →](other-features/payments-modules/revenue-recovery/README.md)
 
 Recover failed payments using machine learning–based retry logic that adapts to card network behavior.
 
-[Vault (Tokenization) →](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/vault)
+[Vault (Tokenization) →](integration-guide/workflows/vault/README.md)
 
 Securely store and reuse payment credentials across providers — ideal for subscriptions and saved cards.
 
-[Cost Observability →](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/ai-powered-cost-observability)
+[Cost Observability →](other-features/payments-modules/ai-powered-cost-observability/README.md)
 
 Gain real-time visibility into your processing costs and optimize spend across processors.
 
@@ -97,11 +97,11 @@ Gain real-time visibility into your processing costs and optimize spend across p
 
 Automatically match transaction data across banks, PSPs, and internal systems to reduce manual effort.
 
-[3DS Decision Manager →](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/3ds-decision-manager)
+[3DS Decision Manager →](integration-guide/workflows/3ds-decision-manager/README.md)
 
 Apply 3DS only when necessary, minimizing friction while keeping fraud under control.
 
-[Payment Orchestration →](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration)
+[Payment Orchestration →](other-features/payment-orchestration/README.md)
 
 Automate disbursements to vendors or sellers with rule-based routing logic.
 
@@ -159,19 +159,19 @@ Deliver seamless, flexible, and localized payment flows that drive higher conver
 
 <summary><strong>Create Seamless Checkout Experiences That Convert</strong></summary>
 
-[Customizable Checkout SDK (Web) →](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide/web)\
+[Customizable Checkout SDK (Web) →](integration-guide/payment-experience/pay-then-vault/web/README.md)\
 Embed a native, responsive checkout experience into your website with full control over styling and flow.
 
-[Click to Pay →](https://docs.hyperswitch.io/other-features/click-to-pay)\
+[Click to Pay →](other-features/click-to-pay/README.md)\
 Enable frictionless, one-click payments for returning users using wallets and saved cards.
 
-[Payment Methods Management →](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/quickstart/payment-methods-setup)\
+[Payment Methods Management →](integration-guide/payment-suite/payment-method-card/payment-methods-management.md)\
 Dynamically configure and prioritize payment methods based on geography, currency, and user preference.
 
-[Alternate Payment Methods (APMs) →](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/quickstart/payment-methods-setup)\
+[Alternate Payment Methods (APMs) →](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/payment-methods-setup)\
 Offer support for UPI, wallets, and local payment options to meet your customers where they are.
 
-[Integration Guide Overview →](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide)\
+[Integration Guide Overview →](integration-guide/payment-suite/README.md)\
 Explore the full set of tools and options to deliver a branded and consistent payment experience across platforms.
 
 </details>
@@ -184,19 +184,19 @@ Operate at scale with tools to manage accounts, monitor transactions, handle dis
 
 <summary><strong>Operate and Monitor Your Payment Stack</strong></summary>
 
-[Manage Accounts and Profiles →](https://docs.hyperswitch.io/explore-hyperswitch/account-management/multi-tenancy-with-hyperswitch)\
+[Manage Accounts and Profiles →](integration-guide/account-management/multiple-accounts-and-profiles/README.md)\
 Create, manage, and operate across multiple merchant accounts and profiles with full multi-tenancy support.
 
-[Analytics and Operations →](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations)\
+[Analytics and Operations →](integration-guide/account-management/analytics-and-operations/README.md)\
 Gain real-time visibility into transaction performance, routing behavior, and operational metrics.
 
-[Disputes and Chargebacks →](https://docs.hyperswitch.io/explore-hyperswitch/account-management/disputes)\
+[Disputes and Chargebacks →](integration-guide/account-management/disputes.md)\
 Monitor, respond to, and manage disputes or chargebacks from a centralized operations interface.
 
-[Surcharge Management →](https://docs.hyperswitch.io/explore-hyperswitch/account-management/surcharge)\
+[Surcharge Management →](integration-guide/workflows/surcharge/README.md)\
 Apply dynamic surcharges or convenience fees based on card type, geography, or business logic.
 
-[Full Operations Overview →](https://docs.hyperswitch.io/explore-hyperswitch/account-management)\
+[Full Operations Overview →](integration-guide/account-management/README.md)\
 Explore the complete set of tools available for scaling your payment operations with confidence.
 
 </details>
@@ -211,15 +211,15 @@ Take your Hyperswitch integration to production with confidence. Set up environm
 
 Build with confidence on an architecture designed for compliance, low-latency scaling, and enterprise-grade uptime.
 
-[Security and Compliance →](https://docs.hyperswitch.io/explore-hyperswitch/overview/security)\
+[Security and Compliance →](other-features/security-and-compliance/README.md)\
 Protect sensitive data and meet global compliance standards like PCI DSS with secure-by-default components.
 
-[Latency →](https://docs.hyperswitch.io/learn-more/hyperswitch-architecture/a-payments-switch-with-virtually-zero-overhead)\
+[Latency →](about-hyperswitch/hyperswitch-architecture/a-payments-switch-with-virtually-zero-overhead.md)\
 Scale effortlessly with a stateless architecture designed to handle high-throughput payment workloads with near-zero overhead.
 
 Here's how [Hyperswitch handles horizontal scaling under high throughput](https://deepwiki.com/search/how-does-hyperswitch-handle-ho_8bba708f-e768-465c-8e24-953f7a60da72#1)
 
-[Reliability →](https://docs.hyperswitch.io/learn-more/hyperswitch-architecture)\
+[Reliability →](about-hyperswitch/hyperswitch-architecture/README.md)\
 Achieve consistent uptime and resiliency through modular design and built-in fault tolerance.
 
 Here's how [Hyperswitch handles idempotency and message ordering](https://deepwiki.com/search/what-guarantees-does-the-syste_1bc51ad9-d897-4d9a-bce6-7d0a19cf00c4#1).
@@ -232,7 +232,7 @@ Here's how [Hyperswitch handles idempotency and message ordering](https://deepwi
 
 <summary>Take Hyperswitch into production</summary>
 
-[How to Go Live with Hyperswitch →](https://docs.hyperswitch.io/self-hosting/production-deployment/going-live)\
+[How to Go Live with Hyperswitch →](https://docs.hyperswitch.io/self-hosting/guides-for-self-hosting/going-live)\
 Follow our go-live checklist to launch with confidence — covering setup, credentials, security, and monitoring.
 
 </details>
@@ -249,6 +249,6 @@ Follow our go-live checklist to launch with confidence — covering setup, crede
 ### Developer Resources
 
 * [API Reference →](https://api-reference.hyperswitch.io/introduction)
-* [SDK Documentation →](https://docs.hyperswitch.io/learn-more/sdk-payment-flows)
-* [Postman Collection →](https://docs.hyperswitch.io/self-hosting/hyperswitch-open-source/README#use-postman)
+* [SDK Documentation →](about-hyperswitch/sdk-payment-flows.md)
+* [Postman Collection →](https://docs.hyperswitch.io/self-hosting/want-to-explore/account-setup/using-postman)
 * [GitHub Repository →](https://github.com/juspay/hyperswitch)

@@ -38,6 +38,6 @@ The unified dashboard offers the merchants ability to enable or disable APMs via
 
 To start collecting payments via the APM of your choice, follow these simple steps:
 
-* [Install the Hyperwidgets SDK following these steps.](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/node-and-react)
+* [Install the Hyperwidgets SDK following these steps.](../web/react-with-rest-api-integration.md)
   * As we have a single SDK to manage all APMs, thus the integration steps are similar to the ones for integrating Unified Checkout.
-* [For customizations on the Checkout Page follow this guide.](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide/web)
+* [For customizations on the Checkout Page follow this guide.](../web/README.md)

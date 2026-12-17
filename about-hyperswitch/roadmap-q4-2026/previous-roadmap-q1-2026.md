@@ -85,7 +85,7 @@ We plan to expand connector coverage with new PSP integrations including Banco D
 
 We also plan to enhance existing integrations to expand payment method coverage and improve reliability. This will include Payload (ACH), Itau Bank (Pix, Boleto), Stripe Connect (Apple Pay, Google Pay), Dwolla (ACH recurring), Worldpay WPG (3DS cards with fraud ID), Xendit (QRIS), and Deutsche Bank.
 
-[Learn more about the existing Connectors supported in Hyperswitch here.](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+[Learn more about the existing Connectors supported in Hyperswitch here.](https://docs.hyperswitch.io/integrations)
 
 #### Vault <a href="#vault" id="vault"></a>
 
@@ -109,7 +109,7 @@ We plan to support configurable and merchant-defined token formats across Vault 
 
 We plan to add analytics, audit trails, and observability capabilities for the Vault service, improving traceability, governance, and operational debugging.
 
-[Learn more about the existing Vault Services and workflows here.](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/vault)
+[Learn more about the existing Vault Services and workflows here.](../../integration-guide/workflows/vault/README.md)
 
 #### Authentication and Checkout Experience <a href="#authentication-and-checkout-experience" id="authentication-and-checkout-experience"></a>
 
@@ -141,7 +141,7 @@ We plan to enable subscription-based events across SDK flows, allowing merchants
 
 We plan to support custom in SDK messaging so merchants can configure and display contextual messages (info, warnings, errors, compliance text) within the Hyperswitch SDK UI, with an optional fallback to default SDK messaging for a consistent user experience.
 
-[Learn more about the existing Authentication and Checkout Experience capabilities here.](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls)
+[Learn more about the existing Authentication and Checkout Experience capabilities here.](../../integration-guide/payment-experience/README.md)
 
 #### Revenue Recovery <a href="#revenue-recovery" id="revenue-recovery"></a>
 
@@ -157,7 +157,7 @@ We plan to add analytics that provide merchants with real-time visibility into r
 
 We plan to support using self-hosted orchestration with Juspay-hosted revenue recovery, enabling merchants to adopt recovery improvements without changing their orchestration deployment model.
 
-[Learn more about the existing Revenue Recovery features and workflows here.](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/revenue-recovery)
+[Learn more about the existing Revenue Recovery features and workflows here.](../../other-features/payments-modules/revenue-recovery/README.md)
 
 #### Reconciliation <a href="#reconciliation" id="reconciliation"></a>
 
@@ -167,7 +167,7 @@ We are enhancing reconciliation with **Tolerance Rules** and **Aging** to reduce
 
 Aging provides visibility into unmatched transactions and enables configurable time-based thresholds to proactively identify stale items. We plan to provide visibility into transactions awaiting a match and allow time-based threshold monitoring to help teams track stale reconciliation items.
 
-[Learn more about the existing Reconciliation features and workflows here](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/reconciliation).
+[Learn more about the existing Reconciliation features and workflows here](../../other-features/payments-modules/reconciliation-product/README.md).
 
 #### Control Centre <a href="#control-centre" id="control-centre"></a>
 

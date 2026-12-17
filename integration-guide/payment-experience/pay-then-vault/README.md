@@ -75,7 +75,7 @@ Read more - [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/
 
 **Status Progression:** `processing` → `requires_customer_action` → `succeeded`
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/explore-hyperswitch/workflows/3ds-decision-manager)
+Read more - [link](../../workflows/3ds-decision-manager/README.md)
 
 #### Recurring payments and Payment storage <a href="#recurring-payments-and-payment-storage" id="recurring-payments-and-payment-storage"></a>
 
@@ -112,13 +112,13 @@ Storing `payment_method_id` (which is a token representing the actual payment in
 
 ![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-abd9b3e7c0c1d24d61e4a99cd7586670841e1f3c%252Fimage%2520%28174%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=b6b295b\&sv=2)
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 **4. Merchant-Initiated Transaction (MIT) Execution**
 
 ![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-cc0a650c7ce3f037c769bf94776a7c9dac0a08c9%252Fimage%2520%28175%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=844c48d4\&sv=2)
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 #### Status Flow Summary <a href="#status-flow-summary" id="status-flow-summary"></a>
 

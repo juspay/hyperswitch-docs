@@ -87,7 +87,7 @@ _<mark style="color:blue;">Learn more about the existing Core Orchestration and 
 
     We are expanding the Proxy API to support merchants who choose to integrate solely with Hyperswitch Vault services. This will allow merchants to pass a card token in their requests, which Hyperswitch will substitute with the actual card details before routing the call to the target connector.
 
-_<mark style="color:blue;">Learn more about the existing Vault Services and workflows</mark>_ [_<mark style="color:blue;">here</mark>_](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/vault)
+_<mark style="color:blue;">Learn more about the existing Vault Services and workflows</mark>_ [_<mark style="color:blue;">here</mark>_](../../integration-guide/workflows/vault/README.md)
 
 #### **Authentication and Checkout Experience**
 
