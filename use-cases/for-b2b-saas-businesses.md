@@ -48,7 +48,7 @@ Enjoy hassle-free compliance with evolving regulatory standards, maintaining top
 
 * [Compliance and data security](https://docs.hyperswitch.io/security-and-compliance/overview)
 * [Data privacy](https://docs.hyperswitch.io/security-and-compliance/security)
-* [PCI compliance](https://docs.hyperswitch.io/security-and-compliance/pci-compliance)
+* [PCI compliance](https://docs.hyperswitch.io/other-features/security-and-compliance/pci-compliance)
 
 {% content-ref url="for-e-commerce-businesses.md" %}
 [for-e-commerce-businesses.md](for-e-commerce-businesses.md)
