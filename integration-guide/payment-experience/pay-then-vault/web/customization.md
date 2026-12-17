@@ -78,7 +78,7 @@ This layout optimizes for faster repeat payments while still supporting new paym
 
 **One-click wallets** such as Google Pay, Apple Pay, and PayPal are always shown at the top of the checkout to enable faster, low-friction payments. This is available for both Accordion and Tabs layout.
 
-```
+```javascript
 var paymentElementOptions = {
    layout: {
     savedMethodCustomization: {

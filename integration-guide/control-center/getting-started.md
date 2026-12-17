@@ -38,7 +38,7 @@ You'll be taken to Test mode by default. Access to Production mode is granted on
 
 This is the concept new users trip on the most. Everything in the Control Center is scoped to a three-level hierarchy:
 
-```
+```text
 Organization              ← your company (top-level tenant)
   └── Merchant Account     ← a business/brand under the org
         └── Business Profile ← an environment or product line

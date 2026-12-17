@@ -74,7 +74,7 @@ Ensure every user who will sign in via SSO already has a Hyperswitch account. In
 
 Once configured, the Hyperswitch team shares a dedicated login URL for your organization, of the form:
 
-```
+```text
 https://app.hyperswitch.io/dashboard/login?auth_id=<your-auth-id>
 ```
 
