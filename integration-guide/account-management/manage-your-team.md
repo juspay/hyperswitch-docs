@@ -10,7 +10,7 @@ metaLinks:
 
 You can manage your team - invite / add new users, assign roles and update roles (upcoming) - through the Hyperswitch control center. Currently, Hyperswitch provides 7 default roles for you to configure.
 
-<figure><img src="../../.gitbook/assets/stack-architecture.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/stack-architecture.svg" alt="Organization, merchant and profile hierarchy for separate US and EU stacks, and one user holding different roles in each"><figcaption></figcaption></figure>
 
 ### Default Roles
 
@@ -118,11 +118,11 @@ This feature allows organisations to create roles with specific permissions that
 
 
 
-<figure><img src="../../.gitbook/assets/Screenshot 2026-08-27 at 11.18.21 AM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2026-08-27 at 11.18.21 AM.png" alt="Roles tab in Team management showing which permissions each role has, with the Create custom roles button"><figcaption></figcaption></figure>
 
 * Define scope, and set permissions for the custom role you want to create.
 
-<figure><img src="../../.gitbook/assets/Screenshot 2024-09-11 at 1.11.44 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2024-09-11 at 1.11.44 PM.png" alt="Create custom role page with role scope, role name and a list of permissions"><figcaption></figcaption></figure>
 
 ### Assigning Roles and Permissions: A Walkthrough
 
@@ -133,6 +133,6 @@ The process of assigning roles and permissions is straightforward:
 
 
 
-<figure><img src="../../.gitbook/assets/Group 1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Group 1.png" alt="Team management page in the Control Center, with users, their roles and the Invite users button"><figcaption></figcaption></figure>
 
 3. **Modifying Roles**: Existing users’ roles can be adjusted as needed, accommodating changes in responsibilities or positions. This is an upcoming feature.

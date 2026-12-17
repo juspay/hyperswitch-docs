@@ -13,6 +13,8 @@ Use this when a file shows errors, when **Needs Manual Review** is above zero, o
 ***
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Process_OMS_Manual_Uploads_and_Filter_Transformations__K1E3QaIfR-m-y-FeHwbfGg" %}
+Walkthrough: process manual OMS uploads and filter transformations
+{% endembed %}
 
 ### Step 1: Open the file's transformation runs
 
@@ -34,7 +36,7 @@ This is the file to open when someone asks _"why did 30 rows not make it in?"_ �
 
 Click the run card itself and a **details pane opens on the right**. This is the full explanation of how your file was read, top to bottom:
 
-<figure><img src="../../../../../.gitbook/assets/Screenshot 2026-08-26 at 12.14.40 AM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../../.gitbook/assets/Screenshot 2026-08-26 at 12.14.40 AM.png" alt="Transformation run panel showing row totals, parsing details, skip rules and field rules"><figcaption></figcaption></figure>
 
 
 

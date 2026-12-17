@@ -10,7 +10,7 @@ Both systems show **100.00**, but the transaction still says **Data Mismatch**. 
 
 Your matching rule checks more than money. In this setup, it links the OMS **Order Id** to the PSP 1 **Merchant Reference**, then validates the reference, **Status**, **Amount**, and **Currency**. A difference in status can keep the transaction from matching even when the amounts agree.
 
-<figure><img src="../../../../../.gitbook/assets/Screenshot 2026-09-20 at 1.43.58 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../../.gitbook/assets/Screenshot 2026-09-20 at 1.43.58 PM.png" alt="Matching rule linking the OMS order ID to the PSP1 merchant reference, then comparing reference, status, amount and currency"><figcaption></figcaption></figure>
 
 
 

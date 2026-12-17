@@ -13,6 +13,8 @@ Sometimes you don't want to resolve exceptions one by one — you want to clear 
 **Voiding** a transaction means telling the system: _"Don't try to reconcile this — set it aside."_ Voided transactions are taken out of your open exceptions and out of your match-rate numbers. They're not deleted — they stay visible with a full audit trail of who voided them, when, and why.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Ignore_Data_Mismatch_Transactions_in_Hyperswitch__7sWUPBCyTDSxn4D3k7G3bQ" %}
+Walkthrough: set aside data mismatch transactions
+{% endembed %}
 
 ### When would I use this?
 

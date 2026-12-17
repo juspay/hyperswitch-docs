@@ -200,7 +200,7 @@ Each class name used in a selector supports an allowlist of CSS properties that 
 
 **Tabs**
 
-<figure><img src="https://hyperswitch.io/img/site/rulesTabs.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://hyperswitch.io/img/site/rulesTabs.png" alt="Payment method tabs labelled with the CSS classes .Tab, .TabIcon and .TabLabel"><figcaption></figcaption></figure>
 
 | Class Name   | States     | Pseudo-Classes                     | Pseudo-Elements |
 | ------------ | ---------- | ---------------------------------- | --------------- |
