@@ -17,25 +17,25 @@ This section covers the steps to setup surcharge manager using the Hyperswitch C
 
 **Step 2:** Click on create new button
 
-<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 6.49.56 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 6.49.56 PM.png" alt="Surcharge page under Workflow with the Create New button"><figcaption></figcaption></figure>
 
 **Step 3:** Enter the rule name, description and configure your desired rule by selecting the operators and values for the various fields
 
-<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 5.42.22 PM (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 5.42.22 PM (1).png" alt="Surcharge rule being created for an amount of 500 and currency USD, with a surcharge rate of 10 and 10% tax on the surcharge"><figcaption></figcaption></figure>
 
 **Step 5:** Add more rules using the plus icon on the top right of the current rule panel
 
-<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 6.38.04 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Screenshot 2024-03-04 at 6.38.04 PM.png" alt="Second surcharge rule added for an amount of 1000 and currency EUR, with a fixed surcharge of 20 and 20% tax on the surcharge"><figcaption></figcaption></figure>
 
 **Step 6:** Click save to configure and activate the rule
 
-<figure><img src="../../../.gitbook/assets/Screenshot 2024-04-15 at 1.38.07 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Screenshot 2024-04-15 at 1.38.07 PM.png" alt="Active surcharge configuration showing two rules, one for USD and one for EUR"><figcaption></figcaption></figure>
 
 **Step 7:** Your rule is now successfully configured and Surcharge would be applied to all payments conforming to this rule.
 
 To create a test payment, Go to Home and click on Try a test payment.
 
-<figure><img src="../../../.gitbook/assets/Screenshot 2024-07-02 at 1.04.09 PM.png" alt=""><figcaption><p>Test payment</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Screenshot 2024-07-02 at 1.04.09 PM.png" alt="Test checkout for a 5 USD card payment, with a note that a surcharge of up to 0.55 USD applies"><figcaption><p>Test payment</p></figcaption></figure>
 
 **Note:**&#x53;urcharge manager supports only one active configuration at a time. Multiple rules can be combined into a single configuration as shown in the example
 

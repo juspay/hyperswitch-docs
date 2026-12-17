@@ -16,7 +16,7 @@ Juspay Hyperswitch provides a code transformer that allows the merchant to lever
 
 The unified dashboard offers the merchants ability to enable or disable APMs via any PSP. The dashboard also offers capabilities like - Analytics, Operations, Refunds, Chargebacks, and Reconciliation.
 
-<figure><img src="../../../../.gitbook/assets/image (31).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/image (31).png" alt="Hyperwidget sequence diagram between the merchant server, merchant client, Hyperwidget SDK and Juspay server"><figcaption></figcaption></figure>
 
 ### Supported APM features
 

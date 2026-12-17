@@ -45,11 +45,11 @@ To activate split Transactions:
 
 No custom orchestration logic is required on the merchant side beyond standard SDK integration.
 
-<figure><img src="../.gitbook/assets/Screen Recording 2026-02-04 at 9 (1).gif" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/Screen Recording 2026-02-04 at 9 (1).gif" alt="Screen recording of the steps to enable split payments in the Control Center"><figcaption></figcaption></figure>
 
 ### Juspay Hyperswitch Split Payments Flow
 
-<figure><img src="../.gitbook/assets/Untitled (12).svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/Untitled (12).svg" alt="Split payments sequence diagram: check the gift card balance, charge the primary payment method, then charge the gift card"><figcaption></figcaption></figure>
 
 #### 1. Payment Initialization
 

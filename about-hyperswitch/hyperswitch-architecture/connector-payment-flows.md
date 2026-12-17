@@ -34,7 +34,7 @@ Then, the system proceeds to build the actual authorization request:
 
 **Example Diagram**
 
-<figure><img src="../../.gitbook/assets/Slide 16_9 - 130.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Slide 16_9 - 130.jpg" alt="Pre-processing flow diagram: Hyperswitch makes a pre-processing call to the payment gateway before authorizing the payment"><figcaption></figcaption></figure>
 
 ## Authorization Flow
 
@@ -55,4 +55,4 @@ The flow includes intelligent decision-making capabilities:
 
 **Example Diagram**
 
-<figure><img src="../../.gitbook/assets/Slide 16_9 - 129.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Slide 16_9 - 129.jpg" alt="Authorization flow diagram between the client application, Hyperswitch router, transformer logic and payment gateway"><figcaption></figcaption></figure>

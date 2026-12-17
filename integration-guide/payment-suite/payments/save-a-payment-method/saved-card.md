@@ -16,7 +16,7 @@ The merchant uses the Hyperswitch Dashboard to configure connectors, routing rul
 
 ### **New User (Payments SDK)**
 
-<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Vaulting.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Vaulting.svg" alt="Sequence diagram of a new customer paying through the Payments SDK, after which the card is stored in the Hyperswitch Vault"><figcaption></figcaption></figure>
 
 #### **1. Create Payment (Server-Side)**
 
@@ -98,7 +98,7 @@ The final payment and vaulting status is returned to the SDK, which redirects th
 
 ### **Returning or Repeat User (Payments SDK)**
 
-<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Stored.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Stored.svg" alt="Sequence diagram of a returning customer paying with a saved card through the Payments SDK, with card data retrieved from the Hyperswitch Vault"><figcaption></figcaption></figure>
 
 #### **1. Create Payment (Server-Side)**
 

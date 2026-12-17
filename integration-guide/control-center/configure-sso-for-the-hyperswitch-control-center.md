@@ -40,7 +40,7 @@ In your IdP admin console (the Okta Admin Console), create a new **OIDC Web appl
 
 > **Important:** The `email` claim is mandatory — sign-in is matched to the user's Hyperswitch account by email address. If your IdP does not return an email claim, SSO sign-in will fail.
 
-<figure><img src="../../.gitbook/assets/okta-client-credentials.png" alt=""><figcaption><p>Sample Okta configuration</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/okta-client-credentials.png" alt="Okta application settings showing the client ID, client secret authentication and client secrets"><figcaption><p>Sample Okta configuration</p></figcaption></figure>
 
 #### Step 2: Share your configuration with Hyperswitch
 
@@ -66,11 +66,11 @@ Ensure every user who will sign in via SSO already has a Hyperswitch account. In
 
 
 
-<figure><img src="../../.gitbook/assets/Screenshot 2026-08-14 at 5.57.45 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2026-08-14 at 5.57.45 PM.png" alt="Control Center login page with email and password fields and a Continue with Okta button"><figcaption></figcaption></figure>
 
 
 
-<figure><img src="../../.gitbook/assets/Screenshot 2026-08-14 at 5.57.58 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2026-08-14 at 5.57.58 PM.png" alt="Control Center login page showing only a Continue with Okta button"><figcaption></figcaption></figure>
 
 
 

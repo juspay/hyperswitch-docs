@@ -21,7 +21,7 @@ At Juspay Hyperswitch, we prioritize data security and adhere to PCI DSS standar
 
 The Hyperswitch application employs multiple layers of encryption to safeguard sensitive card information during transmission between components as explained below. Our security framework is designed to meet PCI standards, ensuring maximum protection and confidentiality for all card-related data.
 
-<figure><img src="../../.gitbook/assets/system1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/system1.jpg" alt="Card data flow: the client SDK sends encrypted card data to the app server, which stores it in the card vault and shares only masked details with the Control Center"><figcaption></figcaption></figure>
 
 #### 1. Accepting Card Data
 
@@ -58,7 +58,7 @@ At Hyperswitch, we place the utmost importance on safeguarding sensitive data, i
 * **Masked Transmission**: All sensitive data remains masked during transmission and is never permanently stored on local systems.
 * **Multi-Layered Encryption**: Data is encrypted at every critical juncture, ensuring robust protection against breaches.
 
-<figure><img src="../../.gitbook/assets/Key Manager Service (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Key Manager Service (1).jpg" alt="Data encryption diagram: a secrets manager protects the data encryption keys, which encrypt merchant, connector and customer data with AES-256 GCM"><figcaption></figcaption></figure>
 
 From the image above, the Key Manager Service is optional. If it is not implemented, the application itself will handle key management.
 

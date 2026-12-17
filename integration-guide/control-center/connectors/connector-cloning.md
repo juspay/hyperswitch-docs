@@ -29,6 +29,8 @@ When you clone a connector, the new copy in the destination profile gets:
 ### How to clone a connector
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Clone_a_PayPal_Connector_Profile_in_Hyperswitch__QwbwY87OSYO9iuIDl-hKcA" %}
+Walkthrough: clone a PayPal connector to another business profile
+{% endembed %}
 
 1. Go to the connector's detail page in the business profile you want to clone **from**.
 2. Click **Clone connector**.

@@ -23,6 +23,8 @@ This section covers:
 The **Connectors → Payment Processors** screen lists everything you've connected and lets you add more.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Connect_Adyen_Payment_Processor_in_Hyperswitch__FH8Z-axoT4S44XvmHppEKg" %}
+Walkthrough: connect Adyen as a payment processor
+{% endembed %}
 
 #### Adding a processor
 
