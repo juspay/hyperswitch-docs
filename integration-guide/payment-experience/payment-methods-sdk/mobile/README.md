@@ -1,5 +1,5 @@
 ---
-icon: mobile
+description: Collect and vault cards in Android, iOS and React Native apps, then charge them from your server
 ---
 
 # Mobile

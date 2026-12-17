@@ -1,3 +1,7 @@
+---
+description: Generate payment, refund, dispute and payout reports from the Control Center as CSV files
+---
+
 # Reporting
 
 ## Reports

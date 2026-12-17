@@ -1,4 +1,5 @@
 ---
+description: How Hyperswitch stores payment data using a Redis cache, persistent storage and the Drainer
 metaLinks:
   alternates:
     - storage.md

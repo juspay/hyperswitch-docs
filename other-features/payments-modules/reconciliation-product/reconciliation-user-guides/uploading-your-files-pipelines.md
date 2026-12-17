@@ -1,3 +1,7 @@
+---
+description: Upload order, processor and bank files to Reconciliation and confirm they were processed
+---
+
 # Uploading Your Files (Pipelines)
 
 _Time needed: \~10 minutes · You'll need your report files downloaded and ready_

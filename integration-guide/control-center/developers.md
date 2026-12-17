@@ -1,3 +1,7 @@
+---
+description: Manage API keys, webhooks and payment settings in the Control Center
+---
+
 # Developers
 
 ## Developers

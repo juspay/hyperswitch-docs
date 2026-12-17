@@ -1,3 +1,7 @@
+---
+description: Find out why two systems show different amounts for a payment and resolve the exception
+---
+
 # Resolving Amount Mismatch Exceptions
 
 _Time needed: \~10 minutes · Works on the Exceptions screen_

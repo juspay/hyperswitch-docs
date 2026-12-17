@@ -1,5 +1,5 @@
 ---
-icon: react
+description: Reference for the hooks, components and props in the Hyperswitch React SDK
 ---
 
 # React

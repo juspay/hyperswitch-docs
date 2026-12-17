@@ -1,4 +1,5 @@
 ---
+description: How Hyperswitch connects merchants to multiple processors while adding very little latency
 metaLinks:
   alternates:
     - a-payments-switch-with-virtually-zero-overhead.md
