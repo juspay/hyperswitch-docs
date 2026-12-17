@@ -1,3 +1,7 @@
+---
+description: Additional offer types available on request, including product-based promotions and rewards
+---
+
 # Additional Offer Capabilities
 
 Create more reasons for customers to buy with personalized promotions, product discounts, and rewards. Explore these additional offer capabilities with Hyperswitch, available on request.

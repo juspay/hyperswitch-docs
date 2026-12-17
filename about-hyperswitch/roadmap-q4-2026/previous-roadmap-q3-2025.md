@@ -31,7 +31,7 @@ Earlier this year, Hyperswitch was made more modular to provide businesses with 
 3. **Cost Observability:** Tracking and reducing payment processing costs via PSP reports.
 4. **Authentication:** Data driven 3DS routing decision system and unified authentication SDK to encompass the diversity of authentication products.
 5. **Intelligent Routing:** Routing service to dynamically select the most optimal PSP/ network in real time exploring/exploiting/managing multiple objectives simultaneously.
-6. ​​**Alternate Payment Method Widgets:** Embracing the ever expanding diversity of payment methods and payment experiences through orchestration, and a simple add-on button to Checkout.
+6. **Alternate Payment Method Widgets:** Embracing the ever expanding diversity of payment methods and payment experiences through orchestration, and a simple add-on button to Checkout.
 7. **Revenue Recovery:** A payment recovery sub-system with a customizable retry engine that reduces passive churn to recover failed subscription payments.
 8. **Reconciliation:** Improving Finops efficiency in multi-acquirer settlement reconciliation.
 

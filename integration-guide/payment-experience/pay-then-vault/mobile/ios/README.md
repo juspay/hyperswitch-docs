@@ -5,7 +5,7 @@ icon: apple
 
 # iOS
 
-<figure><img src="../../../../../.gitbook/assets/image (150).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../../../../../.gitbook/assets/image (150).png" alt="Payment sheet on an iPhone with PayPal, Apple Pay, card, Klarna and Afterpay options" width="375"><figcaption></figcaption></figure>
 
 **Checkout the working demo of unified checkout by clicking on the link below**
 

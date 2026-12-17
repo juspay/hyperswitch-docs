@@ -1,3 +1,7 @@
+---
+description: Manage API keys, webhooks and payment settings in the Control Center
+---
+
 # Developers
 
 ## Developers
@@ -26,6 +30,8 @@ API keys authenticate requests from your servers to Hyperswitch. Your integratio
 4. Use **Test keys** while developing; generate **Live keys** only when you go to production.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_To_Create_A_New_API_Key_In_Hyperswitch__yCo1jmdPS_yVVcMUh1eTYQ" %}
+Walkthrough: create a new API key in the Control Center
+{% endembed %}
 
 #### Good practices
 
@@ -49,6 +55,8 @@ API keys authenticate requests from your servers to Hyperswitch. Your integratio
 4. Save and send a **test event(eg. test payment)** to confirm your endpoint responds.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Configuring_and_Testing_Webhooks_in_Hyperswitch__px5kHeD6TVelR0EZVXihXw" %}
+Walkthrough: configure and test webhooks in the Control Center
+{% endembed %}
 
 ***
 

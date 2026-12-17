@@ -1,3 +1,7 @@
+---
+description: Trace a payment between systems and understand its reconciliation status
+---
+
 # Following a Payment (Transactions)
 
 _Time needed: \~15 minutes · Do this after your files are uploaded and verified (Guides 2–3)_
@@ -18,6 +22,8 @@ One transaction = one payment, seen from both sides of one hop.
 **The date filter works on your file's dates.** The date range (top right) filters by each transaction's **effective date** — the date recorded _inside your file_, not when you uploaded it. During setup we also configure the timezone your files are written in, so the dates you see here line up with the dates your own systems show. Practical upshot: to find yesterday's payments, filter for yesterday — regardless of when the file was uploaded.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Navigate_and_Filter_Recon_Engine_Transactions__Ild1sqfGTyWuzZ2MmlijDg" %}
+Walkthrough: navigate and filter reconciliation transactions
+{% endembed %}
 
 ### Step 1: Pick a hop (tab) and read the table
 
@@ -57,7 +63,7 @@ Switch to the **PSP 1 ↔ Bank** tab. This hop behaves differently, on purpose.
 
 PSPs don't transfer money order by order — they batch it. Many payments on the PSP side become **one payout** on the bank statement. The rule for this hop (a _many-to-one_ rule, as you saw in the Rules Library) knows this: it groups the PSP entries and matches the group's **total** against the single bank credit.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.51.42 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.51.42 PM.png" alt="Transaction detail page for a matched PSP1 to Bank transaction, listing its individual entries"><figcaption></figcaption></figure>
 
 
 
