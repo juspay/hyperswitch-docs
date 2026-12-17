@@ -2,7 +2,6 @@
 description: >-
   Step-by-step checklist for going live with Juspay Hyperswitch SaaS deployment
   including connector configuration, webhooks, and security
-icon: gift
 metaLinks:
   alternates:
     - integration-and-go-live-checklist.md
@@ -61,7 +60,7 @@ To access the PCI Attestation of Compliance (AOC) document on Juspay Hyperswitch
 * [ ] Ensure that your integration can handle the entire payments lifecycle and test various scenarios using actual payment details.
 
 {% hint style="warning" %}
-For more details, kindly refer to the [state machine diagrams](https://docs.hyperswitch.io/learn-more/payment-flows).
+For more details, kindly refer to the [state machine diagrams](../payment-suite/payments/README.md#status-flow-summary).
 {% endhint %}
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#customize-and-sanity-check-the-payment-experience)Customize and sanity check the payment experience <a href="#customize-and-sanity-check-the-payment-experience" id="customize-and-sanity-check-the-payment-experience"></a>
