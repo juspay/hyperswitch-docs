@@ -115,7 +115,7 @@ If you need to send percentages of payment traffic to different processors, use 
 
 **Apply a gift card**
 
-```
+```bash
 curl --request POST \
   --url https://sandbox.hyperswitch.io/v2/payments/{id}/eligibility/check-balance-and-apply-pm-data \
   --header 'Content-Type: application/json' \
@@ -139,7 +139,7 @@ curl --request POST \
 
 **Payment Confirm with Split PM details**
 
-```
+```bash
 curl --request POST \
   --url https://sandbox.hyperswitch.io/v2/payments/{id}/confirm-intent \
   --header 'Content-Type: application/json' \

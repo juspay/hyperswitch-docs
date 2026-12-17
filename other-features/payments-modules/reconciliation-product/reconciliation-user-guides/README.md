@@ -24,7 +24,7 @@ This guide assumes the following is already true for you. If any of these isn't,
 
 Every screen in this guide is explained using the same simple setup — a **3-way reconciliation**:
 
-```
+```text
 Your Order System (OMS) ──► PSP 1 ──┐
                                     ├──► Your Bank
                             PSP 2 ──┘

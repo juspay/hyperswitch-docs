@@ -231,7 +231,7 @@ Once the rule is configured, you would need to send the following metadata as pe
 
 #### **Metadata to be sent in CITs**
 
-```
+```json
 "metadata": {
     "is_cit": "true"
 }
@@ -239,7 +239,7 @@ Once the rule is configured, you would need to send the following metadata as pe
 
 #### **Metadata to be sent in MITs**
 
-```
+```json
 "metadata": {
     "is_mit": "true"
 }

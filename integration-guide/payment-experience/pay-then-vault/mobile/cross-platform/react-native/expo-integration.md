@@ -16,7 +16,7 @@ The Juspay Hyperswitch SDK uses native modules, so the app must be built with na
 
 The Juspay Hyperswitch SDK has peer dependencies that must be installed before installing the SDK.
 
-```
+```bash
 # Install peer dependencies
 yarn add @sentry/react-native react-native-inappbrowser-reborn react-native-svg
 
@@ -28,7 +28,7 @@ yarn add @juspay-tech/react-native-hyperswitch
 
 Generate the native **Android** and **iOS** folders:
 
-```
+```bash
 npx expo prebuild --clean
 ```
 
