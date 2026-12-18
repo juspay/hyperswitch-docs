@@ -61,19 +61,30 @@ kubectl get nodes
 
 **Step 1: Install Required Tools**
 
-```
+```bash
 brew install helm
+brew install --cask orbstack
 ```
 
-```
-brew install orbstack  # Download the OrbStack application
-```
+`orbstack` is a macOS app, so it needs `--cask`. OrbStack includes `kubectl`, so you don't need to install it separately.
+
+{% hint style="info" %}
+If you don't have administrator rights, install the app into your home folder instead:\
+`HOMEBREW_NO_SUDO=1 brew install --cask --appdir="$HOME/Applications" orbstack`
+{% endhint %}
 
 **Step 2: Set Up Kubernetes in OrbStack**
 
 1. Open the OrbStack application.
 2. Navigate to the Pods section.
 3. Enable Kubernetes from the settings.
+4. Make sure OrbStack has enough resources. Like the Minikube option above, give it at least 4 CPUs and 8 GB of memory (OrbStack settings > System).
+5. Check that `kubectl` talks to OrbStack:
+
+```bash
+kubectl config use-context orbstack
+kubectl get nodes
+```
 
 ### **Part 2: Deploy Hyperswitch on Kubernetes Using Helm** <a href="#jqgk5qw5bkgo" id="jqgk5qw5bkgo"></a>
 
@@ -92,36 +103,58 @@ Install the Helm chart and create the namespace:
 helm install hypers-v1 hyperswitch/hyperswitch-stack -n hyperswitch --create-namespace
 ```
 
-Check the status of the pods:
+The first install pulls many images and takes a few minutes. Check the status of the pods and wait until all of them show `Running` and are ready (`READY` is `1/1`, or `n/n`):
 
 ```bash
 kubectl get pods -n hyperswitch
 ```
 
 {% hint style="success" %}
-That's it! Hyperswitch should be up and running on your Minikube Cluster🎉 🎉
+That's it! Hyperswitch should be up and running on your local cluster🎉 🎉
 {% endhint %}
 
 #### **Step 3: Accessing Services** <a href="#id-6pkposi9l5fl" id="id-6pkposi9l5fl"></a>
 
-Use the commands from the **Step 2 (from above)** for port-forwarding to access the services.
+The services aren't reachable from your machine until you forward their ports. Run these commands (they keep running in the background):
+
+```bash
+kubectl port-forward service/hypers-v1-hyperswitch-server 8080:80 -n hyperswitch > /dev/null 2>&1 &
+kubectl port-forward service/hyperswitch-control-center 9000:80 -n hyperswitch > /dev/null 2>&1 &
+kubectl port-forward service/hyperswitch-web 9050:9050 -n hyperswitch > /dev/null 2>&1 &
+kubectl port-forward service/hypers-v1-grafana 3000:80 -n hyperswitch > /dev/null 2>&1 &
+kubectl port-forward service/hypers-v1-vector 3103:3103 -n hyperswitch > /dev/null 2>&1 &
+kubectl port-forward service/mailhog 8025:8025 -n hyperswitch > /dev/null 2>&1 &
+```
 
 Access services at:
 
-* App server:[ http://localhost:8080](http://localhost:8080/)
+* App server:[ http://localhost:8080](http://localhost:8080/) (check [http://localhost:8080/health](http://localhost:8080/health): it should answer `health is good`)
 * Control center:[ http://localhost:9000](http://localhost:9000/)
 * Hyperswitch Web:[ http://localhost:9050/HyperLoader.js](http://localhost:9050/HyperLoader.js)
-* Grafana:[ http://localhost:3000](http://localhost:3000/)
-* Vector:[ http://localhost:3103](http://localhost:3103/)
+* Grafana:[ http://localhost:3000](http://localhost:3000/) (redirects to the login page)
+* Vector:[ http://localhost:3103](http://localhost:3103/) (an API endpoint, so opening it in a browser shows an error page)
 * Mailhog:[ http://localhost:8025](http://localhost:8025/)
+
+{% hint style="info" %}
+The Unified Connector Service (UCS) is turned off by default, so there is nothing to forward for it. If you enable it with `--set hyperswitch-app.hyperswitch-ucs.enabled=true`, also run `kubectl port-forward service/hyperswitch-ucs 8000:8000 -n hyperswitch > /dev/null 2>&1 &` to reach it at [http://localhost:8000](http://localhost:8000/).
+{% endhint %}
+
+Once Hyperswitch is running, [test a payment](https://docs.hyperswitch.io/self-hosting/want-to-explore/account-setup/test-a-payment).
 
 ### **Cleanup** <a href="#id-13mcbknndl2h" id="id-13mcbknndl2h"></a>
 
 To uninstall Hyperswitch and clean up the namespace:
 
-```
+```bash
+pkill -f "kubectl port-forward"   # stop the port-forwards from Step 3
 helm uninstall hypers-v1 -n hyperswitch
 kubectl delete namespace hyperswitch
+```
+
+The chart also installs Prometheus Operator CRDs, which are cluster-wide, so deleting the namespace doesn't remove them. If nothing else in your cluster uses Prometheus Operator, remove them as well:
+
+```bash
+kubectl get crd -o name | grep monitoring.coreos.com | xargs kubectl delete
 ```
 
 ### **Troubleshooting** <a href="#ywgi5rvuean2" id="ywgi5rvuean2"></a>
