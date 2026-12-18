@@ -1,3 +1,7 @@
+---
+description: Authenticate cardholders with the Juspay 3DS Server and authorize payments through a separate processor
+---
+
 <!-- truth manifest; hyperswitch cfbeb2bedf523da301d7d7b0a8dcbeaf2263c696; spec api-reference/v1/openapi_spec_v1.json@cfbeb2bedf523da301d7d7b0a8dcbeaf2263c696
      symbols: POST /account/{account_id}/business_profile/{profile_id} = crates/openapi/src/routes/profile.rs:40-70
      symbols: POST /account/{merchant_id}/connectors = crates/router/src/routes/app.rs:2183-2185

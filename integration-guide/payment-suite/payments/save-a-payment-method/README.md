@@ -55,7 +55,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 
 When the customer selects the save card checkbox, check that the SDK sends `customer_acceptance` in `POST /payments/{payment_id}/confirm`.
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2024-04-18 at 12.49.35 PM.png" alt="" width="375"><figcaption><p>The customer's consent to save their card is expressed through this checkbox</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2024-04-18 at 12.49.35 PM.png" alt="Card payment form with an arrow pointing to the Save card details checkbox" width="375"><figcaption><p>The customer's consent to save their card is expressed through this checkbox</p></figcaption></figure>
 
 </details>
 

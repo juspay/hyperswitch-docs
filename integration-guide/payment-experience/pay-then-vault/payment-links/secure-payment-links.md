@@ -23,7 +23,7 @@ The domain of the parent webpage embedding the secure link must match one of the
 
 Set up a trusted domain, such as `localhost:5500`, by updating the business profile configuration.
 
-```
+```bash
 curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE_ID}}' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
@@ -40,7 +40,7 @@ curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE
 
 Use the configured profile to create both the open and secure links. Include `return_url` in the same request as `"payment_link": true` and leave `confirm` unset or `false`.
 
-```
+```bash
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
@@ -55,7 +55,7 @@ curl --location '{{BASE_URL}}/payments' \
 
 The response includes the following fields:
 
-```
+```json
 {
   ...
 
@@ -73,7 +73,7 @@ The response includes the following fields:
 
 To embed a secure payment link, include it in an iframe within your HTML:
 
-```
+```html
 <html>
   <head>
     <style>

@@ -279,7 +279,7 @@ The [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/routing/rule) p
 
 Then, you can configure the rule as shown below using the metadata field in the Rule-Based Configuration.
 
-<figure><img src="../../../.gitbook/assets/Routing rule for pg agnostic recurring payments.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Routing rule for pg agnostic recurring payments.png" alt="Rule-based routing with two rules: payments marked is_cit go to Stripe and payments marked is_mit go to Adyen"><figcaption></figcaption></figure>
 
 This rule would be used in conjunction with the other active routing rules that you have configured.
 
@@ -287,7 +287,7 @@ Once the rule is configured, you would need to send the following metadata as pe
 
 #### **Metadata to be sent in CITs**
 
-```
+```json
 "metadata": {
     "is_cit": "true"
 }
@@ -295,7 +295,7 @@ Once the rule is configured, you would need to send the following metadata as pe
 
 #### **Metadata to be sent in MITs**
 
-```
+```json
 "metadata": {
     "is_mit": "true"
 }

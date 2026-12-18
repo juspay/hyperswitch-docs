@@ -19,6 +19,8 @@ metaLinks:
 ### Enterprise Grade Open Payments Infrastructure
 
 {% embed url="https://youtu.be/p6vqGHsoc0s?si=b6imHBVzZAcCQ2WB" %}
+Video introducing Juspay Hyperswitch
+{% endembed %}
 
 At Juspay, we believe that payments infrastructure should be transparent, adaptable, and built for merchant control—not vendor lock-in. That’s why we made the bold decision to take our Payment Orchestrator open source.
 
@@ -26,7 +28,7 @@ Enterprise merchants operate in a world where payment agility is a competitive a
 
 Guided by the learnings from our enterprise go-lives, we have been working on unbundling a range of stand-alone solutions from our broader technology stack to make them more accessible to merchants looking to expand their in-house system engineering capability. These stand-alone solutions range from services for [intelligent / dynamic payment routing](https://github.com/juspay/decision-engine), [payment methods vaulting](https://github.com/juspay/hyperswitch-card-vault), [cost observability](https://hyperswitch.io/cost-observability), [PSP-agnostic authentication](../integration-guide/workflows/3ds-decision-manager/), and an [APMs widget ](../integration-guide/payment-experience/payment/enable-alternate-payment-method-widgets/)that can be embedded anywhere.
 
-<figure><img src="../.gitbook/assets/image (166).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (166).png" alt="Four benefits of Hyperswitch: transparency, control and confidence; speed to market; open road map and innovation; and comprehensive engagement models"><figcaption></figcaption></figure>
 
 ### Technical Foundation: Open System Architecture with Enterprise-Scale
 

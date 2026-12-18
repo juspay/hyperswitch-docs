@@ -18,7 +18,7 @@ See the [default payment link UI settings](configurations.md#list-of-defaults-fo
 
 Creating a payment link uses the UI config set for the given profile in the request.
 
-```
+```bash
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
@@ -35,7 +35,7 @@ curl --location '{{BASE_URL}}/payments' \
 
 You can set payment link's UI during payment link creation.
 
-```
+```bash
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
@@ -74,7 +74,7 @@ curl --location '{{BASE_URL}}/payments' \
 
 If you've set multiple payment link configs in the profile, the style ID can be sent in `payment_link_config_id` during payment link creation.
 
-```
+```bash
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \

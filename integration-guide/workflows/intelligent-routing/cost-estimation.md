@@ -21,7 +21,7 @@ Getting settlement data *into* Intelligent Routing is covered in [Cost Ingestion
 
 Inside a processor's settlement report, every settled transaction is one point: **the amount you charged the customer** (`amount`) and **the fee the processor took** (`fee`). Plot fee against amount for a group of similar cards and the points fall along a straight line:
 
-```
+```text
 fee  =  pct_bps × amount  +  fixed
 ```
 
@@ -60,7 +60,7 @@ Small transactions are dominated by the **flat fee**, not the percentage. On a �
 
 Intelligent Routing handles this with a per-cluster **crossover point called `a*`** (read "a-star"):
 
-```
+```text
 a*  =  fixed / pct_rate
 ```
 
@@ -150,7 +150,7 @@ At decision time, for the card in hand, Intelligent Routing looks up the effecti
 
 If nothing covers the card, cost is simply unknown for that processor and routing falls back to auth-rate scoring - it never guesses. The effective cost of an amount is:
 
-```
+```text
 effective_cost_bps  =  pct_bps  +  (fixed / amount) × 10,000
 ```
 

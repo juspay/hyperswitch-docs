@@ -1,3 +1,7 @@
+---
+description: Log in to the Control Center, understand accounts and modes, and make your first test payment
+---
+
 # Getting Started
 
 ## Getting Started with the Control Center
@@ -24,6 +28,8 @@ This guide gets you from _"I just logged in"_ to _"I understand what I'm looking
 2. On first sign-up your **Organization** and a **Merchant account** are created for you&#x20;
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_To_Create_A_New_Hyperswitch_Dashboard_Account__lHF-8nuFRhekl36qQnEYRw" %}
+Walkthrough: create a Hyperswitch dashboard account
+{% endembed %}
 
 #### Test vs. Live mode
 
@@ -38,7 +44,7 @@ You'll be taken to Test mode by default. Access to Production mode is granted on
 
 This is the concept new users trip on the most. Everything in the Control Center is scoped to a three-level hierarchy:
 
-```
+```text
 Organization              ← your company (top-level tenant)
   └── Merchant Account     ← a business/brand under the org
         └── Business Profile ← an environment or product line
@@ -53,6 +59,8 @@ Organization              ← your company (top-level tenant)
 Refer the below guide to understand how to create a new Profile and rename Merchant/Profiles
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_To_Create_A_New_Merchant_Profile_In_Hyperswitch__JTMVn-g1RjOqDDl5QM1KDA" %}
+Walkthrough: create a new merchant profile
+{% endembed %}
 
 You switch between merchants and profiles using the **switcher** near the top of the sidebar. **Connectors and settings live at the profile level**, so if a connector "disappears," confirm you're on the right profile.
 
@@ -77,6 +85,8 @@ The left sidebar is grouped into sections you'll return to constantly:
 #### Exploring other product modules
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Exploring_Modular_Products__HIKCmkFETpSWDpW5zNjVSw" %}
+Walkthrough: explore the other Hyperswitch products
+{% endembed %}
 
 Hyperswitch is more than payments. Alongside the sections above, the dashboard gives you direct access to the wider **product suite**:
 
@@ -98,6 +108,8 @@ You can jump into any of these straight from the dashboard.
 ### Step 4 — Make your first test payment
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Make_your_first_test_payment__yq92BXFUSbaDhiIOTSgd6w" %}
+Walkthrough: make your first test payment
+{% endembed %}
 
 The fastest way to see the dashboard come alive:
 

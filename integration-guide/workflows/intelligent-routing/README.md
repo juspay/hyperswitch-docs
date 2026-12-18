@@ -82,7 +82,7 @@ Check `GET /routing/active` for the activated config.
 
 ## Architecture Diagram
 
-<figure><img src="../../../.gitbook/assets/image (141).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (141).png" alt="Intelligent routing diagram: the payment orchestrator gets an ordered list of gateways from the routing engine, processes the payment and sends feedback"><figcaption></figcaption></figure>
 
 ## Recommended Rollout
 

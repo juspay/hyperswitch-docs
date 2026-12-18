@@ -28,7 +28,7 @@ CocoaPods Setup (only required if not already done)
 1. Install the latest version of CocoaPods
 2. To create a Podfile run the following command
 
-```
+```bash
 pod init
 ```
 
@@ -45,7 +45,7 @@ Add these lines to your Podfile:
 
 Run the following command:
 
-```
+```bash
 pod install
 ```
 
@@ -53,7 +53,7 @@ pod install
 
 To update to the latest version of the SDK, run:
 
-```
+```bash
 pod install --repo-update
 ```
 

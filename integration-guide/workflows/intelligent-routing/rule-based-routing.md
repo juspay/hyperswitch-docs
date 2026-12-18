@@ -9,6 +9,8 @@ metaLinks:
 # Rule-Based Routing
 
 {% embed url="https://youtu.be/Zs6H1vAKTJM" %}
+Video: rule-based routing
+{% endembed %}
 
 Rule-Based Routing lets you choose where to send payments based on conditions such as payment method, currency, or amount. Each condition block pairs your business conditions with a processor preference. The dashboard labels processors as gateways.
 
@@ -139,3 +141,5 @@ Keep specific condition blocks above broad ones. Check that the selected process
 ## How Rule-Based Routing Works
 
 {% embed url="https://hyperswitch.io/video/Rule_Based_video.mp4" %}
+Video: how rule-based routing works
+{% endembed %}

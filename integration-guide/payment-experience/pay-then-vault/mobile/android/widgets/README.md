@@ -7,7 +7,7 @@ icon: grip
 
 # Widgets
 
-<figure><img src="../../../../../../.gitbook/assets/image (148).png" alt="" width="375"><figcaption></figcaption></figure>
+<figure><img src="../../../../../../.gitbook/assets/image (148).png" alt="Android widgets for card, Google Pay, PayPal and express checkout payments" width="375"><figcaption></figcaption></figure>
 
 #### Requirements
 

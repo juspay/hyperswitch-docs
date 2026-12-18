@@ -15,7 +15,7 @@ Juspay Hyperswitch provides flexible payment processing with multiple flow patte
 Refer to Payments (Cards) section if your flow requires the SDK to initiate payments directly. In this model, the SDK handles the payment trigger and communicates downstream to the Hyperswitch server and your chosen Payment Service Providers (PSPs). This path is ideal for supporting dynamic, frontend-driven payment experiences.
 {% endhint %}
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-5488973c66c60d28c0d7cde47c7a479455933c64%252Fimage%2520%28167%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=913fa83b\&sv=2)
+![Payment types: one-time payments, payment method storage and recurring payments, each with its own flows](<../../../.gitbook/assets/image (167).png>)
 
 #### One-Time Payment Patterns <a href="#one-time-payment-patterns" id="one-time-payment-patterns"></a>
 
@@ -43,7 +43,7 @@ For a card, send `payment_method_type` (`credit` or `debit`) when you create or 
 
 **Use Case:** Deferred capture (e.g., ship before charging)
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-67e537f14bfd445467c8f272b90655f5dd9698fb%252Fimage%2520%28170%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=8f9f7e07\&sv=2)
+![Manual capture sequence: authorize the payment, ship the goods, then capture the funds](<../../../.gitbook/assets/image (170).png>)
 
 **Flow:**
 
@@ -58,7 +58,7 @@ With `manual`, you can capture only once, even if you capture just part of the a
 
 **Use Case:** Complex checkout journeys with multiple modification steps. Useful in headless checkout or B2B portals where data is filled progressively.
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-a6c4453837660d02246bd75a346253e5c312c546%252Fimage%2520%28171%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=c1396971\&sv=2)
+![Decoupled flow sequence: create the payment, update it, confirm it and optionally capture it](<../../../.gitbook/assets/image (171).png>)
 
 **Endpoints:**
 
@@ -71,7 +71,7 @@ With `manual`, you can capture only once, even if you capture just part of the a
 
 **Use Case:** Enhanced security with customer authentication
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-c7fa93ddd123c9c4b969bb39f439f14df454a190%252Fimage%2520%28172%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=8b16bef6\&sv=2)
+![3DS sequence: the customer is redirected to complete a challenge with the bank before the payment succeeds](<../../../.gitbook/assets/image (172).png>)
 
 **Additional Fields:**
 
@@ -99,7 +99,7 @@ Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/
 
 **2. Using Saved Payment Methods**
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-d82f0cc65ff2e569bb82711ec5ce86123a78542d%252Fimage%2520%28173%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=6698b515\&sv=2)
+![Saved payment method sequence: create a payment, list the customer's payment tokens and confirm with one](<../../../.gitbook/assets/image (173).png>)
 
 **Steps:**
 
@@ -125,13 +125,13 @@ Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 **4. Merchant-Initiated Transaction (MIT) Execution**
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-cc0a650c7ce3f037c769bf94776a7c9dac0a08c9%252Fimage%2520%28175%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=844c48d4\&sv=2)
+![MIT sequence: the merchant charges a saved payment_method_id with off_session set to true](<../../../.gitbook/assets/image (175).png>)
 
 Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 #### Status Flow Summary <a href="#status-flow-summary" id="status-flow-summary"></a>
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-d5398451bd689564978c796db3690c4dd3aae69a%252Fimage%2520%28179%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=e3226751\&sv=2)
+![Payment state diagram from RequiresConfirmation through Processing to Succeeded, PartiallyCaptured or Failed](<../../../.gitbook/assets/image (179).png>)
 
 #### Notes <a href="#notes" id="notes"></a>
 

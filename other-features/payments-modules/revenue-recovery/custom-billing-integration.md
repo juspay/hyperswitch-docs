@@ -59,3 +59,5 @@ The Configuration Details section also has all the information you need to call 
 The following video walks through the onboarding flow and the Configuration Details section.
 
 {% embed url="https://youtu.be/PkIAfVn7gHM" %}
+Video: getting started with Revenue Recovery
+{% endembed %}

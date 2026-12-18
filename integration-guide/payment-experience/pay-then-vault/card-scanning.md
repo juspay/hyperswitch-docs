@@ -8,7 +8,7 @@ icon: barcode-read
 
 # Card Scanning
 
-<figure><img src="../../../.gitbook/assets/image (4) (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (4) (2).png" alt="Illustration of a phone scanning a payment card to fill in the card form"><figcaption></figcaption></figure>
 
 **Key Features of Juspay Hyperswitch's Card Scanning Technology**
 
@@ -56,13 +56,13 @@ Note: Above subspec installs both Hyperswitch SDK and Scan Card dependencies to 
 
 Run the following command:
 
-```
+```bash
 pod install
 ```
 
 To update to the latest version of the SDK, run:
 
-```
+```bash
 pod install --repo-update
 ```
 

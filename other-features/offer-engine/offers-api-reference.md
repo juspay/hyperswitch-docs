@@ -1,3 +1,7 @@
+---
+description: API reference for checking offer eligibility, confirming payments with an offer and browsing offers
+---
+
 # Offers API Reference
 
 {% hint style="info" %}
