@@ -27,7 +27,7 @@ But in some cases, merchants would like to place a hold on the customer's funds 
 
 #### 1. Create a payment from your server with "`capture_method" = "manual"`
 
-The 'capture\_method' field determines the type of capture for a particular payment and it defaults to 'automatic' if not passed. So, to do manual capture, set "`capture_method" = "manual"` when creating a payment from your server
+The default `capture_method` is `automatic`. Use `manual` for one capture. If you need several captures on one authorization, set `"capture_method": "manual_multiple"` at creation and send `amount_to_capture` in each capture request.
 
 **Sample curl:**
 
@@ -71,12 +71,13 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 --header 'api-key: <your_publishable_key>' \
 --data '{
     "payment_method": "card",
+    "payment_method_type": "credit",
     "client_secret": "<client_secret_of_the_original_payment>",
     "payment_method_data": {
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "123"
         }
@@ -86,18 +87,17 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 
 #### 3. Capture the payment after delivering the goods and services:
 
-After delivering the goods and services, capture the payment by passing the `payment_id` from above step to `payments/capture` API endpoint. On successful capture, the payment would transition from `'requires_capture'` to `'succeeded'` status.
+After delivering the goods and services, call `POST /payments/{payment_id}/capture` with the payment ID from the previous step. A successful full capture moves the payment from `requires_capture` to `succeeded`.
 
 **Sample curl:**
 
 ```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/pay_At7O43TJJZyP7OmrcdQD/capture' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/capture' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'api-key: <your_api_key>' \
 --data '{
     "amount_to_capture": 6540,
-    "statement_descriptor_name": "Joseph",
     "statement_descriptor_suffix": "JS"
 }'
 ```
@@ -107,4 +107,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/pay_At7O43TJJZyP7OmrcdQ
 Now, the merchant can either:
 
 * capture the full amount that was authorized - '**Full capture'**. Here the payments status transitions to 'SUCCEEDED'.
-* capture only a partial amount that was authorized - '**Partial Capture**'. Here the payments status transitions to 'PARTIALLY\_CAPTURED' and the remaining amount is automatically voided at the processor's end.
+* **Partial capture** with `manual` leaves the payment `partially_captured`. You cannot capture the rest.
+* **Partial capture** with `manual_multiple` lets you capture again while the payment is `partially_captured_and_capturable` and `amount_capturable` is positive. To stop capturing and request a void of the remaining authorization, send `POST /payments/{payment_id}/cancel`. With Checkout.com, the payment becomes `partially_captured`, `amount_capturable` becomes `0`, and `amount_received` keeps the captured amount.
+
+See [what happens to the uncaptured amount](../../../integration-guide/payment-suite/payments/manual-capture/README.md#what-happens-to-the-amount-you-did-not-capture) before cancelling a partially captured `manual` payment.

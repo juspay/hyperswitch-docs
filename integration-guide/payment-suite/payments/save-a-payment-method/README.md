@@ -13,6 +13,10 @@ Juspay Hyperswitch supports the following ways of saving a payment method used i
 1. Saving for future customer on-session payments (COF-CIT)
 2. Saving for future customer off-session payments (MIT)
 
+{% hint style="info" %}
+A payment can succeed without saving the card. To save it, provide the customer ID and the customer's consent (`customer_acceptance`) by confirmation. In a single server-side request, send consent alongside `setup_future_usage`. If you confirm separately, send consent with the card in `POST /payments/{payment_id}/confirm`. Use the actual time, IP address and user agent for online consent.
+{% endhint %}
+
 ### Saving a payment method for future on-session payments (COF CIT)
 
 To improve conversion rates and eliminate friction for the customer during checkout, you can save the customer's card so that they wouldn't have to enter the card details every time. This also minimises the risk of the customer entering incorrect card details.
@@ -37,19 +41,19 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
-    "setup_future_usage":"on_session", 
+    "profile_id": "<profile_id>",
+    "setup_future_usage": "on_session",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
 {% hint style="info" %}
-**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/customization#id-6.-handle-saved-payment-methods) property during SDK integration
+**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](../../../payment-experience/pay-then-vault/web/customization.md) property during SDK integration
 {% endhint %}
 
-If you are using the Hyperswitch SDK, the `customer_acceptance` is sent in the `/payments/:id:/confirm` request on the basis of customer clicking the save card radio button
+When the customer selects the save card checkbox, check that the SDK sends `customer_acceptance` in `POST /payments/{payment_id}/confirm`.
 
 <figure><img src="../../../../.gitbook/assets/Screenshot 2024-04-18 at 12.49.35 PM.png" alt="Card payment form with an arrow pointing to the Save card details checkbox" width="375"><figcaption><p>The customer's consent to save their card is expressed through this checkbox</p></figcaption></figure>
 
@@ -59,9 +63,7 @@ If you are using the Hyperswitch SDK, the `customer_acceptance` is sent in the `
 
 <summary>Follow Steps For API Integration</summary>
 
-**Step 1 --**
-
-Pass the following field in the `/payments` create request to indicate your intention to save the payment method
+Create and confirm the payment in one request. This example uses a test credit card.
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \
@@ -69,29 +71,31 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
-    "amount": 6540,
+    "amount": 10000,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
-    "setup_future_usage":"on_session", 
+    "confirm": true,
     "customer_id": "customer123",
-    "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
-}'
-```
-
-**Step 2 --**
-
-During the payment confirm call pass the customer's consent to store the card in the request
-
-```bash
-"customer_acceptance": {
+    "setup_future_usage": "on_session",
+    "customer_acceptance": {
         "acceptance_type": "online",
-        "accepted_at": "1963-05-03T04:07:52.723Z",
+        "accepted_at": "2026-12-11T10:00:00Z",
         "online": {
-            "ip_address": "in sit",
-            "user_agent": "amet irure esse"
+            "ip_address": "127.0.0.1",
+            "user_agent": "Mozilla/5.0"
+        }
+    },
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_method_data": {
+        "card": {
+            "card_number": "4242424242424242",
+            "card_exp_month": "10",
+            "card_exp_year": "2030",
+            "card_holder_name": "Jo Doe",
+            "card_cvc": "123"
         }
     }
+}'
 ```
 
 </details>
@@ -120,26 +124,26 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
-    "setup_future_usage":"off_session", 
+    "profile_id": "<profile_id>",
+    "setup_future_usage": "off_session",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
-If you are using the Hyperswitch SDK, the `customer_acceptance` is sent in the `/payments/:id:/confirm` request on the basis of customer clicking the save card radio button
+When the customer selects the save card checkbox, check that the SDK sends `customer_acceptance` in `POST /payments/{payment_id}/confirm`.
 
 {% hint style="info" %}
-**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/customization#id-6.-handle-saved-payment-methods) property during SDK integration
+**Note:** Ensure to enable this functionality using the [_displaySavedPaymentMethodsCheckbox_](../../../payment-experience/pay-then-vault/web/customization.md) property during SDK integration
 {% endhint %}
 
-Retrieve the `payment_method_id` that was created against the above payment by retrieving the payment. You will get the payment\_method\_id in the response. Store this ID for making subsequent MIT payments.
+After successful confirmation, store the `payment_method_id` for subsequent MIT payments. You can also retrieve the payment to check for this ID.
 
 ```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 --header 'Accept: application/json' \
---header 'api-key: <enter your Hyperswitch API key here>' \
+--header 'api-key: <enter your Hyperswitch API key here>'
 ```
 
 </details>
@@ -148,7 +152,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' 
 
 <summary>Follow Steps for API integration</summary>
 
-Pass the following field in the `/payments` create request to indicate your intention to save the payment method
+Create and confirm the payment in one request. This example uses a test credit card.
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \
@@ -156,35 +160,39 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
-    "amount": 6540,
+    "amount": 10000,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
-    "setup_future_usage":"off_session", 
+    "confirm": true,
     "customer_id": "customer123",
-    "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "setup_future_usage": "off_session",
+    "customer_acceptance": {
+        "acceptance_type": "online",
+        "accepted_at": "2026-12-11T10:00:00Z",
+        "online": {
+            "ip_address": "127.0.0.1",
+            "user_agent": "Mozilla/5.0"
+        }
+    },
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_method_data": {
+        "card": {
+            "card_number": "4242424242424242",
+            "card_exp_month": "10",
+            "card_exp_year": "2030",
+            "card_holder_name": "Jo Doe",
+            "card_cvc": "123"
+        }
+    }
 }'
 ```
 
-During the payment confirm call pass the customer's consent to store the card in the request
+After successful confirmation, store the `payment_method_id` for subsequent MIT payments. You can also retrieve the payment to check for this ID.
 
 ```bash
-"customer_acceptance": {
-        "acceptance_type": "online",
-        "accepted_at": "1963-05-03T04:07:52.723Z",
-        "online": {
-            "ip_address": "in sit",
-            "user_agent": "amet irure esse"
-        }
-    }
-```
-
-Retrieve the `payment_method_id` that was created against the above payment by retrieving the payment. You will get the payment\_method\_id in the response. Store this ID for making subsequent MIT payments.
-
-```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 --header 'Accept: application/json' \
---header 'api-key: <enter your Hyperswitch API key here>' \
+--header 'api-key: <enter your Hyperswitch API key here>'
 ```
 
 </details>
@@ -193,18 +201,25 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' 
 
 ### Using a saved payment method to do a MIT payment
 
-Once a customer's payment method is saved for MIT payments you can start charging the customer by sending the following details in the `/payments` request
+Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests.
 
-<pre class="language-bash"><code class="lang-bash"><strong>"off_session": true,
-</strong>"recurring_details": {
+Use the same customer ID and the `payment_method_id` from the initial payment. Send the ID in `recurring_details.data` in a new `POST /payments` request.
+
+```json
+{
+    "amount": 10000,
+    "currency": "USD",
+    "confirm": true,
+    "customer_id": "customer123",
+    "off_session": true,
+    "recurring_details": {
         "type": "payment_method_id",
-        "data": "pm_lmTnIO5EdCiiMgRPrV9x" //pass the payment method id here
+        "data": "pm_..."
+    }
 }
-</code></pre>
+```
 
-You would be using the same `payment_method_id` that was returned in the `/payments/:id:/retrieve` response for the initial transaction where the customer authorized saving for future use.
-
-To get all the payment methods saved for a customer use the[ List Customer Payment Methods](https://api-reference.hyperswitch.io/v1/payment-methods/list-payment-methods-for-a-customer) API.
+To get all the payment methods saved for a customer use the [List Customer Payment Methods](https://api-reference.hyperswitch.io/v1/payment-methods/list-payment-methods-for-a-customer) API.
 
 ```bash
 curl --request GET \
@@ -216,42 +231,52 @@ curl --request GET \
 
 ### Processing MIT Payments Without a Saved Payment Method
 
-If a merchant is PCI-compliant and has the customer payment method details stored, an MIT payment can be performed by passing the card details and the network transaction id directly in the confirm call.
+If you are PCI-compliant and store the customer's card details, you can charge the card with its original network transaction ID. The examples below show the body for `POST /payments/{payment_id}/confirm` on an unconfirmed payment. Replace the placeholders with the values for your transaction.
 
-<pre class="language-bash"><code class="lang-bash"><strong>"off_session": true,
-</strong>"recurring_details": {
+```json
+{
+    "off_session": true,
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "recurring_details": {
         "type": "network_transaction_id_and_card_details",
         "data": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
-            "network_transaction_id": "MCC5ZRGMI0925" //scheme transaction id
+            "network_transaction_id": "<network_transaction_id>"
         }
+    }
 }
-</code></pre>
+```
 
 ***
 
 ### MIT with an externally vaulted card
 
-If you hold the customer's card in an external vault, you can run MIT payments by referencing the card through its vault alias instead of passing the card number. Send the vault alias together with the network transaction id from the initial transaction, and for Mastercard payments the transaction link id:
+If you hold the customer's card in an external vault, you can run MIT payments by referencing the card through its vault alias instead of passing the card number. Send the vault alias together with the network transaction id from the initial transaction, and for Mastercard payments include the transaction link ID if available.
 
-<pre class="language-bash"><code class="lang-bash"><strong>"off_session": true,
-</strong>"recurring_details": {
+```json
+{
+    "off_session": true,
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "recurring_details": {
         "type": "network_transaction_id_and_vault_card_details",
         "data": {
             "vault_card_data": {
-                "card_number": "token_card_number", //vault alias that refers to the card number
+                "card_number": "<vault_alias>",
                 "card_exp_month": "10",
-                "card_exp_year": "25",
+                "card_exp_year": "2030",
                 "card_holder_name": "joseph Doe"
             },
-            "network_transaction_id": "MCC5ZRGMI0925", //scheme transaction id
-            "transaction_link_id": "TL123456789" //Mastercard Transaction Link Identifier, optional
+            "network_transaction_id": "<network_transaction_id>",
+            "transaction_link_id": "<transaction_link_id>"
         }
+    }
 }
-</code></pre>
+```
 
 The `card_number` field inside `vault_card_data` carries the vault alias rather than the card number itself, per the `NetworkTransactionIdAndVaultCardDetails` contract. Alongside the alias it accepts the card expiry and optional descriptors such as `card_holder_name`, `card_network`, and `card_issuer`.
 
@@ -259,29 +284,34 @@ The `card_number` field inside `vault_card_data` carries the vault alias rather 
 
 ### MIT with a network token and external vault card fallback
 
-If you hold both a network token and the card in an external vault, you can attempt the MIT with the network token first. If the token attempt is declined in a way the network flags as retryable on the card, Hyperswitch retries the payment using the vault card alias. The fallback runs only when clear-PAN retries are enabled on the business profile (`is_clear_pan_retries_enabled`); with it off, a declined token attempt is final. Both attempts share the same network transaction id:
+If you hold both a network token and the card in an external vault, you can attempt the MIT with the network token first. If the token attempt is declined in a way the network flags as retryable on the card, Hyperswitch retries the payment using the vault card alias. The fallback runs only when clear-PAN retries are enabled on the business profile (`is_clear_pan_retries_enabled`); with it off, a declined token attempt is final. Both attempts share the same network transaction ID. Omit the optional `transaction_link_id` if unavailable.
 
-<pre class="language-bash"><code class="lang-bash"><strong>"off_session": true,
-</strong>"recurring_details": {
+```json
+{
+    "off_session": true,
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "recurring_details": {
         "type": "network_token_with_vault_card_fallback",
         "data": {
             "network_token": {
-                "network_token": "4604000460040787",
+                "network_token": "<network_token>",
                 "token_exp_month": "05",
-                "token_exp_year": "25",
+                "token_exp_year": "30",
                 "card_holder_name": "joseph Doe"
             },
-            "network_transaction_id": "MCC5ZRGMI0925", //scheme transaction id, shared by both attempts
-            "transaction_link_id": "TL123456789", //Mastercard Transaction Link Identifier, optional
+            "network_transaction_id": "<network_transaction_id>",
+            "transaction_link_id": "<transaction_link_id>",
             "vault_card_data": {
-                "card_number": "token_card_number", //vault alias that refers to the card number
+                "card_number": "<vault_alias>",
                 "card_exp_month": "10",
-                "card_exp_year": "25",
+                "card_exp_year": "2030",
                 "card_holder_name": "joseph Doe"
             }
         }
+    }
 }
-</code></pre>
+```
 
 ***
 

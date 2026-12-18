@@ -105,7 +105,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 
 [Confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) the payment after you collect the payment method details, and tell the customer their funds will be held and charged later. Unified checkout does this for you. On successful authorization the payment moves to `requires_capture`.
 
-You can also set `"confirm": true` in step 1 and go straight to capture.
+To combine steps 1 and 2, set `"confirm": true` and include the card details in step 1. Capture once the status is `requires_capture`.
 
 **Sample curl:**
 
@@ -116,12 +116,12 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 --header 'api-key: <api key>' \
 --data '{
     "payment_method": "card",
-    "client_secret": "<client_secret_of_the_original_payment>",
+    "payment_method_type": "credit",
     "payment_method_data": {
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "123"
         }
@@ -131,7 +131,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 
 #### Step 3. Capture
 
-Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). Omit `amount_to_capture` and the whole of `amount_capturable` is captured. Pass it to capture less.
+Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). For `manual`, send `{}` to capture the full amount if you did not specify `amount_to_capture` earlier. To capture less, send `amount_to_capture` in the request body.
 
 **Sample curl:**
 
@@ -142,7 +142,6 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>/capture' \
 --header 'api-key: <api key>' \
 --data '{
     "amount_to_capture": 6540,
-    "statement_descriptor_name": "Joseph",
     "statement_descriptor_suffix": "JS"
 }'
 ```
@@ -157,9 +156,15 @@ This is the part that decides whether you lose the remainder, and `capture_metho
 
 **`manual`.** One capture, and the payment lands in a terminal state. Capture the full amount and the payment is `succeeded`. Capture less and the payment is `partially_captured`, `amount_capturable` is set to `0`, and the rest of the hold is not capturable through Hyperswitch again. There is no second capture call.
 
-What that changes is Hyperswitch's own bookkeeping: the remainder is no longer capturable here. It is not a void, and Hyperswitch does not send one for the untouched part. What the processor and issuer do with the remaining hold, whether a partial capture releases it right away or it sits until the authorization ages out, is the connector's behavior, not Hyperswitch's. Ask your connector if you need to know when the customer stops seeing the hold.
+{% hint style="warning" %}
+**Do not cancel a `manual` payment after a partial capture.** When the status is `partially_captured`, cancelling changes it to `cancelled` without reversing the captured amount or voiding more funds at the processor. The Refunds API rejects payments in `cancelled` status. To return the captured funds, [request a refund](../../refunds.md) while the payment is `partially_captured`.
+{% endhint %}
+
+After a partial `manual` capture, the processor and issuer determine when the customer stops seeing the remaining hold. Ask your processor about release timing.
 
 **`manual_multiple`.** Each capture creates a capture record. After a capture that does not exhaust the hold, the payment is `partially_captured_and_capturable` and `amount_capturable` becomes the authorized amount minus everything already blocked by earlier captures. That remainder stays capturable, so you can call the capture endpoint again. When the captures add up to the authorized amount, the payment becomes `succeeded`.
+
+To release the rest of a `manual_multiple` authorization, send `POST /payments/{payment_id}/cancel` with `{}` while the payment is `partially_captured_and_capturable`. If the response shows `processing`, wait for confirmation or retrieve the payment. Once the release is confirmed, the status is `partially_captured`, `amount_capturable` is `0`, and the captured amount is unchanged.
 
 `amount_captured` tracks what you actually took, and it is the ceiling for refunds. A payment is refundable only in `succeeded` or `partially_captured`. A `manual_multiple` payment sitting in `partially_captured_and_capturable` is not refundable yet. See [Refunds](../../refunds.md).
 
@@ -173,7 +178,7 @@ What that changes is Hyperswitch's own bookkeeping: the remainder is no longer c
 | `partially_captured_and_capturable` | Part captured, remainder still capturable. Not terminal. Not refundable until it becomes terminal.                |
 | `processing`                        | A `manual_multiple` capture is in flight and no capture has been charged yet. The capture endpoint still accepts calls in this state. |
 | `partially_authorized_and_requires_capture` | The processor authorized less than you asked for. Capture against the smaller authorized amount.           |
-| `cancelled`                         | Voided before any capture.                                                                                        |
+| `cancelled`                         | Cancelled before capture, or after a partial `manual` capture. Any amount already captured is unchanged.                                                                                        |
 | `cancelled_post_capture`            | Voided after a capture. A payment in this state cannot be refunded.                                               |
 
 `processing` on a `manual_multiple` payment means a capture has been sent and none has been charged yet. Where it goes next depends on what the captures add up to: if the charged total reaches the authorized amount the payment is `succeeded`, and if a capture is charged while the total is still short it is `partially_captured_and_capturable`.
