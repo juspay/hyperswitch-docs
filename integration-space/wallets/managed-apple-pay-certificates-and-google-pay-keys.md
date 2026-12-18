@@ -75,9 +75,7 @@ The certificate now appears in the **Apple Pay** tab with its Apple Merchant Ide
 
 <figure><img src="../.gitbook/assets/hierarchical-resources-apple-linked.png" alt="Certificate linked to profile"><figcaption></figcaption></figure>
 
-You can also select a certificate for a single connector from the connector's Apple Pay settings.
-
-When Hyperswitch decrypts an Apple Pay token, it uses the certificate linked to the connector first, then the profile's, then the merchant's. A linked certificate replaces the payment processing certificate and key you would otherwise enter on the connector.
+When Hyperswitch decrypts an Apple Pay token, it uses the certificate linked to the profile, or the merchant's certificate if the profile has none. A linked certificate replaces the payment processing certificate and key you would otherwise enter on the connector.
 
 Apple payment processing certificates expire after about 25 months. Repeat these steps with a new CSR before yours expires, then link the new certificate.
 
@@ -138,3 +136,7 @@ A profile uses its own linked key. If it has none, it uses the key linked to the
 * **Resources belong to your organization.** Apple Pay certificates can be linked by any merchant in the organization. Google Pay keys can only be linked by the merchant that generated them.
 * **Linking again replaces the previous link** for that merchant or profile.
 * **Private keys are never shown.** If you need the same key outside Hyperswitch, use the manual setup on the Apple Pay or Google Pay decryption pages instead.
+
+## Next steps
+
+To decrypt and vault wallet tokens with these keys and then pay with them, see [Vault Apple Pay and Google Pay Tokens](vault-apple-pay-and-google-pay-tokens.md).
