@@ -18,7 +18,7 @@ If you want payment and vaulting to happen together in a single SDK flow, see [P
 
 ### The Two-Step Pattern
 
-1. **Vault** — Capture card details using the [Vault SDK](https://docs.hyperswitch.io/integration-guide/workflows/vault/integration/sdk-integration) or the [Server-to-Server API](https://docs.hyperswitch.io/integration-guide/workflows/vault/integration/server-to-server-vault-tokenization). This generates a `payment_method_id`.
+1. **Vault** — Capture card details using the [Vault SDK](../../workflows/vault/sdk-integration.md) or the [Server-to-Server API](../../workflows/vault/server-to-server-vault-tokenization.md). This generates a `payment_method_id`.
 2. **Pay** — Pass the `payment_method_id` into the `/payments` API (or the Proxy endpoint) from your backend to execute the transaction.
 
 ### Payment Method Lifecycle
@@ -40,6 +40,6 @@ The `payment_method_id` is a unique, reusable token that maps a `customer_id` to
 
 For the full SDK and API setup guides used in this flow, see:
 
-* [Vault SDK Integration](https://docs.hyperswitch.io/integration-guide/workflows/vault/integration/sdk-integration) — React and Vanilla JS step-by-step
-* [Server-to-Server Vault Tokenization](https://docs.hyperswitch.io/integration-guide/workflows/vault/integration/server-to-server-vault-tokenization) — direct API tokenization for PCI-certified backends
+* [Vault SDK Integration](../../workflows/vault/sdk-integration.md) — React and Vanilla JS step-by-step
+* [Server-to-Server Vault Tokenization](../../workflows/vault/server-to-server-vault-tokenization.md) — direct API tokenization for PCI-certified backends
 * Vault Configuration — API key generation and dashboard setup
