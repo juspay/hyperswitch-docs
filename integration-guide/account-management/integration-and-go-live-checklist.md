@@ -1,14 +1,13 @@
 ---
 description: >-
-  Step-by-step checklist for going live with Juspay Hyperswitch SaaS deployment
-  including connector configuration, webhooks, and security
-icon: gift
+  Step-by-step checklist for integrating and going live on Hyperswitch Cloud
+  (SaaS), including connector configuration, webhooks, and security
 metaLinks:
   alternates:
-    - for-saas-setup.md
+    - integration-and-go-live-checklist.md
 ---
 
-# For SaaS Setup
+# Integration and go-live checklist
 
 Refer to this checklist for a seamless transition as you prepare to go live with your integration.
 
@@ -45,8 +44,8 @@ To access the PCI Attestation of Compliance (AOC) document on Juspay Hyperswitch
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#set-up-webhooks)Set up Webhooks <a href="#set-up-webhooks" id="set-up-webhooks"></a>
 
-* [ ] [Configure your webhook endpoint](https://docs.hyperswitch.io/integration-guide/webhooks#configuring-webhooks) on our dashboard to receive notifications for different events.
-* [ ] Update Hyperswitch’s webhook endpoints on your connector’s Dashboard. [Refer here](https://docs.hyperswitch.io/integration-guide/webhooks#configuring-webhooks) for detailed instructions.
+* [ ] [Configure your webhook endpoint](../webhooks.md#configuring-webhooks) on our dashboard to receive notifications for different events.
+* [ ] Update Hyperswitch’s webhook endpoints on your connector’s Dashboard. [Refer here](../webhooks.md#configuring-webhooks) for detailed instructions.
 * [ ] Update the connector secret key in our dashboard for us to authenticate webhooks sent by your connector.
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#secure-your-payments)Secure your Payments <a href="#secure-your-payments" id="secure-your-payments"></a>
@@ -57,17 +56,17 @@ To access the PCI Attestation of Compliance (AOC) document on Juspay Hyperswitch
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#error-handling)Error Handling <a href="#error-handling" id="error-handling"></a>
 
 * [ ] Make sure your API integration is set up to handle all the possible error scenarios.
-* [ ] Ensure your Unified Checkout (SDK) integration is set up to handle all the possible error scenarios (refer this [link](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/errorCodes)).
+* [ ] Ensure your Unified Checkout (SDK) integration is set up to handle all the possible error scenarios (refer this [link](../payment-experience/pay-then-vault/web/error-codes.md)).
 * [ ] Ensure that your integration can handle the entire payments lifecycle and test various scenarios using actual payment details.
 
 {% hint style="warning" %}
-For more details, kindly refer to the [state machine diagrams](https://docs.hyperswitch.io/learn-more/payment-flows).
+For more details, kindly refer to the [state machine diagrams](../payment-suite/payments/README.md#status-flow-summary).
 {% endhint %}
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#customize-and-sanity-check-the-payment-experience)Customize and sanity check the payment experience <a href="#customize-and-sanity-check-the-payment-experience" id="customize-and-sanity-check-the-payment-experience"></a>
 
 * [ ] Ensure the pay button is properly highlighted to the customer.
-* [ ] Ensure a blended look and feel of the payment experience using the [styling APIs](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization) of Unified Checkout.
+* [ ] Ensure a blended look and feel of the payment experience using the [styling APIs](../payment-experience/pay-then-vault/web/customization.md) of Unified Checkout.
 
 {% hint style="success" %}
 You are good to go to run Juspay Hyperswitch in production and provide your customers with a safe, reliable, and smooth payment experience.
