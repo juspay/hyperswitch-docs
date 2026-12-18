@@ -57,7 +57,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "Jo Doe",
             "card_cvc": "123"
         }
@@ -68,6 +68,8 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 **Charge the saved card later**
 
 Check the first response for `"status": "succeeded"`, `"setup_future_usage": "off_session"` and a `payment_method_id`. If the ID is missing, retrieve the payment with `GET /payments/{payment_id}` to check whether the card was saved. If you requested `off_session` but the response shows `on_session`, check whether you sent `payment_method_type`. Without the card type, the first charge can succeed but the next charge can fail with `400` `IR_39`.
+
+Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests. The examples below assume the default profile.
 
 Replace `pm_...` below with the ID from a payment that returned `off_session`. Send a new `POST /payments` request with the same `customer_id` and `off_session: true`. Use `recurring_details.data` for the ID. A top-level `payment_method_id` is rejected.
 
@@ -130,7 +132,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "Jo Doe",
             "card_cvc": "123"
         }

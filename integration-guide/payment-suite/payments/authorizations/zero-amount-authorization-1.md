@@ -105,7 +105,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 
 4. Charge the customer later by passing the payment\_method\_id **(Called as 'MIT': Merchant initiated Transaction)**
 
-Replace `pm_...` in `recurring_details.data` with the `payment_method_id` from step 3. Send `off_session: true` and confirm the payment. Use the same `customer_id` and `profile_id` as in the CIT.
+Replace `pm_...` in `recurring_details.data` with the `payment_method_id` from step 3. Send `off_session: true` and confirm the payment. Use the same customer and business profile as in the CIT. This example sends `profile_id` explicitly. You can omit it if both payments use the default profile.
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \

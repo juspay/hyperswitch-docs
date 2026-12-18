@@ -293,6 +293,8 @@ A field declared in XML shows nothing until it is bound. A form takes one field 
 
 Tokenization does not move money. Confirm the payment from your server with `POST {BASE}/payments/{payment_id}/confirm`, authenticated with your secret API key, using the saved card's `payment_token` from the saved-card list (section 1). Only the required fields are shown below; see the [API reference](https://api-reference.hyperswitch.io) for optional fields such as `return_url` and `browser_info`.
 
+These examples use a saved credit card. Set `payment_method_type` to the selected card's actual type (`credit` or `debit`).
+
 **Saved card, no CVC required** (`requires_cvv` is `false`)
 
 ```json

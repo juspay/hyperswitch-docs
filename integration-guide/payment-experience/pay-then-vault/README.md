@@ -27,17 +27,19 @@ Refer to Payments (Cards) section if your flow requires the SDK to initiate paym
 
 To retrieve a payment by your own ID, set `payment_id` when you create it. Use 1 to 64 ASCII letters, digits, `_` or `-`. For example, send `"payment_id": "order_1234"`, then call `GET /payments/order_1234`. The separate `merchant_order_reference_id` field does not set the payment ID.
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-e61ebf7b2846582278b74f9f2ab31ce1f21d3195%252Fimage%2520%28168%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=269ebedf\&sv=2)
+![Automatic capture: Hyperswitch authorizes and captures the payment in one request and returns succeeded](<../../../.gitbook/assets/image (168).png>)
 
 **Required Fields:**
 
+* `amount` and `currency`
 * `confirm: true`
-* `capture_method: "automatic"`
-* `payment_method`
+* `payment_method` and `payment_method_data`
+
+The default `capture_method` is `automatic`.
 
 For a card, send `payment_method_type` (`credit` or `debit`) when you create or confirm the payment. If the payment succeeds with `payment_method_type: null`, a refund can fail with `400` `IR_04`. You cannot add this field to the refund request.
 
-**Final Status:** `succeeded`
+**Status after successful capture:** `succeeded`
 
 **2. Two-Step Manual Capture**
 
@@ -79,7 +81,7 @@ With `manual`, you can capture only once, even if you capture just part of the a
 
 **Status Progression:** `processing` → `requires_customer_action` → `succeeded`
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/explore-hyperswitch/workflows/3ds-decision-manager)
+Read more - [link](../../workflows/3ds-decision-manager/README.md)
 
 #### Recurring payments and Payment storage <a href="#recurring-payments-and-payment-storage" id="recurring-payments-and-payment-storage"></a>
 
@@ -105,7 +107,7 @@ Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/
 
 1. Create a payment with `POST /payments` using the merchant secret key in `api-key`. Include `amount`, `currency` and the same `customer_id` used to save the card. Keep the returned `payment_id` and `client_secret`.
 2. Call `GET /customers/payment_methods?client_secret={client_secret}` with your **publishable key** in `api-key`. Select the card's `customer_payment_methods[].payment_token`.
-3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, the `payment_token` from step 2 and the CVC in `payment_method_data.card_token.card_cvc`.
+3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, and the `payment_token` from step 2. If `requires_cvv` is true, include the CVC in `payment_method_data.card_token.card_cvc`.
 
 Use the token at confirmation. Sending a token from `GET /customers/{customer_id}/payment_methods` directly in Create can return `404` `HE_02`. For a [charge without the customer present](../../payment-suite/payments/recurring-payments.md), use `recurring_details` instead.
 
@@ -119,7 +121,7 @@ Hyperswitch stores the card details. The `payment_method_id` identifies the save
 
 For later merchant-initiated charges, send `customer_id`, `customer_acceptance` and `setup_future_usage: off_session` with the card details and `payment_method_type`. Use `payment_type: setup_mandate` only with `amount: 0`.
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-abd9b3e7c0c1d24d61e4a99cd7586670841e1f3c%252Fimage%2520%28174%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=b6b295b\&sv=2)
+![Customer-initiated setup with a first charge or a zero-dollar authorization returns a payment method ID](<../../../.gitbook/assets/image (174).png>)
 
 Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
@@ -135,8 +137,8 @@ Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* **Terminal States:** `succeeded`, `failed`, `cancelled`, `partially_captured` are terminal states requiring no further action
-* **Capture Methods:** Use `automatic` for immediate capture, `manual` for one capture or `manual_multiple` for several captures. The v1 API does not implement `scheduled`.
+* **Payment status after capture:** With `partially_captured_and_capturable`, you can still capture more or release the remaining authorization. With `partially_captured`, you can refund the captured amount but cannot capture more. Do not cancel a partially captured `manual` payment. Changing its status to `cancelled` prevents refunds through the Refunds API.
+* **Capture methods:** Use `automatic` for immediate capture or `sequential_automatic` to authorize and capture in separate steps automatically. For later capture, use `manual` for one capture or `manual_multiple` for several. In v1, creating, updating or confirming a payment with `scheduled` returns `501 Not Implemented`. See [Manual Capture](../../payment-suite/payments/manual-capture/README.md).
 * **Authentication:** 3DS authentication automatically resumes payment processing after customer completion
 * **MIT Compliance:** Off-session recurring payments follow industry standards for merchant-initiated transactions
 

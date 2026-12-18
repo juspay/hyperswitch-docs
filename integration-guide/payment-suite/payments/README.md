@@ -102,13 +102,15 @@ sequenceDiagram
 
 **Required Fields:**
 
+* `amount` and `currency`
 * `confirm: true`
-* `capture_method: "automatic"`
-* `payment_method`
+* `payment_method` and `payment_method_data`
+
+The default `capture_method` is `automatic`.
 
 For a card, send `payment_method_type` (`credit` or `debit`) when you create or confirm the payment. If the payment succeeds with `payment_method_type: null`, a refund can fail with `400` `IR_04`. You cannot add this field to the refund request.
 
-**Final Status:** `succeeded`
+**Status after successful capture:** `succeeded`
 
 #### 2. Two-Step Manual Capture
 
@@ -163,7 +165,7 @@ sequenceDiagram
 3. **Capture:** `POST /payments/{payment_id}/capture`
 4. **Final Status:** `succeeded`
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/about-hyperswitch/payment-suite-1/payments-cards/manual-capture)
+Read more: [here](manual-capture/README.md)
 
 #### 3. Fully Decoupled Flow
 
@@ -271,7 +273,7 @@ sequenceDiagram
 
 **Status Progression:** `processing` → `requires_customer_action` → `succeeded`
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/explore-hyperswitch/workflows/3ds-decision-manager)
+Read more: [here](../../workflows/3ds-decision-manager/README.md)
 
 ### Recurring Payments and Payment Storage
 
@@ -333,7 +335,7 @@ sequenceDiagram
 
 1. Create a payment with `POST /payments` using the merchant secret key in `api-key`. Include `amount`, `currency` and the same `customer_id` used to save the card. Keep the returned `payment_id` and `client_secret`.
 2. Call `GET /customers/payment_methods?client_secret={client_secret}` with your **publishable key** in `api-key`. Select the card's `customer_payment_methods[].payment_token`.
-3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, the `payment_token` from step 2 and the CVC in `payment_method_data.card_token.card_cvc`.
+3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, and the `payment_token` from step 2. If `requires_cvv` is true, include the CVC in `payment_method_data.card_token.card_cvc`.
 
 Use the token at confirmation. Sending a token from `GET /customers/{customer_id}/payment_methods` directly in Create can return `404` `HE_02`. For a [charge without the customer present](recurring-payments.md), use `recurring_details` instead.
 
@@ -427,8 +429,8 @@ stateDiagram-v2
 
 ### Notes
 
-* **Terminal States:** `succeeded`, `failed`, `cancelled`, `cancelled_post_capture`, `partially_captured`, and `expired` are terminal states requiring no further action. `partially_captured_and_capturable` is not terminal: part of the amount is captured and more can be captured (`manual_multiple`). It becomes `succeeded` once the captures reach the authorized amount. `partially_captured` means the remainder can no longer be captured. This also happens on Checkout.com when you cancel the remaining authorization after a partial `manual_multiple` capture.
-* **Capture Methods:** `automatic` (funds captured immediately), `manual` (one capture in a separate step), `manual_multiple` (several partial captures in separate steps), and `sequential_automatic` (authorization and capture run as sequential operations; effectively the same as `automatic` for most connectors). A fifth value, `scheduled`, is declared in the API spec but not implemented: payment create and update with `capture_method: scheduled` return `501 Not Implemented`. To capture later, use `manual` or `manual_multiple`; see [Manual Capture](manual-capture/README.md).
+* **Payment status after capture:** With `partially_captured_and_capturable`, you can still capture more or release the remaining authorization. With `partially_captured`, you can refund the captured amount but cannot capture more. Do not cancel a partially captured `manual` payment. Changing its status to `cancelled` prevents refunds through the Refunds API.
+* **Capture methods:** Use `automatic` for immediate capture or `sequential_automatic` to authorize and capture in separate steps automatically. For later capture, use `manual` for one capture or `manual_multiple` for several. In v1, creating, updating or confirming a payment with `scheduled` returns `501 Not Implemented`. See [Manual Capture](manual-capture/README.md).
 * **Authentication:** 3DS authentication automatically resumes payment processing after customer completion
 * **MIT Compliance:** Off-session recurring payments follow industry standards for merchant-initiated transactions
 * **Refund IDs:** Use a distinct `refund_id` for each refund. If a request's outcome is uncertain (a timeout, say), retry with the same `refund_id` and check it with `GET /refunds/{refund_id}`; a new `refund_id` can create a second refund while refundable funds remain. Reusing an existing `refund_id` never creates a second refund. The request is validated like any other first, so it can fail on the refund amount or the refund count; otherwise it is rejected with HTTP 400, code `HE_01` ("Duplicate refund request. Refund already attempted with the refund ID").

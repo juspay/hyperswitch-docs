@@ -1839,7 +1839,7 @@ Include `customer_id` and `customer_acceptance` in the request. Without consent,
 
 **MIT (subsequent payments)**
 
-Send a new `POST /payments` request with the same customer ID and the saved card's `payment_method_id`.
+Send a new `POST /payments` request with the same customer ID and the saved card's `payment_method_id`. Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests.
 
 ```json
 {

@@ -90,7 +90,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "Jo Doe",
             "card_cvc": "123"
         }
@@ -141,7 +141,7 @@ When the customer selects the save card checkbox, check that the SDK sends `cust
 After successful confirmation, store the `payment_method_id` for subsequent MIT payments. You can also retrieve the payment to check for this ID.
 
 ```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>'
 ```
@@ -179,7 +179,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "Jo Doe",
             "card_cvc": "123"
         }
@@ -190,7 +190,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 After successful confirmation, store the `payment_method_id` for subsequent MIT payments. You can also retrieve the payment to check for this ID.
 
 ```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>'
 ```
@@ -200,6 +200,8 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' 
 ***
 
 ### Using a saved payment method to do a MIT payment
+
+Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests.
 
 Use the same customer ID and the `payment_method_id` from the initial payment. Send the ID in `recurring_details.data` in a new `POST /payments` request.
 
@@ -241,7 +243,7 @@ If you are PCI-compliant and store the customer's card details, you can charge t
         "data": {
             "card_number": "4242424242424242",
             "card_exp_month": "10",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "network_transaction_id": "<network_transaction_id>"
         }
@@ -266,7 +268,7 @@ If you hold the customer's card in an external vault, you can run MIT payments b
             "vault_card_data": {
                 "card_number": "<vault_alias>",
                 "card_exp_month": "10",
-                "card_exp_year": "30",
+                "card_exp_year": "2030",
                 "card_holder_name": "joseph Doe"
             },
             "network_transaction_id": "<network_transaction_id>",
@@ -303,7 +305,7 @@ If you hold both a network token and the card in an external vault, you can atte
             "vault_card_data": {
                 "card_number": "<vault_alias>",
                 "card_exp_month": "10",
-                "card_exp_year": "30",
+                "card_exp_year": "2030",
                 "card_holder_name": "joseph Doe"
             }
         }

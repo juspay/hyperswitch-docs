@@ -22,7 +22,7 @@ Once enabled, Hyperswitch automatically determines if a failed payment is eligib
 2. Navigate to Developers → Payment Settings → Manual Retries.
 3. Toggle the setting ON to enable Manual Retries for your profile.
 
-Once enabled, the `manual_retry_allowed` field will be included in payment responses whenever a payment attempt fails.
+After a failed attempt, retrieve the payment with `GET /payments/{payment_id}` to check `manual_retry_allowed`. A failed `POST /payments` with `confirm: true` can return `null` even when manual retry is enabled.
 
 ### Integration Behavior
 
@@ -103,6 +103,8 @@ Create a Payment Intent before initiating checkout.
 
 #### Confirm the Payment (Triggered by Checkout SDK)
 
+The example uses a credit card. For a debit card, set `payment_method_type` to `debit`.
+
 When the customer enters card details and clicks Pay Now, the Hyperswitch SDK automatically makes a `POST /payments/{payment_id}/confirm` call.
 
 ```json
@@ -123,13 +125,11 @@ When the customer enters card details and clicks Pay Now, the Hyperswitch SDK au
 
 ```
 
-If this payment fails, the response will include:
-
-`manual_retry_allowed : true`
+If confirmation fails, check `manual_retry_allowed` in the response.
 
 #### Retry the Payment (If Allowed)
 
-If `manual_retry_allowed : true`, you can retry on the same Payment Intent.
+If `manual_retry_allowed` is `true`, retry promptly on the same payment. The server checks the time limit at confirmation and can return `400` `IR_16` if the retry window has expired.
 
 * For redirect flows, this can be done by remounting the SDK as described earlier.
 * For SDK-managed (non-redirect) flows, Hyperswitch automatically handles this internally.
@@ -162,9 +162,9 @@ Specifies whether manual retry is supported for a failed payment.
 
 | Value   | Description                                            |
 | ------- | ------------------------------------------------------ |
-| `true`  | Manual retry is allowed on the same Payment Intent.    |
+| `true`  | The payment is eligible to retry within the retry window. |
 | `false` | Manual retry is not allowed.                           |
-| `null`  | Manual retry is not enabled for this merchant profile. |
+| `null`  | No eligibility decision in this response. Retrieve the payment before retrying. |
 
 ### Customer Journey Example
 

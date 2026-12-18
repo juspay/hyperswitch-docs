@@ -107,7 +107,7 @@ Add these fields to the first request, using the customer's actual consent detai
 
 **Charging the saved card (MIT)**
 
-Send a new `POST /payments` request. Replace `pm_...` with the `payment_method_id` from the first response.
+Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests. Send a new `POST /payments` request. Replace `pm_...` with the `payment_method_id` from the first response.
 
 ```json
 {

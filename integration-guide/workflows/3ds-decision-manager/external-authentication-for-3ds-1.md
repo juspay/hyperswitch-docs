@@ -118,7 +118,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4000000000002370",
             "card_exp_month": "08",
-            "card_exp_year": "30",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "999"
         }

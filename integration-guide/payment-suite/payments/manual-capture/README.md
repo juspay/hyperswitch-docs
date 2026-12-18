@@ -105,7 +105,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 
 [Confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) the payment after you collect the payment method details, and tell the customer their funds will be held and charged later. Unified checkout does this for you. On successful authorization the payment moves to `requires_capture`.
 
-You can also set `"confirm": true` in step 1 and go straight to capture.
+To combine steps 1 and 2, set `"confirm": true` and include the card details in step 1. Capture once the status is `requires_capture`.
 
 **Sample curl:**
 
@@ -131,7 +131,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/<original_payment_id>/c
 
 #### Step 3. Capture
 
-Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). For `manual`, omit `amount_to_capture` and the whole of `amount_capturable` is captured. Pass it to capture less.
+Call [`POST /payments/{payment_id}/capture`](https://api-reference.hyperswitch.io/v1/payments/payments--capture). For `manual`, send `{}` to capture the full amount if you did not specify `amount_to_capture` earlier. To capture less, send `amount_to_capture` in the request body.
 
 **Sample curl:**
 
@@ -156,13 +156,15 @@ This is the part that decides whether you lose the remainder, and `capture_metho
 
 **`manual`.** One capture, and the payment lands in a terminal state. Capture the full amount and the payment is `succeeded`. Capture less and the payment is `partially_captured`, `amount_capturable` is set to `0`, and the rest of the hold is not capturable through Hyperswitch again. There is no second capture call.
 
-Cancelling a `manual` payment that is already `partially_captured` changes its status to `cancelled` without voiding an additional amount at the processor. The captured amount is unchanged. A payment in `cancelled` is not eligible for a refund through the Refunds API.
+{% hint style="warning" %}
+**Do not cancel a `manual` payment after a partial capture.** When the status is `partially_captured`, cancelling changes it to `cancelled` without reversing the captured amount or voiding more funds at the processor. The Refunds API rejects payments in `cancelled` status. To return the captured funds, [request a refund](../../refunds.md) while the payment is `partially_captured`.
+{% endhint %}
 
-What that changes is Hyperswitch's own bookkeeping: the remainder is no longer capturable here. It is not a void, and Hyperswitch does not send one for the untouched part. What the processor and issuer do with the remaining hold, whether a partial capture releases it right away or it sits until the authorization ages out, is the connector's behavior, not Hyperswitch's. Ask your connector if you need to know when the customer stops seeing the hold.
+After a partial `manual` capture, the processor and issuer determine when the customer stops seeing the remaining hold. Ask your processor about release timing.
 
 **`manual_multiple`.** Each capture creates a capture record. After a capture that does not exhaust the hold, the payment is `partially_captured_and_capturable` and `amount_capturable` becomes the authorized amount minus everything already blocked by earlier captures. That remainder stays capturable, so you can call the capture endpoint again. When the captures add up to the authorized amount, the payment becomes `succeeded`.
 
-To stop capturing and request a void of the remaining authorization, send `POST /payments/{payment_id}/cancel`. With Checkout.com, a partially captured `manual_multiple` payment becomes `partially_captured`, `amount_capturable` becomes `0`, and `amount_received` keeps the captured amount.
+To release the rest of a `manual_multiple` authorization, send `POST /payments/{payment_id}/cancel` with `{}` while the payment is `partially_captured_and_capturable`. If the response shows `processing`, wait for confirmation or retrieve the payment. Once the release is confirmed, the status is `partially_captured`, `amount_capturable` is `0`, and the captured amount is unchanged.
 
 `amount_captured` tracks what you actually took, and it is the ceiling for refunds. A payment is refundable only in `succeeded` or `partially_captured`. A `manual_multiple` payment sitting in `partially_captured_and_capturable` is not refundable yet. See [Refunds](../../refunds.md).
 
