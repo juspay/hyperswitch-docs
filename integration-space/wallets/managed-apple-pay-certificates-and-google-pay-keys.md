@@ -7,7 +7,7 @@ icon: key
 
 # Managed Apple Pay Certificates and Google Pay Keys
 
-To decrypt Apple Pay and Google Pay tokens itself, Hyperswitch needs a private key. On the decryption pages for [Apple Pay](apple-pay/in-app-and-web-transactions-processed-using-hyperswitch-decryption.md) and [Google Pay](google-pay/in-app-and-web-transactions-processed-using-hyperswitch-decryption.md), you create that key yourself and paste it into a connector.
+To decrypt Apple Pay and Google Pay tokens itself, Hyperswitch needs a private key.
 
 With **Hierarchical Resources**, Hyperswitch generates the key pair for you. The private key is created inside Hyperswitch, stored encrypted, and never leaves it. You only handle the public part: a certificate signing request (CSR) for Apple Pay, or a public key for Google Pay.
 
@@ -75,7 +75,7 @@ The certificate now appears in the **Apple Pay** tab with its Apple Merchant Ide
 
 <figure><img src="../.gitbook/assets/hierarchical-resources-apple-linked.png" alt="Certificate linked to profile"><figcaption></figcaption></figure>
 
-When Hyperswitch decrypts an Apple Pay token, it uses the certificate linked to the profile, or the merchant's certificate if the profile has none. A linked certificate replaces the payment processing certificate and key you would otherwise enter on the connector.
+When Hyperswitch decrypts an Apple Pay token, it uses the certificate linked to the profile, or the merchant's certificate if the profile has none.
 
 Apple payment processing certificates expire after about 25 months. Repeat these steps with a new CSR before yours expires, then link the new certificate.
 
