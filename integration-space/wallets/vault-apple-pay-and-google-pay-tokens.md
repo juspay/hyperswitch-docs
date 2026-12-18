@@ -343,14 +343,62 @@ A proxy call by payment method ID (`token_type: payment_method_id` or `volatile_
 
 ### Pay through Hyperswitch with an external vault
 
-To run the payment through Hyperswitch routing and connectors without receiving the DPAN or cryptogram, set the Hyperswitch vault as the **external vault** of the profile that takes the payment:
+To run the payment through Hyperswitch routing and connectors without receiving the DPAN or cryptogram, set the Hyperswitch vault as the **external vault** of the profile that takes the payment. Hyperswitch then sends the connector request through the vault proxy, which fills in the DPAN, expiry, cryptogram and ECI.
 
-1. Under **Connectors → Vault Processor**, add **Hyperswitch Vault** with the API key, publishable key and profile ID of the profile where you vault the wallets.
-2. Under **Developers → Payment Settings → Vault**, enable the external vault on the payment profile and select that vault processor.
+#### Set up the external vault
 
-[Vault Configuration](https://docs.hyperswitch.io/integration-guide/workflows/vault/configuration) has screenshots of both steps.
+**1. Turn on the payment methods service and the connector service**
 
-Then send the payment with `vault_wallet`. Put the retrieval token in every token field:
+`vault_wallet` payments go through the payment methods (modular) service and the Unified Connector Service (UCS), so both must be on for your organization:
+
+| Config | Where | Value |
+| --- | --- | --- |
+| `system.should_call_pm_modular_service` | Superposition, for your organization or merchant | `true` |
+| `ucs_enabled` | `POST /configs` (admin API key) | `true` |
+| `ucs_rollout_config_<organization_id>` | `POST /configs` (admin API key) | `{"rollout_percent":1.0,"execution_mode":"primary"}` |
+
+On Hyperswitch Cloud, ask Hyperswitch support to enable these for your organization. When self-hosting, set them yourself, for example:
+
+```bash
+curl --request POST 'https://<your-hyperswitch>/configs/' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: admin-api-key=<admin-api-key>' \
+--data '{
+  "key": "ucs_rollout_config_<organization_id>",
+  "value": "{\"rollout_percent\":1.0,\"execution_mode\":\"primary\"}"
+}'
+```
+
+**2. Add the Hyperswitch vault as a vault processor**
+
+1. Go to **Connectors → Vault Processor** and click **Connect** on **Juspay Hosted Vault**.
+
+<figure><img src="../.gitbook/assets/wallet-external-vault-processor-list.png" alt="Vault Processor page listing Juspay Hosted Vault and VGS"><figcaption></figcaption></figure>
+
+2. Select the payment profile and enter the credentials of the profile where you vault the wallets (the profile you call `/v1/payment-methods` with):
+   * **API Key**: an API key of that merchant.
+   * **Publishable Key**: the publishable key of that merchant.
+   * **Profile ID**: the ID of that profile. The vault proxy checks that the wallet belongs to it.
+
+<figure><img src="../.gitbook/assets/wallet-external-vault-juspay-hosted-vault-credentials.png" alt="Juspay Hosted Vault form with Profile, API Key, Publishable Key and Profile ID fields"><figcaption></figcaption></figure>
+
+3. Click **Connect and Proceed**. The vault processor is created and shows as active.
+
+<figure><img src="../.gitbook/assets/wallet-external-vault-juspay-hosted-vault-connected.png" alt="Juspay Hosted Vault connected with status ACTIVE"><figcaption></figcaption></figure>
+
+**3. Enable the external vault on the payment profile**
+
+Go to **Developers → Payment Settings → Vault**, turn on **Enable External Vault**, select the vault processor under **Vault Connectors**, and click **Update**. Leave **Vault Token** empty.
+
+<figure><img src="../.gitbook/assets/wallet-external-vault-payment-settings-enabled.png" alt="Payment Settings Vault tab with Enable External Vault on and the hyperswitch_vault connector selected"><figcaption></figcaption></figure>
+
+**4. Connect a processor that supports `vault_wallet`**
+
+On the same profile, connect Fiserv, Fiserv CommerceHub or Worldpay (XML) with Apple Pay and Google Pay enabled, and make sure routing picks it.
+
+#### Send the payment
+
+Send the payment with `vault_wallet` to the profile with the external vault. Put the retrieval token in every token field:
 
 {% tabs %}
 {% tab title="Apple Pay" %}
