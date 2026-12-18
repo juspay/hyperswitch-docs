@@ -49,7 +49,7 @@
   * [Webhooks](integration-guide/webhooks.md)
 * [Connectors](integration-guide/control-center/connectors/README.md "Connector Configuration")
   * [Connector Cloning](integration-guide/control-center/connectors/connector-cloning.md)
-  * [Both HS and PSP requirements](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/available-connectors)
+  * [Available Connectors](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/available-connectors)
 * [Wallets configuration](https://docs.hyperswitch.io/integrations/wallets)
 * Advanced Payment Settings
   * [Payment Settings](integration-guide/control-center/payment-settings.md)
@@ -115,11 +115,11 @@
     * [JS](integration-guide/payment-experience/sdk-reference/js.md)
     * [Custom Events](integration-guide/payment-experience/sdk-reference/custom-events.md)
 * Payment Flow
-  * [Pay-Then-Vault](integration-guide/payment-experience/pay-then-vault/README.md "Pay-then-vault flow")
+  * [Pay-Then-Vault](integration-guide/payment-experience/pay-then-vault/README.md "Pay-Then-Vault SDK")
   * [Vault-Then-Pay](integration-guide/payment-suite/payment-method-card/README.md "Vault-then-pay flow")
     * [Token Led Payment](integration-guide/payment-suite/payment-method-card/payments.md)
     * [Proxy Payment](integration-guide/payment-suite/payment-method-card/proxy.md)
-    * [Vault-Then-Pay](integration-guide/payment-experience/vault-then-pay/README.md "Vault SDK")
+    * [Vault-Then-Pay](integration-guide/payment-experience/vault-then-pay/README.md "Vault-Then-Pay SDK")
       * [Web](integration-guide/payment-experience/vault-then-pay/web/README.md)
         * [Vault SDK - React with REST API Integration](integration-guide/payment-experience/vault-then-pay/web/vault-sdk-react-with-rest-api-integration.md)
         * [Vault SDK - JS with REST API Integration](integration-guide/payment-experience/vault-then-pay/web/vault-sdk-js-with-rest-api-integration.md)
