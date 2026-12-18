@@ -159,7 +159,7 @@ sequenceDiagram
 3. **Capture:** `POST /payments/{payment_id}/capture`
 4. **Final Status:** `succeeded`
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/about-hyperswitch/payment-suite-1/payments-cards/manual-capture)
+Read more: [here](manual-capture/README.md)
 
 #### 3. Fully Decoupled Flow
 
@@ -267,7 +267,7 @@ sequenceDiagram
 
 **Status Progression:** `processing` → `requires_customer_action` → `succeeded`
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/explore-hyperswitch/workflows/3ds-decision-manager)
+Read more: [here](../../workflows/3ds-decision-manager/README.md)
 
 ### Recurring Payments and Payment Storage
 
@@ -354,7 +354,7 @@ flowchart TD
     class B decision
 ```
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+Read more: [here](recurring-payments.md)
 
 #### 4. Merchant-Initiated Transaction (MIT) Execution
 
@@ -395,7 +395,7 @@ sequenceDiagram
     HS-->>Merchant: Status: succeeded
 ```
 
-Read more: [here](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+Read more: [here](recurring-payments.md)
 
 ### Status Flow Summary
 

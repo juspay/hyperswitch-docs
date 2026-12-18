@@ -46,7 +46,7 @@ Juspay Hyperswitch supports a "Bring Your Own Cloud" model. You can deploy the e
 
 | Capability         | Description                                                                                                                            | Reference                                                                                                        |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Zero Data Egress   | Sensitive card data (PAN) never leaves your infrastructure; you maintain full ownership of logs and database                           | [Self-Managed Guide](https://docs.hyperswitch.io/self-hosting/hyperswitch-open-source/deploy-hyperswitch-on-aws) |
+| Zero Data Egress   | Sensitive card data (PAN) never leaves your infrastructure; you maintain full ownership of logs and database                           | [Self-Managed Guide](https://docs.hyperswitch.io/self-hosting/enterprise-self-hosting-byoc/deploy-hyperswitch-on-aws) |
 | Compliance Control | Define TLS Termination (the point where encrypted traffic is decrypted) and key management strategies using AWS KMS or HashiCorp Vault | [Security Architecture](https://github.com/juspay/hyperswitch/blob/main/docs/architecture.md#security)           |
 | No Vendor Lock-in  | You host the code, so you are not dependent on an external vendor's uptime or roadmap                                                  | [Open Source](https://github.com/juspay/hyperswitch)                                                             |
 
@@ -60,9 +60,9 @@ Insert Juspay Hyperswitch downstream of your Risk Engine to act as a dynamic Sma
 
 | Capability        | Description                                                                                                                               | Reference                                                                                            |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| DSL-Based Routing | Configure complex logic based on BIN, Currency, Amount, or Metadata using our Routing DSL                                                 | [Intelligent Routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing) |
-| Auto-Retries      | Automatically identify Soft Declines (e.g., generic failures) and retry on a secondary connector, potentially boosting auth rates by 2-5% | [Smart Retries](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/smart-retries) |
-| A/B Testing       | Run traffic experiments (e.g., "Send 10% of traffic to Worldpay") to benchmark processor performance in real-time                         | [Routing Rules](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing)       |
+| DSL-Based Routing | Configure complex logic based on BIN, Currency, Amount, or Metadata using our Routing DSL                                                 | [Intelligent Routing](../../integration-guide/workflows/intelligent-routing/README.md) |
+| Auto-Retries      | Automatically identify Soft Declines (e.g., generic failures) and retry on a secondary connector, potentially boosting auth rates by 2-5% | [Smart Retries](../../integration-guide/workflows/smart-retries/README.md) |
+| A/B Testing       | Run traffic experiments (e.g., "Send 10% of traffic to Worldpay") to benchmark processor performance in real-time                         | [Routing Rules](../../integration-guide/workflows/intelligent-routing/README.md)       |
 
 ***
 
@@ -70,7 +70,7 @@ Insert Juspay Hyperswitch downstream of your Risk Engine to act as a dynamic Sma
 
 Relying on PSP-specific tokens (like Stripe `cus_` objects) creates vendor lock-in. Migrating millions of saved cards to a new processor is a high-risk operation that often causes churn.
 
-Juspay Hyperswitch provides a [standalone Vault Service](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards) that detaches the stored credential from the processor.
+Juspay Hyperswitch provides a [standalone Vault Service](../../other-features/tokenization-and-saved-cards/README.md) that detaches the stored credential from the processor.
 
 **Centralize card storage across all processors with a single vault.**
 
@@ -82,8 +82,8 @@ Juspay Hyperswitch provides a [standalone Vault Service](https://docs.hyperswitc
 
 | Capability        | Description                                                                                                                                             | Reference                                                                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Network Tokens    | Integrate directly with schemes (Visa/Mastercard) to provision Network Tokens, which offer higher authorisation rates and auto-update for expired cards | [Network Tokenisation](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/network-tokenisation) |
-| Token Portability | A card saved during a transaction on Processor A can be seamlessly charged via Processor B                                                              | [Vault Service](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards)                             |
+| Network Tokens    | Integrate directly with schemes (Visa/Mastercard) to provision Network Tokens, which offer higher authorisation rates and auto-update for expired cards | [Network Tokenisation](../../other-features/network-tokenisation.md) |
+| Token Portability | A card saved during a transaction on Processor A can be seamlessly charged via Processor B                                                              | [Vault Service](../../other-features/tokenization-and-saved-cards/README.md)                             |
 | External Vaults   | Already have a vault? Configure Juspay Hyperswitch to pass-through tokens or integrate with external VGS/Forter setups                                  | External Vault Setup                                                                                                                                       |
 
 ***
@@ -119,7 +119,7 @@ This shows how disparate PSP error codes are mapped to a unified, intelligible s
 
 | Capability       | Description                                                                                                | Reference                                                                                                 |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Canonical Errors | Maps thousands of upstream error codes to a Standardised Enum (e.g., `insufficient_funds`, `expired_card`) | [Error Codes](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/web/error-codes) |
+| Canonical Errors | Maps thousands of upstream error codes to a Standardised Enum (e.g., `insufficient_funds`, `expired_card`) | [Error Codes](../../integration-guide/payment-experience/pay-then-vault/web/error-codes.md) |
 
 ***
 
@@ -132,7 +132,7 @@ Juspay Hyperswitch provides observability capabilities to help monitor payment o
 | Capability           | Description                                                                                                              | Reference                                                                                                               |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | OpenTelemetry (OTel) | The Router can emit OTel Traces for API calls; integrate with observability tools like Datadog, Prometheus, or Honeycomb | [Monitoring Architecture](https://github.com/juspay/hyperswitch/blob/main/docs/architecture.md#monitoring)              |
-| Granular Metrics     | Monitor latency and success rates per Connector, Account, or Region; set alerts for anomalies                            | [Analytics and Operations](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations) |
+| Granular Metrics     | Monitor latency and success rates per Connector, Account, or Region; set alerts for anomalies                            | [Analytics and Operations](../../integration-guide/account-management/analytics-and-operations/README.md) |
 
 ***
 
@@ -140,9 +140,9 @@ Juspay Hyperswitch provides observability capabilities to help monitor payment o
 
 Ready to augment your payment stack? Here are the next steps:
 
-* [Explore intelligent routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing) — Set up smart routing rules
-* [Configure smart retries](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/smart-retries) — Improve authorisation rates automatically
-* [Implement webhooks](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/webhooks) — Standardise event handling across processors
+* [Explore intelligent routing](../../integration-guide/workflows/intelligent-routing/README.md) — Set up smart routing rules
+* [Configure smart retries](../../integration-guide/workflows/smart-retries/README.md) — Improve authorisation rates automatically
+* [Implement webhooks](../../integration-guide/webhooks.md) — Standardise event handling across processors
 * [View supported connectors](https://hyperswitch.io/integrations) — See the full list of integrated payment providers
-* [Try it in sandbox](https://docs.hyperswitch.io/integration-guide/account-management/sandbox-environment) — Test your integration without touching production
+* [Try it in sandbox](../../integration-guide/control-center/getting-started.md) — Test your integration without touching production
 * [Deploy self-managed](https://docs.hyperswitch.io/self-hosting) — Run Juspay Hyperswitch in your own infrastructure
