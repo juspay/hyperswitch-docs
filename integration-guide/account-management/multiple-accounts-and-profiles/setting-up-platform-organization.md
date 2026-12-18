@@ -1,6 +1,5 @@
 ---
 description: Create a Platform Organization and add Connected Merchants from the Dashboard
-icon: building-columns
 ---
 
 # Setting Up Your Platform Organization

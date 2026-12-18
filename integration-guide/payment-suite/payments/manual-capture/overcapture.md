@@ -1,7 +1,6 @@
 ---
 description: >-
   Capture more than the originally authorized amount on a manual capture payment
-icon: chart-diagram
 metaLinks:
   alternates:
     - overcapture.md

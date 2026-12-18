@@ -1,6 +1,5 @@
 ---
 description: Route every payment to the best processor based on business rules, live performance, cost, and fallback preferences
-icon: route
 metaLinks:
   alternates:
     - ./

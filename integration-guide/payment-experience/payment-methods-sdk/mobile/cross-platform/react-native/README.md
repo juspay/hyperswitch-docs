@@ -1,6 +1,5 @@
 ---
 description: Integrate card vaulting with your React Native app
-icon: react
 ---
 
 # React Native

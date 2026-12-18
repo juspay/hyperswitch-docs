@@ -2,7 +2,6 @@
 description: >-
   Export your payments data to Amazon Redshift for advanced analytics and
   business intelligence reporting
-icon: tachograph-digital
 metaLinks:
   alternates:
     - exporting-payments-data.md

@@ -1,6 +1,5 @@
 ---
 description: Configure the backup processor order used when no routing rule applies or the selected processor is not eligible
-icon: shield-exclamation
 metaLinks:
   alternates:
     - default-fallback-routing.md

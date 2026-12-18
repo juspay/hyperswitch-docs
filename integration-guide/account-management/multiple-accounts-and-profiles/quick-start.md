@@ -1,6 +1,5 @@
 ---
 description: Sign up to Hyperswitch, generate your first API key, and connect a payment processor.
-icon: rocket-launch
 metaLinks:
   alternates:
     - quick-start.md

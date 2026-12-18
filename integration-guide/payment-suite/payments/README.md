@@ -2,7 +2,6 @@
 description: >-
   Comprehensive guide to card payment processing patterns including one-time
   payments, manual capture, 3DS authentication, and recurring payment flows.
-icon: file-invoice-dollar
 metaLinks:
   alternates:
     - ./

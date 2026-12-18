@@ -2,7 +2,6 @@
 description: >-
   Secure tokenization using Hyperswitch's PCI compliant Vault SDK for React
   applications with REST API integration.
-icon: rocket-vertical
 ---
 
 # Vault SDK - React with REST API Integration

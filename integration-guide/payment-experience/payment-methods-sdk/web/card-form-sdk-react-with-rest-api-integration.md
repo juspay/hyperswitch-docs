@@ -2,7 +2,6 @@
 description: >-
   Collect and tokenize card details in a React application with the Hyperswitch
   Card Form SDK, then execute payments through the REST API.
-icon: rocket-vertical
 ---
 
 # Card Form SDK - React with REST API Integration

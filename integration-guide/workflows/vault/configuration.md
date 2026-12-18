@@ -2,7 +2,6 @@
 description: >-
   Configure Juspay Hyperswitch Vault on the dashboard — API key generation,
   profile settings, and external vault connections
-icon: sliders
 metaLinks:
   alternates:
     - configuration.md

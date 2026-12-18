@@ -2,7 +2,6 @@
 description: >-
   Use a standalone 3DS server to authenticate a cardholder before authorizing
   the payment with a payment processor.
-icon: up-right-from-square
 metaLinks:
   alternates:
     - external-authentication-for-3ds.md

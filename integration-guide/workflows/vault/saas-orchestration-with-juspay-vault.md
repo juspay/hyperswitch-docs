@@ -2,7 +2,6 @@
 description: >-
   Leverage the integrated vault that comes with Hyperswitch Orchestration
   account to store cards
-icon: box-circle-check
 metaLinks:
   alternates:
     - saas-orchestration-with-juspay-vault.md

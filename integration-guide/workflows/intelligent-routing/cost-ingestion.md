@@ -1,6 +1,5 @@
 ---
 description: Get your settlement reports and invoices into Intelligent Routing so cost-aware routing knows your true processor fees
-icon: file-import
 ---
 
 # Cost Ingestion
