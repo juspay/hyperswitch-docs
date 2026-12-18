@@ -5,6 +5,9 @@ structure:
   summary: SUMMARY.md
 
 redirects:
+  "integration-guide/workflows/vault/deployment-models/hyperswitch-sdk-+-external-vault": "integration-guide/workflows/vault/hyperswitch-sdk-+-external-vault.md"
+  faqs/cost-and-margin-optimization-faqs: faqs/cost-and-margin-optimization-faqs.md
+  faqs/payment-orchestration-faq: faqs/payment-orchestration-faq.md
   integration-guide/account-management: integration-guide/account-management/README.md
   integration-guide/account-management/analytics-and-operations: integration-guide/account-management/analytics-and-operations/README.md
   integration-guide/account-management/analytics-and-operations/exporting-payments-data: integration-guide/account-management/analytics-and-operations/exporting-payments-data.md
@@ -118,6 +121,10 @@ redirects:
   integration-guide/payment-experience/vault-then-pay/web/vault-sdk-js-with-rest-api-integration: integration-guide/payment-experience/vault-then-pay/web/vault-sdk-js-with-rest-api-integration.md
   integration-guide/payment-experience/vault-then-pay/web/vault-sdk-react-with-rest-api-integration: integration-guide/payment-experience/vault-then-pay/web/vault-sdk-react-with-rest-api-integration.md
   integration-guide/payment-suite/payment-method-card: integration-guide/payment-suite/payment-method-card/README.md
+  integration-guide/payment-suite/payment-method-card/app-clips: integration-guide/payment-experience/payment/app-clips.md
+  integration-guide/payment-suite/payment-method-card/enable-alternate-payment-method-widgets: integration-guide/payment-experience/payment/enable-alternate-payment-method-widgets/README.md
+  integration-guide/payment-suite/payment-method-card/enable-alternate-payment-method-widgets/hyperwidget-integration-guide: integration-guide/payment-experience/payment/enable-alternate-payment-method-widgets/hyperwidget-integration-guide.md
+  integration-guide/payment-suite/payment-method-card/features: integration-guide/payment-experience/payment/features.md
   integration-guide/payment-suite/payment-method-card/mobile: integration-guide/payment-experience/payment/mobile/README.md
   integration-guide/payment-suite/payment-method-card/mobile/android: integration-guide/payment-experience/payment/mobile/android/README.md
   integration-guide/payment-suite/payment-method-card/mobile/android/customization: integration-guide/payment-experience/payment/mobile/android/customization.md
@@ -146,6 +153,10 @@ redirects:
   integration-guide/payment-suite/payment-method-card/mobile/ios/headless: integration-guide/payment-experience/payment/mobile/ios/headless.md
   integration-guide/payment-suite/payment-method-card/mobile/ios/lite-sdk: integration-guide/payment-experience/payment/mobile/ios/lite-sdk.md
   integration-guide/payment-suite/payment-method-card/mobile/ios/swift-with-rest-api-integration: integration-guide/payment-experience/payment/mobile/ios/swift-with-rest-api-integration.md
+  integration-guide/payment-suite/payment-method-card/over-the-air-ota-updates: integration-guide/payment-experience/payment/over-the-air-ota-updates/README.md
+  integration-guide/payment-suite/payment-method-card/over-the-air-ota-updates/android: integration-guide/payment-experience/payment/over-the-air-ota-updates/android.md
+  integration-guide/payment-suite/payment-method-card/over-the-air-ota-updates/ios: integration-guide/payment-experience/payment/over-the-air-ota-updates/ios.md
+  integration-guide/payment-suite/payment-method-card/over-the-air-ota-updates/server-setup: integration-guide/payment-experience/payment/over-the-air-ota-updates/server-setup.md
   integration-guide/payment-suite/payment-method-card/payment-links: integration-guide/payment-experience/payment/payment-links/README.md
   integration-guide/payment-suite/payment-method-card/payment-links/configurations: integration-guide/payment-experience/payment/payment-links/configurations.md
   integration-guide/payment-suite/payment-method-card/payment-links/create-payment-links: integration-guide/payment-experience/payment/payment-links/create-payment-links.md
@@ -203,7 +214,6 @@ redirects:
   integration-guide/workflows/vault/configuration: integration-guide/workflows/vault/configuration.md
   integration-guide/workflows/vault/deployment-models: integration-guide/workflows/vault/deployment-models.md
   integration-guide/workflows/vault/deployment-models/connect-external-vaults-to-hyperswitch-orchestration: integration-guide/workflows/vault/connect-external-vaults-to-hyperswitch-orchestration.md
-  "integration-guide/workflows/vault/deployment-models/hyperswitch-sdk-+-external-vault": "integration-guide/workflows/vault/hyperswitch-sdk-+-external-vault.md"
   integration-guide/workflows/vault/deployment-models/saas-orchestration-with-juspay-vault: integration-guide/workflows/vault/saas-orchestration-with-juspay-vault.md
   integration-guide/workflows/vault/deployment-models/saas-orchestration-with-third-party-vault: integration-guide/workflows/vault/saas-orchestration-with-third-party-vault.md
   integration-guide/workflows/vault/deployment-models/self-hosted-and-in-house-pci: integration-guide/workflows/vault/self-hosted-and-in-house-pci.md
@@ -269,8 +279,22 @@ redirects:
   other-features/connectors/split-payments/stripe-split-payments: other-features/connectors/split-payments/stripe-split-payments.md
   other-features/connectors/split-payments/xendit-split-payments: other-features/connectors/split-payments/xendit-split-payments.md
   other-features/connectors/subscriptions-with-modular-payments: other-features/connectors/subscriptions-with-modular-payments.md
+  other-features/e-commerce-platform-plugins: other-features/e-commerce-platform-plugins/README.md
+  other-features/e-commerce-platform-plugins/automatic-tax-calculation-for-express-checkout-wallets: other-features/e-commerce-platform-plugins/automatic-tax-calculation-for-express-checkout-wallets.md
+  other-features/e-commerce-platform-plugins/saleor-app: other-features/e-commerce-platform-plugins/saleor-app/README.md
+  other-features/e-commerce-platform-plugins/saleor-app/setup: other-features/e-commerce-platform-plugins/saleor-app/setup.md
+  other-features/e-commerce-platform-plugins/woocommerce-plugin: other-features/e-commerce-platform-plugins/woocommerce-plugin/README.md
+  other-features/e-commerce-platform-plugins/woocommerce-plugin/compatibility: other-features/e-commerce-platform-plugins/woocommerce-plugin/compatibility.md
+  other-features/e-commerce-platform-plugins/woocommerce-plugin/faqs: other-features/e-commerce-platform-plugins/woocommerce-plugin/faqs.md
+  other-features/e-commerce-platform-plugins/woocommerce-plugin/roadmap: other-features/e-commerce-platform-plugins/woocommerce-plugin/roadmap.md
+  other-features/e-commerce-platform-plugins/woocommerce-plugin/setup: other-features/e-commerce-platform-plugins/woocommerce-plugin/setup.md
   other-features/hyperswitch-split-payments: other-features/hyperswitch-split-payments.md
   other-features/level-2-and-level-3-data: other-features/level-2-and-level-3-data.md
+  other-features/merchant-controls: other-features/merchant-controls/README.md
+  other-features/merchant-controls/integration-guide: other-features/merchant-controls/integration-guide.md
+  other-features/merchant-controls/payment-features: other-features/merchant-controls/payment-features/README.md
+  other-features/merchant-controls/payment-features/3d-secure-3ds: other-features/merchant-controls/payment-features/3d-secure-3ds/README.md
+  other-features/merchant-controls/payment-features/3d-secure-3ds/netcetera: other-features/merchant-controls/payment-features/3d-secure-3ds/netcetera.md
   other-features/network-tokenisation: other-features/network-tokenisation.md
   other-features/offer-engine: other-features/offer-engine/README.md
   other-features/offer-engine/additional-offer-capabilities: other-features/offer-engine/additional-offer-capabilities.md
@@ -304,6 +328,7 @@ redirects:
   other-features/payment-orchestration/subscriptions: other-features/payment-orchestration/subscriptions.md
   other-features/payments-modules: other-features/payments-modules/README.md
   other-features/payments-modules/ai-powered-cost-observability: other-features/payments-modules/ai-powered-cost-observability/README.md
+  other-features/payments-modules/ai-powered-cost-observability/uploading-fee-reports-for-analysis: other-features/payments-modules/ai-powered-cost-observability/uploading-fee-reports-for-analysis.md
   other-features/payments-modules/reconciliation-product: other-features/payments-modules/reconciliation-product/README.md
   other-features/payments-modules/reconciliation-product/core-concepts: other-features/payments-modules/reconciliation-product/core-concepts.md
   other-features/payments-modules/reconciliation-product/example-e-commerce: other-features/payments-modules/reconciliation-product/example-e-commerce.md
@@ -338,3 +363,11 @@ redirects:
   other-features/security-and-compliance/security: other-features/security-and-compliance/security.md
   other-features/tokenization-and-saved-cards: other-features/tokenization-and-saved-cards/README.md
   other-features/tokenization-and-saved-cards/pg-agnostic-recurring-payments: other-features/tokenization-and-saved-cards/pg-agnostic-recurring-payments.md
+  use-cases/for-b2b-saas-businesses: use-cases/for-b2b-saas-businesses.md
+  use-cases/for-banks-and-financial-institutions: use-cases/for-banks-and-financial-institutions.md
+  use-cases/for-e-commerce-businesses: use-cases/for-e-commerce-businesses.md
+  use-cases/for-enterprises: use-cases/for-enterprises.md
+  use-cases/for-marketplace-platforms: use-cases/for-marketplace-platforms.md
+  use-cases/for-online-businesses: use-cases/for-online-businesses.md
+  use-cases/for-saas-providers: use-cases/for-saas-providers.md
+  use-cases/for-sme: use-cases/for-sme.md
