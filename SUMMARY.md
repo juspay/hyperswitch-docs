@@ -118,6 +118,8 @@
   * [Pay-Then-Vault](integration-guide/payment-experience/pay-then-vault/README.md "Pay-Then-Vault SDK")
   * [Vault-Then-Pay](integration-guide/payment-suite/payment-method-card/README.md "Vault-then-pay flow")
     * [Token Led Payment](integration-guide/payment-suite/payment-method-card/payments.md)
+    * [Managed Apple Pay Certificates and Google Pay Keys](integration-guide/payment-suite/payment-method-card/managed-apple-pay-certificates-and-google-pay-keys.md)
+    * [Vault Apple Pay and Google Pay Tokens](integration-guide/payment-suite/payment-method-card/vault-apple-pay-and-google-pay-tokens.md)
     * [Proxy Payment](integration-guide/payment-suite/payment-method-card/proxy.md)
     * [Vault-Then-Pay](integration-guide/payment-experience/vault-then-pay/README.md "Vault-Then-Pay SDK")
       * [Web](integration-guide/payment-experience/vault-then-pay/web/README.md)

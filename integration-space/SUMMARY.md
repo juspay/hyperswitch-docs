@@ -138,8 +138,8 @@
 * [Google Pay](wallets/google-pay/README.md)
   * [In-App and Web Transactions Processed Using Hyperswitch Decryption](wallets/google-pay/in-app-and-web-transactions-processed-using-hyperswitch-decryption.md)
   * [In-App and Web Transactions Processed Using PSP Decryption](wallets/google-pay/in-app-and-web-transactions-processed-using-psp-decryption.md)
-* [Managed Apple Pay Certificates and Google Pay Keys](wallets/managed-apple-pay-certificates-and-google-pay-keys.md)
-* [Vault Apple Pay and Google Pay Tokens](wallets/vault-apple-pay-and-google-pay-tokens.md)
+* [Managed Apple Pay Certificates and Google Pay Keys](https://docs.hyperswitch.io/integration-guide/payment-flow/payment-method-card/managed-apple-pay-certificates-and-google-pay-keys)
+* [Vault Apple Pay and Google Pay Tokens](https://docs.hyperswitch.io/integration-guide/payment-flow/payment-method-card/vault-apple-pay-and-google-pay-tokens)
 * [PayPal](wallets/paypal.md)
 * [Samsung Pay](wallets/samsung-pay.md)
 
