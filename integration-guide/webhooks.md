@@ -47,7 +47,7 @@ Create a public HTTPS endpoint that accepts `POST` requests. Return a `2xx` stat
 #### Configure your webhook endpoint on Hyperswitch Dashboard
 
 1. Select the business profile and mode that the endpoint belongs to.
-2. Go to **Developers → Payment Settings → Payment Behaviour**.
+2. Go to **Developers → Payment Settings → Webhook Configuration**.
 3. Add the endpoint URL.
 4. In live mode, ask the Hyperswitch team to allowlist the URL.
 5. Save the setting. After your payment flow can produce an event, send a test payment and confirm that your endpoint responds.
@@ -66,7 +66,7 @@ The path parameters are the merchant account ID and merchant connector ID. The r
 
 ### Handling webhooks
 
-The v1 API schema defines 33 event wire values:
+The v1 API schema defines 34 event wire values:
 
 1. `payment_succeeded`
 2. `payment_failed`
@@ -98,9 +98,10 @@ The v1 API schema defines 33 event wire values:
 28. `payout_expired`
 29. `payout_reversed`
 30. `payout_not_permitted`
-31. `invoice_paid`
-32. `surcharge_payment_succeeded`
-33. `surcharge_refund_succeeded`
+31. `payout_review_required`
+32. `invoice_paid`
+33. `surcharge_payment_succeeded`
+34. `surcharge_refund_succeeded`
 
 The outgoing webhook object has 6 fields. `merchant_id`, `event_id`, `event_type`, and `content` are required. `timestamp` and `processor_merchant_id` are optional; the schema marks `processor_merchant_id` as nullable.
 

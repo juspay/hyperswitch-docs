@@ -178,7 +178,7 @@ The merchant server initiates the payment by sending a request to the [Hyperswit
 Include the following details:
 
 1. Include the Hyperswitch Proxy payments related fields in the headers:
-   1. URL: Proxy endpoint (https://sandbox.hyperswitch.io/proxy)
+   1. URL: Proxy endpoint (https://sandbox.hyperswitch.io/v1/proxy)
    2. API Key: Your API key for the merchant\_id under which the vault service was created on Hyperswitch dashboard
    3. Profile\_id: Your profile\_id for the merchant\_id under which the vault service was created on Hyperswitch dashboard
 2. Include the following details in the body:
@@ -191,7 +191,7 @@ Include the following details:
 
 #### Sample Proxy Payment Request (Checkout.com)
 
-<pre class="language-bash"><code class="lang-bash">curl --location 'https://sandbox.hyperswitch.io/proxy' \
+<pre class="language-bash"><code class="lang-bash">curl --location 'https://sandbox.hyperswitch.io/v1/proxy' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'X-Profile-Id: pro_p3ifmp0HzuC0Bp1KhMnK' \

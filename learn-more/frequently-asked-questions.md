@@ -709,7 +709,7 @@ Hyperswitch provides two SDK variants.
 **Platform requirements**
 
 Android: 7.0 (API 24)\
-Android Lite: 6.0 (API 23)\
+Android Lite: 7.0 (API 24)\
 iOS: 15.1
 
 Documentation:\
@@ -898,7 +898,7 @@ Hyperswitch provides two SDK variants.
 **Platform requirements**
 
 * Android: 7.0 (API 24)
-* Android Lite: 6.0 (API 23)
+* Android Lite: 7.0 (API 24)
 * iOS: 15.1
 
 Documentation:\

@@ -89,7 +89,7 @@ This flag can be used in the following API calls:
   "extended_authorization_last_applied_at": "2025-09-24T11:29:55.729Z",
   "extended_authorization_applied": true,
   "request_extended_authorization": true,
-  "capture_by": "2025-09-24T11:44:55.629Z"
+  "capture_before": "2025-09-24T11:44:55.629Z"
 }
 ```
 
@@ -141,7 +141,7 @@ curl --location --request POST '{{basue_url}}/payments/{{payment_id}}/extend_aut
   "extended_authorization_last_applied_at": "2025-09-24T12:29:55.729Z",
   "extended_authorization_applied": true,
   "request_extended_authorization": true,
-  "capture_by": "2025-09-24T11:44:55.629Z"
+  "capture_before": "2025-09-24T11:44:55.629Z"
 }
 ```
 
@@ -151,11 +151,11 @@ curl --location --request POST '{{basue_url}}/payments/{{payment_id}}/extend_aut
 | ---------------------------------------- | -------------------------------------------------------------------------------- |
 | `request_extended_authorization`         | Indicates if extended authorization was requested for this payment               |
 | `extended_authorization_applied`         | Shows whether extended authorization has been applied                            |
-| `capture_by`                             | The deadline for capturing the payment (if available from the connector)         |
+| `capture_before`                             | The deadline for capturing the payment (if available from the connector)         |
 | `extended_authorization_last_applied_at` | The date when the connector last successfully applied an extended authorization. |
 
-If the connector doesn't provide the capture deadline, the `capture_by` field will appear as null.
+If the connector doesn't provide the capture deadline, the `capture_before` field will appear as null.
 
 ### Monitoring
 
-After authorization, you can view the capture deadline under `capture_by` in the More Payment Details section of the dashboard. This helps you ensure capture occurs before the authorization hold expires. If `capture_by` is not available use the `extended_authorization_last_applied_at` parameter to compute the capture window.
+After authorization, you can view the capture deadline under `capture_before` in the More Payment Details section of the dashboard. This helps you ensure capture occurs before the authorization hold expires. If `capture_before` is not available use the `extended_authorization_last_applied_at` parameter to compute the capture window.

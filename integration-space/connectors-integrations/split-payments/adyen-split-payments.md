@@ -85,7 +85,7 @@ Hyperswitch enforces several validation rules:
 ```json
 {
   "split_payments": {
-    "AdyenSplitPayment": {
+    "adyen_split_payment": {
       "store": "4935y84385736",
       "split_items": [
         {
@@ -114,7 +114,7 @@ In the [refund create request](https://api-reference.hyperswitch.io/v1/refunds/r
 
 ```json
 {
-  "split_refund": {
+  "split_refunds": {
     "adyen_split_refund": {
       "store": "4935y84385736",
       "split_items": [
@@ -152,7 +152,7 @@ The request structure includes fields:
 
 ```json
 {
-  "split_refund": {
+  "split_refunds": {
     "adyen_split_refund": {
       "store": "4935y84385736",
       "split_items": [
