@@ -48,5 +48,5 @@ Inspect the `next_action`. If it contains `redirect_to_url`, that means 3DS is r
 When the customer finishes the authentication process, the redirect sends them back to the `return_url` you specified when you [created](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-return-url-one-of-0) or [confirmed](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-return-url-one-of-0) the Payment.
 
 5. Depending on the 3DS authentication result:
-   1. Authenticated: The Payment transitions to a status of `succeeded`.
-   2. Failure: The Payment transitions to a status of `requires_payment_method`, indicating that you need to try a different payment method, or you can retry 3DS by reconfirming.
+   1. Authenticated: The Payment transitions to a status of `succeeded`, or to `requires_capture` when `capture_method` is `manual`.
+   2. Failure: The Payment transitions to a status of `failed`. To let the customer try again on the same payment, turn on [manual retries](../smart-retries/manual-user-triggered-retries.md) for the profile, read `manual_retry_allowed` with `GET /payments/{payment_id}`, and then confirm again. Otherwise, create a new payment.
