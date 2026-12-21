@@ -1017,7 +1017,7 @@ What is normalised across all connectors:
 
 Documentation:\
 https://docs.hyperswitch.io/explore-hyperswitch/connectors\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1423,7 +1423,7 @@ Fraud declines should generally not be retried automatically, as repeated attemp
 
 Documentation:\
 https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processor-error-code-mapping\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1490,7 +1490,7 @@ https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processo
 * `500`: Internal server error
 
 Documentation:\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1509,7 +1509,7 @@ Hyperswitch maps processor-specific error codes into a unified set of error enum
 
 Documentation:\
 https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processor-error-code-mapping\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -2198,7 +2198,7 @@ Stolen card: 4000000000009979
 Hyperswitch standardises upstream processor error codes into common enums such as `insufficient_funds`, `expired_card`, `card_declined`, and `risk_decline`.
 
 Documentation:\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 

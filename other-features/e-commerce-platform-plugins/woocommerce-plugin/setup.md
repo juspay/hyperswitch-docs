@@ -38,7 +38,7 @@ Navigate to WooCommerce > Settings section in the dashboard. Click on the "Payme
 
 <figure><img src="https://hyperswitch.io/img/site/wordpress_settings.png" alt=""><figcaption></figcaption></figure>
 
-Click on "Pay via Hyperswitch" to land on the Hyperswitch Plugin Settings page. Configure your Hyperswitch credentials here, including the Environment, Secret Key, Publishable Key, and Payment Response Hash Key to establish a secure connection between your website and Hyperswitch. You can find these keys in the "Developers" section of your [Hyperswitch dashboard](https://app.hyperswitch.io/developers).
+Click on "Pay via Hyperswitch" to land on the Hyperswitch Plugin Settings page. Configure your Hyperswitch credentials here, including the Environment, Secret Key, Publishable Key, and Payment Response Hash Key to establish a secure connection between your website and Hyperswitch. You can find these keys in the "Developers" section of your [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 Configure various Payment Controls, such as Capture Method, Webhooks and Saved Customer Payment Methods when Hyperswitch is selected during checkout.
 
@@ -46,7 +46,7 @@ This plugin is built to seamlessly tailor the payment experience to match your w
 
 <figure><img src="https://hyperswitch.io/img/site/wordpress_hyperswitch_settings.png" alt=""><figcaption></figcaption></figure>
 
-**Note:** To receive webhooks, ensure that you copy the Webhook URL displayed under the "Enable Hyperswitch Webhook" checkbox and paste it onto the "Webhook URL" text field in the Developers > Webhooks section of your [Hyperswitch dashboard](https://app.hyperswitch.io/developers).
+**Note:** To receive webhooks, ensure that you copy the Webhook URL displayed under the "Enable Hyperswitch Webhook" checkbox and paste it onto the "Webhook URL" text field in the Developers > Webhooks section of your [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ### 2. Orders Management on WooCommerce Dashboard
 

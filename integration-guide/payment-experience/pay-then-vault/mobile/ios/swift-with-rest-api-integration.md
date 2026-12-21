@@ -61,7 +61,7 @@ pod install --repo-update
 
 Set up the SDK using your publishable key and profile id using `HyperswitchConfiguration`.  Use this to create a `Hyperswitch` instance.
 
-To get a `publishableKey` and `profileId`, refer to your Hyperswitch dashboard [here](https://app.hyperswitch.io/developers).
+To get a `publishableKey` and `profileId`, refer to your Hyperswitch dashboard [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 <pre class="language-swift"><code class="lang-swift"><strong>import Hyperswitch
 </strong>

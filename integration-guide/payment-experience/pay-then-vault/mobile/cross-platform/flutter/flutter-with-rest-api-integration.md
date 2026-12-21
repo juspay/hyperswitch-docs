@@ -56,7 +56,7 @@ This command configures the necessary Flutter plugins for your project using the
 
 **3.1 Initialize the Hyperswitch SDK**
 
-Initialize `Hyper` onto your app with your publishable key with the `Hyper` constructor. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize `Hyper` onto your app with your publishable key with the `Hyper` constructor. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```dart
 import 'package:flutter_hyperswitch/flutter_hyperswitch.dart';
