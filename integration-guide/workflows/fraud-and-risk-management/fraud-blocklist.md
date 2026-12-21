@@ -71,7 +71,7 @@ Payments and payouts keep separate fingerprint and BIN lists. In the **Blocklist
 
 <figure><img src="../../../.gitbook/assets/blocklist-payout.png" alt="Blocklist with the Payout tab selected, separate from Payment"><figcaption><p>Payment and payout entries are managed separately</p></figcaption></figure>
 
-When a rule matches, Hyperswitch stops the payout before it reaches the processor and marks it `failed`, with error code `HE-03` and a message explaining the rejection. These checks apply to card payouts; bank and wallet payouts are not checked by this guard.
+When a rule matches, Hyperswitch stops the payout before it reaches the processor and marks it `failed`, with error code `HE_03` and a message explaining the rejection. These checks apply to card payouts; bank and wallet payouts are not checked by this guard.
 
 If a stored connector transfer method provides only a saved BIN, Hyperswitch checks the available BIN prefixes and card attributes. Fingerprint checks require the full card number.
 
