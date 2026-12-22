@@ -1,6 +1,5 @@
 ---
 description: Integrate hyper SDK to your Swift App using hyperswitch-node
-icon: swift
 ---
 
 # Swift with REST API Integration

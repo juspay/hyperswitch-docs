@@ -1,6 +1,5 @@
 ---
 description: Accept debit and credit card payments on your application
-icon: credit-card
 metaLinks:
   alternates:
     - >-

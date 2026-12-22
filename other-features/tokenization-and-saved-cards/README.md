@@ -1,6 +1,5 @@
 ---
 description: Store your customers cards securely in a centralized and PCI compliant vault
-icon: lock-keyhole
 metaLinks:
   alternates:
     - ./

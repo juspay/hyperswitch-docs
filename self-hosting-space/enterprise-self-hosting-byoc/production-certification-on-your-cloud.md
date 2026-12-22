@@ -3,7 +3,6 @@ description: >-
   Deploy and operate Hyperswitch within your own infrastructure. Start here to
   choose your preferred support model, your cloud provider, and how your
   infrastructure gets provisioned.
-icon: globe
 ---
 
 # Production certification on your cloud

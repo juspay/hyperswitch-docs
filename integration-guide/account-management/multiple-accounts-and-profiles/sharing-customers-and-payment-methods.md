@@ -1,6 +1,5 @@
 ---
 description: How customers and saved payment methods are shared across Connected Merchants in a Platform Organization.
-icon: share-nodes
 ---
 
 # Sharing Customers and Payment Methods

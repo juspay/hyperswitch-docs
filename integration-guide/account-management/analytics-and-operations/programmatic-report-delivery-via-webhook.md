@@ -1,6 +1,5 @@
 ---
 hidden: true
-icon: database
 ---
 
 # Programmatic Report Delivery via Webhook

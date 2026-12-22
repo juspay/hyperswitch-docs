@@ -2,7 +2,6 @@
 description: >-
   Set up a local development environment for Hyperswitch backend, SDK, and
   Control Center components
-icon: diamonds-4
 metaLinks:
   alternates:
     - ./

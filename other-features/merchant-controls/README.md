@@ -4,7 +4,6 @@ description: >-
   experiences with customizable integrations and advanced security features.
 hidden: true
 noIndex: true
-icon: money-simple-from-bracket
 metaLinks:
   alternates:
     - ./

@@ -3,7 +3,6 @@ description: >-
   Deploy Hyperswitch on AWS using CloudFormation for full stack deployment or
   configure individual components independently
 hidden: true
-icon: cloud
 metaLinks:
   alternates:
     - ./

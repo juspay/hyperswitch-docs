@@ -1,6 +1,5 @@
 ---
 description: Create your Hyperswitch account and add a payment provider
-icon: wrench
 metaLinks:
   alternates:
     - ./

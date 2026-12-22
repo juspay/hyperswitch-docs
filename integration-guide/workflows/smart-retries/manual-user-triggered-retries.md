@@ -1,6 +1,5 @@
 ---
 description: Allow customers to retry failed payments under the same Payment Intent
-icon: person-walking-arrow-loop-left
 metaLinks:
   alternates:
     - manual-user-triggered-retries.md

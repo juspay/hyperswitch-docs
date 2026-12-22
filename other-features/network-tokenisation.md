@@ -2,7 +2,6 @@
 description: >-
   Network Tokenization in Hyperswitch: Increase Security and Authorization Rates
   with Minimal Changes
-icon: shield-check
 metaLinks:
   alternates:
     - network-tokenisation.md

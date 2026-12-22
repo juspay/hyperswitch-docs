@@ -1,7 +1,6 @@
 ---
 description: Augment your subscriptions with payments orchestration capabilities
 hidden: true
-icon: arrows-rotate-reverse
 metaLinks:
   alternates:
     - copy-of-subscriptions.md

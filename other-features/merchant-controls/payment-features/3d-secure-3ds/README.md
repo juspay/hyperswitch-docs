@@ -4,7 +4,6 @@ description: >-
   liability shift, and how Native 3DS enhances customer experience without
   redirections.
 hidden: true
-icon: shield-check
 metaLinks:
   alternates:
     - ./

@@ -2,7 +2,6 @@
 description: All the payment use-cases for e-commerce businesses
 hidden: true
 noIndex: true
-icon: buildings
 metaLinks:
   alternates:
     - for-e-commerce-businesses.md

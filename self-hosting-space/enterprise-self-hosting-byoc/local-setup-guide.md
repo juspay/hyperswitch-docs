@@ -4,7 +4,6 @@ description: >-
   components
 hidden: true
 noIndex: true
-icon: desktop
 metaLinks:
   alternates:
     - local-setup-guide.md

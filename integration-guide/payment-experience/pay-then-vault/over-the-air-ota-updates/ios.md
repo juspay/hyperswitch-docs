@@ -2,7 +2,6 @@
 description: >-
   Configure iOS Over-the-Air (OTA) updates for the Hyperswitch SDK using
   HyperOTA endpoints and release configurations.
-icon: apple
 ---
 
 # iOS
