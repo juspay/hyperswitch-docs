@@ -2,7 +2,6 @@
 description: >-
   Integrate Juspay Hyperswitch SDK to your React Native App using
   hyperswitch-node
-icon: puzzle-piece
 metaLinks:
   alternates:
     - react-native-with-rest-api-integration.md

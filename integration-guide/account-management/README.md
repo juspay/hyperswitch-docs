@@ -2,7 +2,6 @@
 description: >-
   Manage your Hyperswitch account end to end: setup and structure, team
   management, analytics, disputes, reconciliation, surcharge, and multi-tenancy.
-icon: joystick
 hidden: true
 metaLinks:
   alternates:

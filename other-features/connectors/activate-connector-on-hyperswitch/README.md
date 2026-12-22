@@ -3,7 +3,6 @@ description: >-
   Step-by-step guide to activate and configure your preferred payment connector
   on Hyperswitch, including credentials setup, webhook configuration, and
   editing existing connector credentials.
-icon: chart-network
 metaLinks:
   alternates:
     - ./
