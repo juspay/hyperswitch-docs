@@ -3,7 +3,6 @@ description: >-
   A technical reference for payment parameters and lifecycle flows supported
   across card, wallet, and post-transaction operations in Hyperswitch connector
   integrations.
-icon: money-bill-1-wave
 metaLinks:
   alternates:
     - >-

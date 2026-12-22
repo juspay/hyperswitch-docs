@@ -1,6 +1,5 @@
 ---
 description: Key to configure and test different connectors in Juspay Hyperswitch
-icon: key
 metaLinks:
   alternates:
     - >-
