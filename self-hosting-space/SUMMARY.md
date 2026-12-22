@@ -68,7 +68,6 @@
 * [Security and Compliance](guides-for-self-hosting/security-and-compliance.md)
 * [Monitoring and Alerts](guides-for-self-hosting/monitoring-and-alerts.md)
 * [Going live](guides-for-self-hosting/going-live/README.md)
-  * [For SaaS Setup](guides-for-self-hosting/going-live/for-saas-setup.md)
   * [For Self-Host Setup](guides-for-self-hosting/going-live/for-on-prem-setup/README.md)
     * [Monitoring](guides-for-self-hosting/going-live/for-on-prem-setup/monitoring.md)
     * [PCI compliance](guides-for-self-hosting/going-live/for-on-prem-setup/pci-compliance/README.md)

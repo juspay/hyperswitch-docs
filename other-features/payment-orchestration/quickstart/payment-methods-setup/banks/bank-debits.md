@@ -40,6 +40,8 @@ US based Bank Debit payment method that is extensively used for recurring paymen
 
 Since ACH Direct Debit is a delayed notification payment method, it can take up to 4 business days for the payment status to be updated.
 
+For an initial Stripe ACH debit with a mandate, include `customer_id`, `setup_future_usage: off_session` and `mandate_data` with the customer's acceptance. Set `payment_method_type` to `ach` and omit `bank_name`. The bank name field does not accept `ACH`.
+
 ### SEPA
 
 SEPA allows direct bank debits payment for EUR denominated bank accounts in the SEPA region (list of countries). The customer accepts a mandate that authorizes the merchant to debit the account.

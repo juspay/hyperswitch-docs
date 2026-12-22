@@ -18,7 +18,7 @@ Payment methods are persisted in the [Hyperswitch Vault](https://docs.hyperswitc
 
 * Pre-transaction storage: Create a payment method for a specific customer using the [/payment\_methods API](https://api-reference.hyperswitch.io/v1/payment-methods/paymentmethods--create). This action stores details directly in the secure locker.
 * Post-transaction storage: Details are automatically vaulted following a successful transaction if specific flags are set:
-  * For payments: Set `"setup_future_usage": "off_session"`.
+  * For card payments, send `"setup_future_usage": "off_session"` with `customer_id` and `customer_acceptance` when you create and confirm the payment.
   * For payouts: Set `"recurring": true`.
 
 ### Retrieving Saved Methods

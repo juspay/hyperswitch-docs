@@ -13,6 +13,8 @@ Video: default fallback routing
 
 Default Fallback Routing is the priority order of configured processors for a merchant profile. Hyperswitch can use this order on its own, or as the backup path when another routing strategy does not return a usable processor.
 
+To read one profile's fallback order with the v1 API, send `GET /routing/default/profile` with your merchant key in `api-key` and the profile ID in `X-Profile-Id`. Without the profile header, the merchant key returns the merchant's fallback order.
+
 ## When It Applies
 
 Default fallback can be used in the following situations:

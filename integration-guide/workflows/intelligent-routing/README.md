@@ -41,6 +41,44 @@ Hyperswitch supports both merchant-defined routing and performance-based routing
 4. If the selected processor is not eligible or available, Hyperswitch uses Default Fallback Routing.
 5. The decision is logged so your team can review the selected processor, routing approach, and outcome.
 
+## Create and activate a payment routing config with the v1 API
+
+Send your merchant key in the `api-key` header. Use `Content-Type: application/json` for both POST requests.
+
+### Find your IDs
+
+* Look for `merchant_id` and `profile_id` in a payment response.
+* List profiles with `GET /account/{merchant_id}/business_profile`.
+* List processors with `GET /account/{merchant_id}/connectors`. Match the processor's `merchant_connector_id` to the selected `profile_id`.
+
+To see the profile's fallback order, send `GET /routing/default/profile` with the profile ID in `X-Profile-Id`.
+
+### Create the config
+
+Send `POST /routing` with all four fields shown below. Replace `pro_...` with the profile ID and `mca_...` with the ID of its Authorize.net connector account.
+
+```json
+{
+  "name": "authorize_net_priority",
+  "description": "Prioritize Authorize.net",
+  "profile_id": "pro_...",
+  "algorithm": {
+    "type": "priority",
+    "data": [{ "connector": "authorizedotnet", "merchant_connector_id": "mca_..." }]
+  }
+}
+```
+
+### Activate the config
+
+The new config is inactive. Use the `id` from the create response as `routing_algorithm_id` in `POST /routing/{routing_algorithm_id}/activate`. Send an empty JSON object as the request body.
+
+```json
+{}
+```
+
+Check `GET /routing/active` for the activated config.
+
 ## Architecture Diagram
 
 <figure><img src="../../../.gitbook/assets/image (141).png" alt="Intelligent routing diagram: the payment orchestrator gets an ordered list of gateways from the routing engine, processes the payment and sends feedback"><figcaption></figcaption></figure>

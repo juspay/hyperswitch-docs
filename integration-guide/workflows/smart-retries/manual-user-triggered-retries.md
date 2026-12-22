@@ -21,7 +21,7 @@ Once enabled, Hyperswitch automatically determines if a failed payment is eligib
 2. Navigate to Developers → Payment Settings → Manual Retries.
 3. Toggle the setting ON to enable Manual Retries for your profile.
 
-Once enabled, the `manual_retry_allowed` field will be included in payment responses whenever a payment attempt fails.
+After a failed attempt, retrieve the payment with `GET /payments/{payment_id}` to check `manual_retry_allowed`. A failed `POST /payments` with `confirm: true` can return `null` even when manual retry is enabled.
 
 ### Integration Behavior
 
@@ -37,7 +37,7 @@ For payments without redirection (e.g., standard card transactions, wallet flows
 **Example Flow:**
 
 1. Customer enters card details → clicks Pay Now.
-2. SDK triggers /payments/confirm internally.
+2. SDK triggers `POST /payments/{payment_id}/confirm` internally.
 3. Payment fails.
 4. SDK detects `manual_retry_allowed : true` and displays retry UI.
 5. Customer re-enters updated payment details → retry succeeds.
@@ -69,7 +69,7 @@ if (manualRetryAllowed && existingClientSecret) {
 
 * The SDK is re-initialized on the same Payment Intent.
 * The customer can retry payment by entering updated details.
-* The SDK then performs /payments/confirm again under the same payment\_id.
+* The SDK then performs `POST /payments/{payment_id}/confirm` again under the same payment\_id.
 
 ### API Workflow
 
@@ -83,7 +83,6 @@ Create a Payment Intent before initiating checkout.
   "currency": "EUR",
   "confirm": false,
   "capture_method": "automatic",
-  "capture_on": "2022-09-10T10:11:12Z",
   "customer_id": "{{customer_id}}",
   "email": "guest@example.com",
   "name": "John Doe",
@@ -96,41 +95,40 @@ Create a Payment Intent before initiating checkout.
       "line1": "123 Test Street",
       "zip": "560095"
     }
-  },
-  "setup_future_usage": "on_session"
+  }
 }
 
 ```
 
 #### Confirm the Payment (Triggered by Checkout SDK)
 
-When the customer enters card details and clicks Pay Now, the Hyperswitch SDK automatically makes a /payments/confirm call.
+The example uses a credit card. For a debit card, set `payment_method_type` to `debit`.
+
+When the customer enters card details and clicks Pay Now, the Hyperswitch SDK automatically makes a `POST /payments/{payment_id}/confirm` call.
 
 ```json
 {
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_method_data": {
     "card": {
       "card_number": "4242424242424242",
       "card_exp_month": "02",
-      "card_exp_year": "2026",
+      "card_exp_year": "2030",
       "card_holder_name": "John Doe",
       "card_cvc": "999"
     }
   },
-  "connector": ["cybersource"],
   "client_secret": "{{client_secret}}"
 }
 
 ```
 
-If this payment fails, the response will include:
-
-`manual_retry_allowed : true`
+If confirmation fails, check `manual_retry_allowed` in the response.
 
 #### Retry the Payment (If Allowed)
 
-If `manual_retry_allowed : true`, you can retry on the same Payment Intent.
+If `manual_retry_allowed` is `true`, retry promptly on the same payment. The server checks the time limit at confirmation and can return `400` `IR_16` if the retry window has expired.
 
 * For redirect flows, this can be done by remounting the SDK as described earlier.
 * For SDK-managed (non-redirect) flows, Hyperswitch automatically handles this internally.
@@ -140,16 +138,16 @@ If `manual_retry_allowed : true`, you can retry on the same Payment Intent.
 ```json
 {
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_method_data": {
     "card": {
-      "card_number": "4000000000000002",
-      "card_exp_month": "03",
-      "card_exp_year": "2028",
+      "card_number": "4242424242424242",
+      "card_exp_month": "10",
+      "card_exp_year": "2030",
       "card_holder_name": "Jane Doe",
       "card_cvc": "123"
     }
   },
-  "connector": ["cybersource"],
   "client_secret": "{{client_secret}}"
 }
 
@@ -163,16 +161,16 @@ Specifies whether manual retry is supported for a failed payment.
 
 | Value   | Description                                            |
 | ------- | ------------------------------------------------------ |
-| `true`  | Manual retry is allowed on the same Payment Intent.    |
+| `true`  | The payment is eligible to retry within the retry window. |
 | `false` | Manual retry is not allowed.                           |
-| `null`  | Manual retry is not enabled for this merchant profile. |
+| `null`  | No eligibility decision in this response. Retrieve the payment before retrying. |
 
 ### Customer Journey Example
 
 **Frictionless Flow**
 
 1. Customer fills card details → clicks Pay Now
-2. /payments/confirm triggered by SDK
+2. `POST /payments/{payment_id}/confirm` triggered by SDK
 3. Payment fails → SDK detects manual\_retry\_allowed = true
 4. Retry prompt shown → customer retries within same checkout
 5. Payment succeeds

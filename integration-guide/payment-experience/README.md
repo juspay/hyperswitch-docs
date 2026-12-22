@@ -1,6 +1,7 @@
 ---
 description: Learn about integration options for accepting payments online.
 icon: tv
+hidden: true
 ---
 
 # Payment Experience

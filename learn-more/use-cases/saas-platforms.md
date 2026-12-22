@@ -32,7 +32,7 @@ Juspay Hyperswitch acts as a Connector Abstraction Layer. You integrate our chec
 | Unified API           | Normalises 300+ processor APIs into a single Payment Intent Flow     | [Payment Intent Flow](https://api-reference.hyperswitch.io/v1/payments/payments--create#payments-create) |
 | Zero-Code Integration | New processors added via configuration, not code                     | [Supported Connectors](https://hyperswitch.io/integrations)                                              |
 | Deployment Model      | Self-hosted (run in your infrastructure) or SaaS (managed by Juspay) | [Deployment Options](https://docs.hyperswitch.io/self-hosting)                                           |
-| Integration Model     | SDK (embedded checkout UI) or API (backend-only integration)         | [Platform Capabilities](https://docs.hyperswitch.io/integration-guide/payment-experience)                |
+| Integration Model     | SDK (embedded checkout UI) or API (backend-only integration)         | [Platform Capabilities](../../integration-guide/payment-experience/README.md)                |
 
 ***
 
