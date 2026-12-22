@@ -8,11 +8,11 @@ site:
       title: Payments
       path: docs
       default: true
-      icon: book
+      icon: credit-card
       children:
         - type: space
           key: space-docs
-          title: Documentation
+          title: Payments
           path: docs
           default: true
           content:
