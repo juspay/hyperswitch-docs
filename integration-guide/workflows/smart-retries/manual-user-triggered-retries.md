@@ -136,6 +136,8 @@ If `manual_retry_allowed` is `true`, retry promptly on the same payment. The ser
 
 **Example Retry Request (for redirect flows):**
 
+The SDK sends this request with your publishable key, so it includes `client_secret`.
+
 ```json
 {
   "payment_method": "card",
@@ -153,6 +155,40 @@ If `manual_retry_allowed` is `true`, retry promptly on the same payment. The ser
 }
 
 ```
+
+#### Retry From Your Server (Without The SDK)
+
+To retry from your server, confirm the same payment again with your secret key in the `api-key` header. Use a new card or payment method in the body.
+
+Do not send `client_secret` in a request that uses your secret key. The server refuses it with `422` `IR_06` and the message `client_secret is not a valid parameter`. `client_secret` belongs only in requests the SDK makes with your publishable key.
+
+```bash
+curl --request POST \
+  --url https://sandbox.hyperswitch.io/payments/{payment_id}/confirm \
+  --header 'Content-Type: application/json' \
+  --header 'api-key: <your_secret_key>' \
+  --data '{
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_method_data": {
+      "card": {
+        "card_number": "4242424242424242",
+        "card_exp_month": "10",
+        "card_exp_year": "2030",
+        "card_holder_name": "Jane Doe",
+        "card_cvc": "123"
+      }
+    }
+  }'
+```
+
+To check that the retry worked, look at the response or retrieve the payment with `GET /payments/{payment_id}`.
+
+* `payment_id` is the same as in the failed attempt.
+* `attempt_count` is `2`.
+* `status` is `succeeded`, or `requires_capture` if the payment uses `"capture_method": "manual"`.
+
+Creating a new payment with `POST /payments` also takes the money, but it is a different payment with a new `payment_id` and `attempt_count` `1`. Use it only when the retry window has expired.
 
 ### Response Field Reference
 
