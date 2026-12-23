@@ -123,7 +123,7 @@ To start using it with Juspay Hyperswitch update the following environment varia
 ```bash
 ROUTER__LOCKER__HOST= # add the ip address of the ec2 instance created
 ROUTER__JWEKEY__VAULT_ENCRYPTION_KEY= # add the JWE public key of locker generated above
-ROUTER__JWEKEY__VAULT_PUBLIC_KEY= # add the JWE private key of tenant generated above
+ROUTER__JWEKEY__VAULT_PRIVATE_KEY= # add the JWE private key of tenant generated above
 ```
 
 ### Next step:

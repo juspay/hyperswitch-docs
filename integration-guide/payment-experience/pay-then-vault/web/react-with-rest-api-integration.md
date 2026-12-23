@@ -101,7 +101,7 @@ const [isLoading, setIsLoading] = useState(false);
 
 #### 2.7 Store a reference to `Hyper`
 
-Access the `hyper-js` library in your CheckoutForm component by using the `useHyper()` and `useWidgets()` hooks. If you need to access Widgets via a class component, use the `WidgetsConsumer` instead. You can find the API for these methods here.
+Access the `hyper-js` library in your CheckoutForm component by using the `useHyper()` and `useWidgets()` hooks. You can find the API for these methods here.
 
 ```js
 const hyper = useHyper();
@@ -244,7 +244,7 @@ For customization, please follow the [`Customization docs`](customization.md#id-
 
 #### 3.2 Display payment status message
 
-When Hyperswitch redirects the customer to the `return_url`, the `payment_client_secret` query parameter is appended by hyper-js. Use this to retrieve the Payment to determine what to show to your customer.
+When Hyperswitch redirects the customer to the `return_url`, the `payment_intent_client_secret` query parameter is appended by hyper-js. Use this to retrieve the Payment to determine what to show to your customer.
 
 ```js
 //Look for a parameter called `payment_intent_client_secret` in the url which gives a payment ID, which is then used to retrieve the status of the payment

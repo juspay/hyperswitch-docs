@@ -310,8 +310,8 @@ The type can be ‘payment’ for UnifiedCheckout.
 | ---------- | ---------------------------------------------------------------------------------------- |
 | `base`     | The base class applied to the container. Defaults to HyperElement.                       |
 | `complete` | The class name to apply when the Element is complete. Defaults to HyperElement—complete. |
-| `focus`    | The class name to apply when the Element is focused. Defaults to HyperElement--focus.    |
-| `invalid`  | The class name to apply when the Element is invalid. Defaults to HyperElement--invalid.  |
+| `focus`    | The class name to apply when the Element is focused. Defaults to OrcaElement--focus.    |
+| `invalid`  | The class name to apply when the Element is invalid. Defaults to OrcaElement--invalid.  |
 
 **`3. element.update(options)`**
 
