@@ -42,7 +42,7 @@ import { hyperElements } from "@juspay-tech/react-hyper-js";
 
 #### 2.3 Load `hyper-js`
 
-Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```js
 const hyperPromise = loadHyper("YOUR_PUBLISHABLE_KEY",{

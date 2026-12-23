@@ -14,7 +14,7 @@ icon: block-brick
 
 Initialize Hyperswitch Headless SDK onto your app with your publishable key.&#x20;
 
-To get a `publishableKey` and `profileId`, refer to your Hyperswitch dashboard [here](https://app.hyperswitch.io/developers).
+To get a `publishableKey` and `profileId`, refer to your Hyperswitch dashboard [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```swift
 // pod 'hyperswitch-sdk-ios'
