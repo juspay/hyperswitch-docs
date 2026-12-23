@@ -194,6 +194,6 @@ The processor returns the authorization result to Hyperswitch, which forwards th
 
 #### Integration Guide :
 
-[Unified Checkout](https://docs.hyperswitch.io/~/revisions/DXTxY8PvOykOfdbFcGmW/explore-hyperswitch/payment-experience/payment/web)
+[Unified Checkout](../../../payment-experience/pay-then-vault/web/README.md)
 
 [Payments API](https://api-reference.hyperswitch.io/v1/payments/payments--create)
