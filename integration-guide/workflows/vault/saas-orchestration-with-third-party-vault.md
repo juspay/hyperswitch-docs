@@ -1,6 +1,5 @@
 ---
 description: Connect third-party vaults to store cards
-icon: plug
 metaLinks:
   alternates:
     - saas-orchestration-with-third-party-vault.md

@@ -3,7 +3,6 @@ description: >-
   A low-code solution for sending money to beneficiaries via shareable payout
   links — supports custom branding, domain configuration, and test-mode access
   for rapid integration.
-icon: link
 metaLinks:
   alternates:
     - payout-link.md

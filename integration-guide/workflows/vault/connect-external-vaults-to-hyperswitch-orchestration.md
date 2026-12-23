@@ -1,7 +1,6 @@
 ---
 description: >-
   Connect third-party vaults to store cards with Hyperswitch SaaS orchestration
-icon: plug
 metaLinks:
   alternates:
     - connect-external-vaults-to-hyperswitch-orchestration.md

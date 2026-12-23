@@ -1,6 +1,5 @@
 ---
 description: Configuration Management in Hyperswitch
-icon: gear-code
 ---
 
 # Configuration Management

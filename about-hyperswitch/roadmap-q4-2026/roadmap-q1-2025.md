@@ -1,6 +1,5 @@
 ---
 description: Jan'25 - Mar'25
-icon: road
 metaLinks:
   alternates:
     - roadmap-q1-2025.md

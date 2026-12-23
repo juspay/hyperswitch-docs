@@ -2,7 +2,6 @@
 description: >-
   Implement payment augmentation patterns for FinTech enterprises to expand
   geographies, boost auth rates, and maintain data sovereignty
-icon: watch-calculator
 metaLinks:
   alternates:
     - fintech-businesses.md

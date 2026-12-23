@@ -3,7 +3,6 @@ description: >-
   Hyperswitch's card scanning feature uses OCR technology to accurately extract
   credit card details in real-time, reducing manual entry errors and speeding up
   checkout.
-icon: barcode-read
 ---
 
 # Card Scanning

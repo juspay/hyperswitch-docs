@@ -2,7 +2,6 @@
 description: >-
   Request additional funds after initial authorization for variable-cost
   transactions
-icon: arrow-up-right-dots
 metaLinks:
   alternates:
     - incremental-authorization.md

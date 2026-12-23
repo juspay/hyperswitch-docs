@@ -1,6 +1,5 @@
 ---
 description: A brief summary of measures taken at Hyperswitch to ensure GDPR compliance
-icon: compact-disc
 metaLinks:
   alternates:
     - gdpr-compliance.md

@@ -1,6 +1,5 @@
 ---
 description: Customize your Web unified checkout for Juspay Hyperswitch
-icon: bars-progress
 metaLinks:
   alternates:
     - customization.md

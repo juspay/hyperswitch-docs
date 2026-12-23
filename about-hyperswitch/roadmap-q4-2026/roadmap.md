@@ -1,6 +1,5 @@
 ---
 description: April '26 to June '26
-icon: road
 metaLinks:
   alternates:
     - roadmap.md

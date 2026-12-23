@@ -1,6 +1,5 @@
 ---
 description: Configure outgoing webhooks from Hyperswitch
-icon: anchor
 metaLinks:
   alternates:
     - webhooks.md

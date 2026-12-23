@@ -1,6 +1,5 @@
 ---
 description: Deploy the Juspay Hyperswitch Card Vault on the cloud
-icon: vault
 metaLinks:
   alternates:
     - ./

@@ -1,6 +1,5 @@
 ---
 description: Implement embedded payment widget in React Native applications
-icon: sidebar
 ---
 
 # Payment Element

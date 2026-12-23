@@ -1,6 +1,5 @@
 ---
 description: Integrate card vaulting with your Android app
-icon: android
 ---
 
 # Android

@@ -1,6 +1,5 @@
 ---
 description: Oct'26 - Dec'26
-icon: road
 ---
 
 # Roadmap - Q4 2026

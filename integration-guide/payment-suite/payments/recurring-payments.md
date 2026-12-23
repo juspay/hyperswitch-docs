@@ -1,6 +1,5 @@
 ---
 description: Set up and manage recurring payments with Card-on-File and MIT support
-icon: arrows-rotate-reverse
 metaLinks:
   alternates:
     - recurring-payments.md

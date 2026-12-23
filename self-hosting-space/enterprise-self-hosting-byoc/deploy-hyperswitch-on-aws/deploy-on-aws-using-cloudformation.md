@@ -2,7 +2,6 @@
 description: >-
   Use our CDK script to deploy Juspay Hyperswitch into your AWS stack using
   CloudFormation
-icon: aws
 metaLinks:
   alternates:
     - deploy-on-aws-using-cloudformation.md

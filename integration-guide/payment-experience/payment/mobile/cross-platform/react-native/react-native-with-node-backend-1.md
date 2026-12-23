@@ -1,6 +1,5 @@
 ---
 description: Implement embedded payment widget in React Native applications
-icon: input-numeric
 metaLinks:
   alternates:
     - react-native-with-node-backend-1.md

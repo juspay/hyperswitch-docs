@@ -1,7 +1,6 @@
 ---
 description: Implement native 3DS authentication for seamless mobile checkout
 hidden: true
-icon: star-shooting
 metaLinks:
   alternates:
     - native-3ds-authentication-for-mobile-payments.md

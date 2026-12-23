@@ -2,7 +2,6 @@
 description: >-
   Describes production grade infrastructure provisioning using Terraform on GCP
   cloud
-icon: google
 ---
 
 # On GCP using Terraform

@@ -1,6 +1,5 @@
 ---
 description: Integrate Juspay Hyperswitch SDK to your Flutter App using hyperswitch-node
-icon: puzzle-piece
 metaLinks:
   alternates:
     - flutter-with-node-backend.md

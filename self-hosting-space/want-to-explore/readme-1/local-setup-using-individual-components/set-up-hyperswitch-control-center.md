@@ -2,7 +2,6 @@
 description: >-
   Set up the Hyperswitch Control Center locally to manage payments and configure
   routing rules
-icon: laptop
 metaLinks:
   alternates:
     - set-up-hyperswitch-control-center.md
