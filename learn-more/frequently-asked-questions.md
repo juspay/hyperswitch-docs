@@ -709,7 +709,7 @@ Hyperswitch provides two SDK variants.
 **Platform requirements**
 
 Android: 7.0 (API 24)\
-Android Lite: 6.0 (API 23)\
+Android Lite: 7.0 (API 24)\
 iOS: 15.1
 
 Documentation:\
@@ -898,7 +898,7 @@ Hyperswitch provides two SDK variants.
 **Platform requirements**
 
 * Android: 7.0 (API 24)
-* Android Lite: 6.0 (API 23)
+* Android Lite: 7.0 (API 24)
 * iOS: 15.1
 
 Documentation:\
@@ -1085,13 +1085,18 @@ Documentation:\
 | Tempo                   | Distributed tracing          |
 | CloudWatch              | AWS infrastructure metrics   |
 
-**Health check endpoint**
+**Health check endpoints (self-hosted deployments)**
 
+```
+GET /health        # liveness: the router process is up
+GET /health/ready  # deep check
 ```text
 https://live.hyperswitch.io/api/health
 ```
 
-Verifies database connectivity, Redis connectivity, vault availability, analytics component health, and outgoing network connectivity.
+`/health/ready` checks database connectivity, Redis connectivity, vault availability, analytics component health, outgoing network connectivity, and other dependencies enabled in your deployment.
+
+On Juspay Hyperswitch Cloud, Don't call health endpoints from your integration or use them to block or reroute payments. Follow the [Hyperswitch status page](https://status.hyperswitch.io/) for incidents.
 
 **Kubernetes readiness probe**
 
@@ -1680,7 +1685,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--create
 
 <summary>How does Hyperswitch ensure high availability and fault tolerance?</summary>
 
-**Health check endpoint**
+**Health check endpoint (self-hosted deployments)**
 
 ```bash
 curl http://localhost:8080/health/ready
