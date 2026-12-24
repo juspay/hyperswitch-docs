@@ -2,7 +2,6 @@
 description: >-
   Automate sales tax calculation on transactions through tax providers
   integrated with Juspay Hyperswitch.
-icon: receipt
 ---
 
 # Tax Providers

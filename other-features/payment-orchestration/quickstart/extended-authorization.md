@@ -4,7 +4,6 @@ description: >-
   Hyperswitch, ideal for hospitality, car rentals, and variable billing
   scenarios.
 hidden: true
-icon: clock
 metaLinks:
   alternates:
     - extended-authorization.md

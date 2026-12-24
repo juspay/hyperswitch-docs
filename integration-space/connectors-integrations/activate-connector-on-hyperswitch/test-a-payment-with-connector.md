@@ -3,7 +3,6 @@ description: >-
   Test a payment with your configured connector using the Hyperswitch dashboard,
   including test credentials for popular connectors and payment methods like
   Klarna, Google Pay, and Apple Pay.
-icon: vial-circle-check
 metaLinks:
   alternates:
     - >-

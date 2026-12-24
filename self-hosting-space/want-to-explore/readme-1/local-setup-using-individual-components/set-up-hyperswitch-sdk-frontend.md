@@ -2,7 +2,6 @@
 description: >-
   Set up the Hyperswitch SDK locally to build secure and unified checkout
   experiences
-icon: desktop
 metaLinks:
   alternates:
     - set-up-hyperswitch-sdk-frontend.md

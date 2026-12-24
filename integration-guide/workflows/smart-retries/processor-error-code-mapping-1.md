@@ -1,6 +1,5 @@
 ---
 description: Understand how error codes are classified for Smart Retry decisions
-icon: signs-post
 metaLinks:
   alternates:
     - processor-error-code-mapping-1.md

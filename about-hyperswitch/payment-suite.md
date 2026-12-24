@@ -4,7 +4,6 @@ description: >-
   orchestration, checkout experiences, and payment operations.
 hidden: true
 noIndex: true
-icon: suitcase
 metaLinks:
   alternates:
     - payment-suite.md

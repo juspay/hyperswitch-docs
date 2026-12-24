@@ -1,6 +1,5 @@
 ---
 description: Setup the payment methods that you will be accepting
-icon: credit-card
 metaLinks:
   alternates:
     - >-

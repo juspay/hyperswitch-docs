@@ -2,7 +2,6 @@
 description: >-
   Secure tokenization using Hyperswitch's PCI compliant Payment Methods
   Management SDK for JavaScript applications with REST API integration.
-icon: globe-pointer
 metaLinks:
   alternates:
     - vault-sdk-js-with-rest-api-integration.md

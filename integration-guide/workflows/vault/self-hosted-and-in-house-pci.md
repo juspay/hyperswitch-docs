@@ -2,7 +2,6 @@
 description: >-
   Self-host Hyperswitch with your own PCI DSS compliance using the native
   Hyperswitch Vault deployed within your infrastructure
-icon: box-ballot
 metaLinks:
   alternates:
     - self-hosted-and-in-house-pci.md

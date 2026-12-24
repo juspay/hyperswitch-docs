@@ -1,7 +1,6 @@
 ---
 hidden: true
 noIndex: true
-icon: building-columns
 metaLinks:
   alternates:
     - for-banks-and-financial-institutions.md

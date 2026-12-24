@@ -2,7 +2,6 @@
 description: >-
   Comprehensive checklist for going live with Juspay Hyperswitch self-hosted
   deployment including prerequisites, security, monitoring, and PCI compliance
-icon: clipboard-question
 metaLinks:
   alternates:
     - ./

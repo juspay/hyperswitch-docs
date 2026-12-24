@@ -1,6 +1,5 @@
 ---
 description: Integrate Hyperswitch SDK with React and REST API for web checkout
-icon: react
 ---
 
 # React with REST API Integration
