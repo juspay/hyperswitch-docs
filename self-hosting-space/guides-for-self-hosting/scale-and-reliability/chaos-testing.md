@@ -1,5 +1,4 @@
 ---
-icon: poo-storm
 ---
 
 # Chaos Testing

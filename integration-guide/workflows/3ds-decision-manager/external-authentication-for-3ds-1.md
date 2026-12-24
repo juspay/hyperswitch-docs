@@ -3,7 +3,6 @@ description: >-
   Use any Standalone 3DS server to run 3D Secure (3DS) authentication and
   authorize the payment with any payment provider (PSP).
 hidden: true
-icon: up-right-from-square
 metaLinks:
   alternates:
     - external-authentication-for-3ds-1.md

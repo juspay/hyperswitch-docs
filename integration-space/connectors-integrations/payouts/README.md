@@ -3,7 +3,6 @@ description: >-
   Distribute funds programmatically to bank accounts, cards, and wallets via
   Hyperswitch's unified payout infrastructure, with smart routing, bulk
   operations, and independent tokenization.
-icon: file-invoice-dollar
 metaLinks:
   alternates:
     - >-

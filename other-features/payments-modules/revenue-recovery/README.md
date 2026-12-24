@@ -3,7 +3,6 @@ description: >-
   Configure Juspay Hyperswitch Revenue Recovery to automatically retry failed
   recurring payments, reduce involuntary churn, and maximize revenue for
   subscription-based SaaS businesses
-icon: clock-rotate-left
 metaLinks:
   alternates:
     - ./

@@ -2,7 +2,6 @@
 description: >-
   Deploy Hyperswitch on Google Cloud Platform using Helm charts for scalable
   payment infrastructure
-icon: google
 metaLinks:
   alternates:
     - deploy-on-gcp-using-helm-charts.md

@@ -3,7 +3,6 @@ description: >-
   Configure volume-based, rule-based, or fallback routing strategies to
   distribute payout traffic across multiple processors using the Hyperswitch
   Smart Router.
-icon: swap
 metaLinks:
   alternates:
     - >-

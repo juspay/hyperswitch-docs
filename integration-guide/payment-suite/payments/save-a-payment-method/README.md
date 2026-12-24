@@ -1,6 +1,5 @@
 ---
 description: Setting up and managing recurring payments
-icon: repeat
 metaLinks:
   alternates:
     - ./

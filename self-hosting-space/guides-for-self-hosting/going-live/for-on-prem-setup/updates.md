@@ -1,6 +1,5 @@
 ---
 description: Stay up to date with minimal maintenance effort!
-icon: recycle
 metaLinks:
   alternates:
     - updates.md

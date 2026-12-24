@@ -1,6 +1,5 @@
 ---
 description: Listen to Card Form SDK events in your web integration
-icon: server
 ---
 
 # Customization (Payment Methods SDK, Web)

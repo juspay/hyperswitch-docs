@@ -3,7 +3,6 @@ description: >-
   Configure Stripe Split Settlement in Hyperswitch to distribute payments
   between your platform and connected accounts using direct or destination
   charges.
-icon: stripe
 metaLinks:
   alternates:
     - >-

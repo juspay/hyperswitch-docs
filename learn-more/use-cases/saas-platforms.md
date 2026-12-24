@@ -1,6 +1,5 @@
 ---
 description: All the payment use-cases for SaaS providers
-icon: desktop
 metaLinks:
   alternates:
     - saas-platforms.md

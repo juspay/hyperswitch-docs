@@ -1,7 +1,6 @@
 ---
 description: >-
   Standalone vaulting service for non-PCI merchants with their own payment engine using tokenization and proxy payments
-icon: shield-halved
 ---
 
 # Standalone Vaulting Service for Non-PCI Merchant
