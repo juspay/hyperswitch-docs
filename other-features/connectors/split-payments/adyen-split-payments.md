@@ -2,7 +2,6 @@
 description: >-
   Configure and use Adyen Split Settlements via Hyperswitch to distribute
   payments and refunds across multiple accounts.
-icon: space-awesome
 metaLinks:
   alternates:
     - adyen-split-payments.md

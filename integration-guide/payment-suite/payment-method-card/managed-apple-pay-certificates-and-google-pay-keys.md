@@ -2,7 +2,6 @@
 description: >-
   Generate and link Apple Pay payment processing certificates and Google Pay
   DIRECT keys from the Hyperswitch Control Center, without handling private keys
-icon: key
 ---
 
 # Managed Apple Pay Certificates and Google Pay Keys

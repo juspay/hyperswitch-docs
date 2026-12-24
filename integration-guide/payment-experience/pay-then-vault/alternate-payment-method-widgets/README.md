@@ -2,7 +2,6 @@
 description: >-
   Modular, embeddable alternate payment methods (APMs) known as Hyperwidgets
   that merchants can use to augment their existing checkout with minimal code.
-icon: bolt-lightning
 ---
 
 # Alternate Payment Method Widgets

@@ -3,7 +3,6 @@ description: >-
   The Google Pay & Apple Pay Element provides a unified wallet payment component
   for collecting payments through the supported native wallets. Render this
   element to present the appropriate wallet optio
-icon: wallet
 ---
 
 # Google Pay & Apple Pay Element

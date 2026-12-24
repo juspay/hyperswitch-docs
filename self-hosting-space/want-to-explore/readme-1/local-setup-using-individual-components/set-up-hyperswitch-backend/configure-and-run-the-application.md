@@ -2,7 +2,6 @@
 description: >-
   Configure and run the Hyperswitch application with environment-specific
   settings for development
-icon: panel-ews
 metaLinks:
   alternates:
     - configure-and-run-the-application.md

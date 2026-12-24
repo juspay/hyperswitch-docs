@@ -1,6 +1,5 @@
 ---
 description: Decide between a Standard Organization and a Platform Organization based on how your business operates.
-icon: signs-post
 ---
 
 # Pick the Right Setup for Your Business

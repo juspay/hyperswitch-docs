@@ -3,7 +3,6 @@ description: >-
   Compare two routing strategies on a live split of your traffic, with
   guardrails and statistical significance - so you only roll out a change once
   the data proves it wins.
-icon: flask
 ---
 
 # A/B Testing

@@ -1,6 +1,5 @@
 ---
 description: Accept crypto payments on your application
-icon: bitcoin-sign
 metaLinks:
   alternates:
     - crypto.md

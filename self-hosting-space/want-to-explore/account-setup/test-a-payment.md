@@ -2,7 +2,6 @@
 description: >-
   Test end-to-end payment flows using dummy processors and the Hyperswitch
   checkout experience
-icon: money-bills
 metaLinks:
   alternates:
     - test-a-payment.md

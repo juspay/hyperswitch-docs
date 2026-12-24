@@ -2,7 +2,6 @@
 description: >-
   Learn about Hyperswitch Payment Method flows for flexible payment processing,
   including S2S integration, tokenization, and the two-step payment pattern.
-icon: square-o
 ---
 
 # Vault-Then-Pay

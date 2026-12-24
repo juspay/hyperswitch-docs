@@ -1,6 +1,5 @@
 ---
 description: 'Visual customization: Colors, shapes, specific UI components'
-icon: square-sliders-vertical
 ---
 
 # Customization (React Native)

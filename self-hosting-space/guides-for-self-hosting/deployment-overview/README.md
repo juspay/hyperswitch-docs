@@ -2,7 +2,6 @@
 description: >-
   Overview of Juspay Hyperswitch deployment considerations including topology,
   environments, security, and monitoring
-icon: sign-posts-wrench
 metaLinks:
   alternates:
     - ./

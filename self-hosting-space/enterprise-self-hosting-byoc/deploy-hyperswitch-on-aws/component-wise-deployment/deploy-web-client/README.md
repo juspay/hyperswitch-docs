@@ -1,6 +1,5 @@
 ---
 description: Deploy the Hyperswitch web client on the cloud for production use
-icon: globe-wifi
 metaLinks:
   alternates:
     - ./

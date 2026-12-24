@@ -2,7 +2,6 @@
 description: >-
   Guide to completing the PCI DSS Self-Assessment Questionnaire (SAQ D) for
   merchant compliance certification
-icon: clipboard-question
 metaLinks:
   alternates:
     - completing-the-saq.md

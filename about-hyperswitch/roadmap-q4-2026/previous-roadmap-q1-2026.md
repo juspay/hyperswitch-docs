@@ -1,6 +1,5 @@
 ---
 description: Jan '26 to March '26
-icon: road
 ---
 
 # Previous Roadmap - Q1 2026
