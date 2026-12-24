@@ -14,6 +14,8 @@ Juspay Hyperswitch supports the following ways of saving a payment method used i
 
 {% hint style="info" %}
 A payment can succeed without saving the card. To save it, provide the customer ID and the customer's consent (`customer_acceptance`) by confirmation. In a single server-side request, send consent alongside `setup_future_usage`. If you confirm separately, send consent with the card in `POST /payments/{payment_id}/confirm`. Use the actual time, IP address and user agent for online consent.
+
+To check that the card was saved, list the customer's payment methods with `GET /customers/{customer_id}/payment_methods` and your secret key. The card appears in `customer_payment_methods`. If the list is empty after a `succeeded` payment, the request did not include `customer_acceptance`. The `payment_method_id` field of the payment response can be `null` for a card saved with `"setup_future_usage": "on_session"`, so do not use it as the only check.
 {% endhint %}
 
 ### Saving a payment method for future on-session payments (COF CIT)

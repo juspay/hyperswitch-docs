@@ -30,6 +30,60 @@ Processors that support card payments with a network transaction ID include the 
 
 For example, you can save a card with Checkout.com and charge it later through Authorize.net. Use the same customer ID and send `"confirm": true`, `"off_session": true` and `"recurring_details": {"type": "payment_method_id", "data": "pm_..."}` with the saved card's ID. See [Recurring payments](../../integration-guide/payment-suite/payments/recurring-payments.md) for both requests.
 
+#### Charge a saved card through another processor
+
+1. Save the card on the first payment. Send `customer_id`, `"setup_future_usage": "off_session"` and `customer_acceptance`. Store the `payment_method_id` from the response.
+2. Choose the processor for the later charge. Either activate a [routing rule](../../integration-guide/workflows/intelligent-routing/rule-based-routing.md#create-and-activate-a-rule-with-the-v1-api) for the second processor, or send `routing` in the charge with both `connector` and `merchant_connector_id`.
+3. Charge the saved card.
+
+```bash
+curl --request POST \
+  --url https://sandbox.hyperswitch.io/payments \
+  --header 'Content-Type: application/json' \
+  --header 'api-key: <your_secret_key>' \
+  --data '{
+    "amount": 10000,
+    "currency": "USD",
+    "confirm": true,
+    "customer_id": "cus_123",
+    "off_session": true,
+    "recurring_details": { "type": "payment_method_id", "data": "pm_..." }
+  }'
+```
+
+4. Check `connector` in the response. It names the processor that took the payment. A `routing` object without `merchant_connector_id` is accepted and has no effect, so the payment can go to the first processor and still return `succeeded`.
+
+#### Charge a card with a network transaction ID from another processor
+
+Use this when the card is not saved in Hyperswitch and you hold the card details and the network transaction ID from your earlier processor.
+
+```bash
+curl --request POST \
+  --url https://sandbox.hyperswitch.io/payments \
+  --header 'Content-Type: application/json' \
+  --header 'api-key: <your_secret_key>' \
+  --data '{
+    "amount": 10000,
+    "currency": "USD",
+    "confirm": true,
+    "off_session": true,
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "recurring_details": {
+      "type": "network_transaction_id_and_card_details",
+      "data": {
+        "card_number": "4242424242424242",
+        "card_exp_month": "10",
+        "card_exp_year": "30",
+        "card_holder_name": "Jo Doe",
+        "network_transaction_id": "<network_transaction_id>"
+      }
+    }
+  }'
+```
+
+`"payment_method": "card"` is required at the top level of this request. Without it the server answers `400` `IR_39` with `No eligible connector was found for the current payment method configuration`, even when a supporting processor is connected. The card details go inside `recurring_details.data`, not in `payment_method_data`.
+
 In case you wish more processors to be covered for PG Agnostic Recurring Payments, please submit a feature request [here](https://github.com/juspay/hyperswitch/discussions/new?category=ideas-feature-requests).
 
 ### How to enable PG agnostic MITs?
