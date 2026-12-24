@@ -11,7 +11,7 @@ description: >-
 
 **1. Initialize the Hyperswitch SDK**
 
-Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```dart
 // dependencies: flutter_hyperswitch: ^version_number

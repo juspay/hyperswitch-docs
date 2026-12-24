@@ -1036,8 +1036,8 @@ What is normalised across all connectors:
 * Payment status values
 
 Documentation:\
-[Connectors Integration](https://docs.hyperswitch.io/integrations)\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://docs.hyperswitch.io/explore-hyperswitch/connectors\
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1447,8 +1447,8 @@ Inspect the `error_code` field in the payment response.
 Fraud declines should generally not be retried automatically, as repeated attempts may trigger additional fraud flags.
 
 Documentation:\
-[Understanding Decline Codes](../integration-guide/workflows/smart-retries/processor-error-code-mapping.md)\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processor-error-code-mapping\
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1515,7 +1515,7 @@ Documentation:\
 * `500`: Internal server error
 
 Documentation:\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -1533,8 +1533,8 @@ Hyperswitch maps processor-specific error codes into a unified set of error enum
 | Adyen     | `NotEnoughBalance`   | `insufficient_funds`   |
 
 Documentation:\
-[Understanding Decline Codes](../integration-guide/workflows/smart-retries/processor-error-code-mapping.md)\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processor-error-code-mapping\
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
@@ -2223,7 +2223,7 @@ Stolen card: 4000000000009979
 Hyperswitch standardises upstream processor error codes into common enums such as `insufficient_funds`, `expired_card`, `card_declined`, and `risk_decline`.
 
 Documentation:\
-https://api-reference.hyperswitch.io/essentials/error\_codes
+https://api-reference.hyperswitch.io/essentials/error_codes
 
 </details>
 
