@@ -32,7 +32,7 @@ The **Proxy Payments Service** allows merchants to tokenize cards via Juspay Hyp
 Include the following details:
 
 1. **Include the Hyperswitch Proxy payments related fields in the headers:**
-   1. **URL:** Proxy endpoint **(https://sandbox.hyperswitch.io/proxy)**
+   1. **URL:** Proxy endpoint **(https://sandbox.hyperswitch.io/v1/proxy)**
    2. **API Key:** Your API key for the merchant\_id under which the vault service was created on Hyperswitch dashboard
    3. **Profile\_id:** Your profile\_id for the merchant\_id under which the vault service was created on Hyperswitch dashboard
 2. **Include the following details in the body:**

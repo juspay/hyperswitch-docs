@@ -134,4 +134,4 @@ The process of assigning roles and permissions is straightforward:
 
 <figure><img src="../../.gitbook/assets/Group 1.png" alt="Team management page in the Control Center, with users, their roles and the Invite users button"><figcaption></figcaption></figure>
 
-3. **Modifying Roles**: Existing users’ roles can be adjusted as needed, accommodating changes in responsibilities or positions. This is an upcoming feature.
+3. **Modifying Roles**: Existing users’ roles can be adjusted as needed, accommodating changes in responsibilities or positions. To change a user's role, open the user from the team list, pick the new role in the **Manage user** window and select **Update**.

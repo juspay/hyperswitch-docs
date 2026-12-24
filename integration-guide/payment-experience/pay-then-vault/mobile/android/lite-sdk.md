@@ -21,7 +21,7 @@ description: Integrate Hyperswitch Lite SDK to your Kotlin App
 
 #### Requirements
 
-* Android 6.0 (API level 23) and above
+* Android 7.0 (API level 24) and above
 * [Android Gradle Plugin](https://developer.android.com/studio/releases/gradle-plugin) 8.5+
 * [Gradle](https://gradle.org/releases/) 8.8+
 * [AndroidX](https://developer.android.com/jetpack/androidx/)
@@ -47,7 +47,7 @@ dependencies {
 Set up the Lite SDK using your publishable key. This is essential for initializing a `PaymentSession`:
 
 ```kotlin
-import io.hyperswitch.lite.PaymentSession
+import io.hyperswitch.PaymentSession
 
 val paymentSession = PaymentSession(applicationContext, "YOUR_PUBLISHABLE_KEY")
 ```
