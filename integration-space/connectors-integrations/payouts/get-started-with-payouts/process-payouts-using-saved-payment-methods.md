@@ -2,7 +2,6 @@
 description: >-
   Store and reuse customer payment methods for payout processing using
   Hyperswitch's secure, PCI-compliant vault and token-based API flows.
-icon: repeat
 metaLinks:
   alternates:
     - >-

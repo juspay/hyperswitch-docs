@@ -1,6 +1,5 @@
 ---
 description: Assign roles and permission to users
-icon: screen-users
 metaLinks:
   alternates:
     - manage-your-team.md

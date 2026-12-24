@@ -1,6 +1,5 @@
 ---
 description: Comprehensive measures safeguarding Data Integrity within Juspay Hyperswitch
-icon: lock-keyhole
 metaLinks:
   alternates:
     - security.md

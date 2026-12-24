@@ -2,7 +2,6 @@
 description: >-
   Deploy Hyperswitch on Microsoft Azure using Helm charts for enterprise-grade
   payment infrastructure
-icon: microsoft
 metaLinks:
   alternates:
     - deploy-on-azure-using-helm-charts.md

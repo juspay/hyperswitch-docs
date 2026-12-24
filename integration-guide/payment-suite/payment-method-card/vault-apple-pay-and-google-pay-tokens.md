@@ -3,7 +3,6 @@ description: >-
   Decrypt Apple Pay and Google Pay tokens in the Hyperswitch payment methods
   modular service with managed keys, vault the device PAN, and pay through your
   self-hosted Hyperswitch with the one-time cryptogram
-icon: vault
 ---
 
 # Vault Apple Pay and Google Pay Tokens

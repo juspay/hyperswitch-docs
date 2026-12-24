@@ -2,7 +2,6 @@
 description: >-
   Learn how to accept one-time payments with Juspay Hyperswitch through seamless
   integration in just a few minutes.
-icon: bolt
 metaLinks:
   alternates:
     - ./

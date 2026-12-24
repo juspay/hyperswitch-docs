@@ -1,6 +1,5 @@
 ---
 description: Low-code solution to accept payments
-icon: link
 ---
 
 # Payment Links

@@ -2,7 +2,6 @@
 description: >-
   Install Argo CD on your Kubernetes cluster and use it to deploy Hyperswitch
   and its applications from your own Git repository.
-icon: kubernetes
 ---
 
 # Deploy Kubernetes applications using Argo CD

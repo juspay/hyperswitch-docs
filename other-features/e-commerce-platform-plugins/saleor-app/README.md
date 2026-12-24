@@ -3,7 +3,6 @@ description: >-
   Integration between Saleor and Juspay's payment products for global and Indian
   payments
 hidden: true
-icon: plug-circle-bolt
 metaLinks:
   alternates:
     - ./

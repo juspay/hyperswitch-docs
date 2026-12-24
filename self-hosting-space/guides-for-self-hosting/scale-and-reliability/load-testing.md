@@ -1,5 +1,4 @@
 ---
-icon: chart-line-up
 ---
 
 # Load Testing
