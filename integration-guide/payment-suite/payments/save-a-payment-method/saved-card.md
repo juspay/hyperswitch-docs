@@ -16,11 +16,11 @@ The merchant uses the Hyperswitch Dashboard to configure connectors, routing rul
 
 ### **New User (Payments SDK)**
 
-<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Vaulting.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Vaulting.svg" alt="Sequence diagram of a new customer paying through the Payments SDK, after which the card is stored in the Hyperswitch Vault"><figcaption></figcaption></figure>
 
 #### **1. Create Payment (Server-Side)**
 
-The merchant server creates a payment by calling the Hyperswitch [`payments/create`](https://api-reference.hyperswitch.io/v1/payments/payments--create) API with transaction details such as amount and currency. Hyperswitch responds with a `payment_id` , `customer_id` and `client_secret`, which are required for client-side processing.
+The merchant server creates a payment by calling the Hyperswitch [`POST /payments`](https://api-reference.hyperswitch.io/v1/payments/payments--create) API with transaction details such as amount and currency. Hyperswitch responds with a `payment_id`, `customer_id` and `client_secret`, which are required for client-side processing.
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \
@@ -30,15 +30,16 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
+    "setup_future_usage": "on_session",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
 {% hint style="info" %}
-Note - In case the merchant does not pass the customer ID, then the transaction is treated as a Guest customer checkout
+Include a customer ID when you send `setup_future_usage`. Use the same customer ID when the customer returns.
 {% endhint %}
 
 #### **2. Initialize SDK (Client-Side)**
@@ -90,7 +91,7 @@ The customer selects a card payment method and enters their card details directl
 
 #### **4. Authorize and Store Card**
 
-The SDK submits a [`payments/confirm`](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request to Hyperswitch. Hyperswitch authorizes the payment with the processor and securely stores the card in the Hyperswitch Vault, generating a reusable `payment_method_id`.
+The SDK submits a [`POST /payments/{payment_id}/confirm`](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request to Hyperswitch. When the customer chooses to save the card, check that the SDK includes `customer_acceptance` in this request. Without consent, authorization can succeed without saving the card. A saved card has a reusable `payment_method_id`.
 
 #### **5. Return Status**
 
@@ -98,13 +99,13 @@ The final payment and vaulting status is returned to the SDK, which redirects th
 
 ### **Returning or Repeat User (Payments SDK)**
 
-<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Stored.svg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/HS_SDK&#x26;Stored.svg" alt="Sequence diagram of a returning customer paying with a saved card through the Payments SDK, with card data retrieved from the Hyperswitch Vault"><figcaption></figcaption></figure>
 
 #### **1. Create Payment (Server-Side)**
 
-The merchant server initiates the payment by calling the [`payments/create`](https://api-reference.hyperswitch.io/v1/payments/payments--create) API with transaction details such as amount and currency. Hyperswitch responds with a `payment_id` , `customer_id` and `client_secret`, which are required for client-side processing.
+The merchant server initiates the payment by calling the [`POST /payments`](https://api-reference.hyperswitch.io/v1/payments/payments--create) API with transaction details such as amount and currency. Hyperswitch responds with a `payment_id`, `customer_id` and `client_secret`, which are required for client-side processing.
 
-```json
+```bash
 curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
@@ -112,17 +113,15 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
 {% hint style="info" %}
-Note -The merchant needs to pass the same customer ID for the SDK to fetch the saved customer payment methods and display them\
-\
-In case the merchant is not using the SDK then they need to use the List Customer Saved Payment Methods API to fetch the stored payment methods against a customer
+Use the same customer ID as when the card was saved. For a checkout without the SDK, list cards with `GET /customers/payment_methods?client_secret={client_secret}` using the `client_secret` from this payment and your publishable key in `api-key`. Sending the merchant secret key with this query returns `422` `IR_06`.
 {% endhint %}
 
 #### **2. Initialize SDK and Fetch Saved Cards**
@@ -174,7 +173,20 @@ The SDK displays the saved cards in the payment UI, customer enters the CVV.
 
 #### **4. Retrieve Card Data and Authorize**
 
-The SDK sends a [`payments/confirm`](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request with the selected `payment_method_id`. Hyperswitch securely retrieves the card data from the Hyperswitch Vault and submits the authorization request to the processor via the Hyperswitch Connector.
+The SDK [confirms the payment](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) with the selected card. Hyperswitch retrieves the card data from the Hyperswitch Vault and submits the authorization request to the processor.
+
+For a checkout without the SDK, send `POST /payments/{payment_id}/confirm` with your merchant secret key in `api-key`. Replace `token_...` with the selected card's `customer_payment_methods[].payment_token` from the list for this payment. For a saved credit card, send the following body.
+
+```json
+{
+    "payment_method": "card",
+    "payment_method_type": "credit",
+    "payment_token": "token_...",
+    "payment_method_data": { "card_token": { "card_cvc": "123" } }
+}
+```
+
+You can also list saved cards from your server with `GET /customers/{customer_id}/payment_methods` and your merchant secret key in `api-key`. Use the token from either list in the confirm request above. Sending it to `POST /payments` with `confirm: true` can return `404` `HE_02`. For a [charge without the customer present](../recurring-payments.md), use `recurring_details` instead.
 
 #### **5. Return Status**
 

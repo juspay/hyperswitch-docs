@@ -3,7 +3,7 @@ description: Listen to Card Form SDK events in your web integration
 icon: server
 ---
 
-# Customization
+# Customization (Payment Methods SDK, Web)
 
 The Card Form SDK emits events for each card field and for the card form as a whole. Use them to enable your submit button, show field-level feedback, or react to the card being entered. Card numbers and CVCs are never included in an event.
 

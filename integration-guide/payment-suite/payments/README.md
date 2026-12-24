@@ -63,6 +63,8 @@ flowchart TD
 
 **Endpoint:** `POST /payments`&#x20;
 
+To retrieve a payment by your own ID, set `payment_id` when you create it. Use 1 to 64 ASCII letters, digits, `_` or `-`. For example, send `"payment_id": "order_1234"`, then call `GET /payments/order_1234`. The separate `merchant_order_reference_id` field does not set the payment ID.
+
 ```mermaid
 %%{init: {
   "theme": "base",
@@ -100,11 +102,15 @@ sequenceDiagram
 
 **Required Fields:**
 
+* `amount` and `currency`
 * `confirm: true`
-* `capture_method: "automatic"`
-* `payment_method`
+* `payment_method` and `payment_method_data`
 
-**Final Status:** `succeeded`
+The default `capture_method` is `automatic`.
+
+For a card, send `payment_method_type` (`credit` or `debit`) when you create or confirm the payment. If the payment succeeds with `payment_method_type: null`, a refund can fail with `400` `IR_04`. You cannot add this field to the refund request.
+
+**Status after successful capture:** `succeeded`
 
 #### 2. Two-Step Manual Capture
 
@@ -276,8 +282,9 @@ Read more: [here](../../workflows/3ds-decision-manager/README.md)
 **During Payment Creation:**
 
 * Add `setup_future_usage: "off_session"` or `"on_session"`
-* Include `customer_id`
-* **Result:** `payment_method_id` returned on success
+* For cards, include `customer_id` and `payment_method_type` (`credit` or `debit`).
+* Send `customer_acceptance` with the customer's consent when you create or confirm the payment. Without it, the payment can succeed without saving the card.
+* **Result:** Check for `payment_method_id` in the response or retrieve the payment with `GET /payments/{payment_id}` after confirmation.
 
 **Understanding `setup_future_usage`:**
 
@@ -314,25 +321,27 @@ sequenceDiagram
     participant Client as Client
     participant HS as Hyperswitch
 
-    Client->>HS: POST /payments/create<br/>{customer_id}
-    HS-->>Client: client_secret
+    Client->>HS: POST /payments<br/>{amount, currency, customer_id}
+    HS-->>Client: payment_id + client_secret
 
-    Client->>HS: GET /customers/payment_methods<br/>{client_secret, publishable_key}
+    Client->>HS: GET /customers/payment_methods?client_secret={client_secret}
     HS-->>Client: List of payment_tokens
 
-    Client->>HS: POST /payments/{id}/confirm<br/>{payment_token}
+    Client->>HS: POST /payments/{payment_id}/confirm<br/>{payment_token, payment_method, payment_method_type, payment_method_data}
     HS-->>Client: Payment Result
 ```
 
 **Steps:**
 
-1. **Initiate:** Create payment with `customer_id`
-2. **List:** Get saved cards via `GET /customers/payment_methods`
-3. **Confirm:** Use selected `payment_token` in confirm call
+1. Create a payment with `POST /payments` using the merchant secret key in `api-key`. Include `amount`, `currency` and the same `customer_id` used to save the card. Keep the returned `payment_id` and `client_secret`.
+2. Call `GET /customers/payment_methods?client_secret={client_secret}` with your **publishable key** in `api-key`. Select the card's `customer_payment_methods[].payment_token`.
+3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, and the `payment_token` from step 2. If `requires_cvv` is true, include the CVC in `payment_method_data.card_token.card_cvc`.
+
+Use the token at confirmation. Sending a token from `GET /customers/{customer_id}/payment_methods` directly in Create can return `404` `HE_02`. For a [charge without the customer present](recurring-payments.md), use `recurring_details` instead.
 
 #### PCI Compliance and `payment_method_id`
 
-Storing `payment_method_id` (which is a token representing the actual payment instrument, which could be a payment token, network token, or payment processor token) significantly reduces your PCI DSS scope. Hyperswitch securely stores the sensitive card details and provides you with this token. While you still need to ensure your systems handle `payment_method_id` and related customer data securely, you avoid the complexities of storing raw card numbers. Always consult with a PCI QSA to understand your specific compliance obligations.
+Hyperswitch stores the card details. The `payment_method_id` identifies the saved card. The separate `payment_token` is a temporary reference for checkout. While you still need to ensure your systems handle `payment_method_id` and related customer data securely, you avoid the complexities of storing raw card numbers. Always consult with a PCI QSA to understand your specific compliance obligations.
 
 ### Recurring Payment Flows
 
@@ -340,10 +349,10 @@ Storing `payment_method_id` (which is a token representing the actual payment in
 
 ```mermaid
 flowchart TD
-    A[CIT Setup] --> B{Setup Type}
-    B -->|With Charge| C[Amount > 0<br/>setup_future_usage:<br/>off_session]
+    A["customer_id, customer_acceptance<br/>setup_future_usage: off_session"] --> B{Setup Type}
+    B -->|With Charge| C["Amount > 0"]
     B -->|Zero Dollar Auth| D[Amount: 0<br/>payment_type:<br/>setup_mandate]
-    C --> E[payment_method_id]
+    C --> E[Check for payment_method_id]
     D --> E
 
     classDef default fill:#3F8CFF,stroke:#3F8CFF,color:#ffffff,rx:6
@@ -389,7 +398,7 @@ sequenceDiagram
 
     Note over Merchant: Subscription billing trigger
 
-    Merchant->>HS: POST /payments<br/>{off_session: true, recurring_details}
+    Merchant->>HS: POST /payments<br/>{amount, currency, customer_id, confirm: true, off_session: true, recurring_details}
     HS->>Processor: Process with saved payment_method_id
     Processor-->>HS: Payment Result
     HS-->>Merchant: Status: succeeded
@@ -420,8 +429,8 @@ stateDiagram-v2
 
 ### Notes
 
-* **Terminal States:** `succeeded`, `failed`, `cancelled`, `cancelled_post_capture`, `partially_captured`, and `expired` are terminal states requiring no further action. `partially_captured_and_capturable` is not terminal: part of the amount is captured and more can be captured (`manual_multiple`). It becomes `succeeded` once the captures reach the authorized amount. `partially_captured` is the single-capture case, where the remainder can no longer be captured.
-* **Capture Methods:** `automatic` (funds captured immediately), `manual` (one capture in a separate step), `manual_multiple` (several partial captures in separate steps), and `sequential_automatic` (authorization and capture run as sequential operations; effectively the same as `automatic` for most connectors). A fifth value, `scheduled`, is declared in the API spec but not implemented: payment create and update with `capture_method: scheduled` return `501 Not Implemented`. To capture later, use `manual` or `manual_multiple`; see [Manual Capture](manual-capture/README.md).
+* **Payment status after capture:** With `partially_captured_and_capturable`, you can still capture more or release the remaining authorization. With `partially_captured`, you can refund the captured amount but cannot capture more. Do not cancel a partially captured `manual` payment. Changing its status to `cancelled` prevents refunds through the Refunds API.
+* **Capture methods:** Use `automatic` for immediate capture or `sequential_automatic` to authorize and capture in separate steps automatically. For later capture, use `manual` for one capture or `manual_multiple` for several. In v1, creating, updating or confirming a payment with `scheduled` returns `501 Not Implemented`. See [Manual Capture](manual-capture/README.md).
 * **Authentication:** 3DS authentication automatically resumes payment processing after customer completion
 * **MIT Compliance:** Off-session recurring payments follow industry standards for merchant-initiated transactions
 * **Refund IDs:** Use a distinct `refund_id` for each refund. If a request's outcome is uncertain (a timeout, say), retry with the same `refund_id` and check it with `GET /refunds/{refund_id}`; a new `refund_id` can create a second refund while refundable funds remain. Reusing an existing `refund_id` never creates a second refund. The request is validated like any other first, so it can fail on the refund amount or the refund count; otherwise it is rejected with HTTP 400, code `HE_01` ("Duplicate refund request. Refund already attempted with the refund ID").

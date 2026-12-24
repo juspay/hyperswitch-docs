@@ -6,7 +6,7 @@ description: >-
 icon: grip
 ---
 
-# Headless SDK
+# Headless SDK (Flutter)
 
 #### Customize the payment experience using Headless functions
 

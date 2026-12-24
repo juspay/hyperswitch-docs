@@ -6,7 +6,7 @@ description: >-
 icon: table-cells
 ---
 
-# Headless SDK
+# Headless SDK (Web)
 
 Customize the payment experience using Headless functions
 

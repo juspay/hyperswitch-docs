@@ -1,5 +1,5 @@
 ---
-icon: mobile
+description: Accept payments in iOS, Android, React Native and Flutter apps with the Hyperswitch mobile SDKs
 ---
 
 # Mobile

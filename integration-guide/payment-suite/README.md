@@ -80,7 +80,7 @@ Choose the integration method that best aligns with your payment flow requiremen
 
 **Tokenize Card:**
 
-* Tokenize payment credentials using - [Vault SDK](https://docs.hyperswitch.io/integration-guide/payment-experience/vault-then-pay/web) or backend call to [/payment-methods](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--create-v1)
+* Tokenize payment credentials using - [Vault SDK](../payment-experience/vault-then-pay/web/README.md) or backend call to [/payment-methods](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--create-v1)
 * Hyperswitch securely stores the credential and returns a reusable identifier - `payment_method_id`.
 
 **Trigger Payment Execution:**

@@ -1,5 +1,5 @@
 ---
-icon: credit-card
+description: Keep saved Visa and Mastercard details up to date when cards expire, are replaced or are reissued
 ---
 
 # Account Updater

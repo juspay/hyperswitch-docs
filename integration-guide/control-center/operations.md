@@ -1,3 +1,7 @@
+---
+description: Find payments, issue refunds, respond to disputes and manage customers and payouts in the Control Center
+---
+
 # Operations
 
 ## Operations
@@ -59,6 +63,8 @@ Here you can see:
 The **Refunds** screen lists all refunds and their status. You can also start a refund directly from a payment.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Operations_On_Hyperswitch_Refunding_the_test_payment__3mmCY4kiRT2z48-G_nc07w" %}
+Walkthrough: refund a test payment
+{% endembed %}
 
 #### Issuing a refund
 

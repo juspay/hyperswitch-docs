@@ -53,6 +53,8 @@ Send the boolean `enable_overcapture` on [`POST /payments`](https://api-referenc
 
 The update call only works before the payment is authorized. It accepts a payment in `requires_payment_method`, `requires_confirmation`, or `requires_customer_action`, and rejects one in `requires_capture`. Once the payment is authorized you cannot turn overcapture on, so decide at creation if you can.
 
+The example uses a credit card. For a debit card, set `payment_method_type` to `debit`.
+
 **Sample curl:**
 
 ```bash
@@ -67,11 +69,12 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
   "capture_method": "manual",
   "enable_overcapture": true,
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_method_data": {
     "card": {
       "card_number": "4242424242424242",
       "card_exp_month": "10",
-      "card_exp_year": "30",
+      "card_exp_year": "2030",
       "card_holder_name": "John Doe",
       "card_cvc": "123"
     }
@@ -105,7 +108,7 @@ Two fields, and they do not mean the same thing.
   "is_overcapture_enabled": true,
   "capture_method": "manual",
   "payment_method": "card",
-  "payment_method_type": "debit",
+  "payment_method_type": "credit",
   "created": "2025-09-24T11:29:55.629Z",
   "expires_on": "2025-09-24T11:44:55.629Z"
 }
