@@ -1,3 +1,7 @@
+---
+description: Find out why two systems show different amounts for a payment and resolve the exception
+---
+
 # Resolving Amount Mismatch Exceptions
 
 _Time needed: \~10 minutes · Works on the Exceptions screen_
@@ -7,6 +11,8 @@ An **amount mismatch** means both systems saw the payment — but they disagree 
 This is the most common exception type, and usually the easiest to explain.
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/How_to_Resolve_a_Reconciliation_Amount_Mismatch_in_Hyperswitch__SAA6wIR1QgG7bMvvIW8JUQ" %}
+Walkthrough: resolve an amount mismatch
+{% endembed %}
 
 ### Why amount mismatches happen
 

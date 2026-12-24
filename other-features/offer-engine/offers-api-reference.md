@@ -1,3 +1,7 @@
+---
+description: API reference for checking offer eligibility, confirming payments with an offer and browsing offers
+---
+
 # Offers API Reference
 
 {% hint style="info" %}
@@ -163,6 +167,8 @@ On an attempt with no offer already applied, omitting `offer_details` or sending
 
 Hyperswitch applies and validates the selected offer before contacting the payment processor. If the offer cannot be applied or does not match the quote, confirmation fails instead of silently charging an undiscounted amount.
 
+The example uses a credit card. For a debit card, set `payment_method_type` to `debit`.
+
 {% tabs %}
 {% tab title="New card — publishable key" %}
 ```bash
@@ -172,6 +178,7 @@ curl -X POST "https://sandbox.hyperswitch.io/payments/{payment_id}/confirm" \
   -d '{
     "client_secret": "<client_secret>",
     "payment_method": "card",
+    "payment_method_type": "credit",
     "payment_method_data": {
       "card": {
         "card_number": "4242424242424242",
@@ -196,6 +203,7 @@ curl -X POST "https://sandbox.hyperswitch.io/payments/{payment_id}/confirm" \
   -H "Content-Type: application/json" \
   -d '{
     "payment_method": "card",
+    "payment_method_type": "credit",
     "payment_token": "<payment_token>",
     "payment_method_data": {
       "card_token": {

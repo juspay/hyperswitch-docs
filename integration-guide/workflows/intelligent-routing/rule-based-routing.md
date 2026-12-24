@@ -9,6 +9,8 @@ metaLinks:
 # Rule-Based Routing
 
 {% embed url="https://youtu.be/Zs6H1vAKTJM" %}
+Video: rule-based routing
+{% endembed %}
 
 Rule-Based Routing lets you choose where to send payments based on conditions such as payment method, currency, or amount. Each condition block pairs your business conditions with a processor preference. The dashboard labels processors as gateways.
 
@@ -100,6 +102,8 @@ Also review **Decision Engine Routing** > **Default Fallback** for the selected 
 
 ### 4. Save And Activate
 
+If you use the v1 API, [create and activate the routing config](README.md#create-and-activate-a-payment-routing-config-with-the-v1-api) in separate requests. Send `{}` as the JSON body of `POST /routing/{routing_algorithm_id}/activate`.
+
 1. Review the conditions, processor preferences, and fallback, then click **Create Rule**.
 2. On the Rule-Based list, find your saved configuration. Its status is **Inactive**. Saving alone does not change payment routing.
 3. Open its actions menu and select **Activate**.
@@ -137,3 +141,5 @@ Keep specific condition blocks above broad ones. Check that the selected process
 ## How Rule-Based Routing Works
 
 {% embed url="https://hyperswitch.io/video/Rule_Based_video.mp4" %}
+Video: how rule-based routing works
+{% endembed %}

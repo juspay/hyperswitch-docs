@@ -1,5 +1,5 @@
 ---
-icon: badge-percent
+description: Run card-based promotions with eligibility, budget and usage limits in your existing checkout
 ---
 
 # Offer Engine
@@ -8,7 +8,7 @@ Hyperswitch Offers lets you run card-based promotions — instant discounts tied
 
 The best part: if you already use the Hyperswitch Web SDK, offers appear in your checkout **with zero frontend changes**. The SDK detects the card, fetches the matching offer, displays it as applied, and attaches it to the payment — all automatically.
 
-<figure><img src="../../.gitbook/assets/Screenshot 2026-10-08 at 12.14.00 AM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2026-10-08 at 12.14.00 AM.png" alt="Checkout with a saved Mastercard selected and a 15% offer shown as applied"><figcaption></figcaption></figure>
 
 ### What is an Offer?
 

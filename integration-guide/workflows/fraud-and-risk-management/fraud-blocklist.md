@@ -30,6 +30,26 @@ A BIN entry is also matched against the DPAN BIN of an Apple Pay or Google Pay t
 
 The **blocklist guard** must be enabled before Hyperswitch enforces any blocklist entry or card-attribute rule on payments. It is disabled by default. Card payouts have a separate guard, described below.
 
+### Block a BIN with the v1 API
+
+Send your merchant key in the `api-key` header. Send `POST /blocklist/toggle?status=true` without a request body to save the merchant setting for the payment guard.
+
+{% hint style="info" %}
+If you self-host with Superposition, check `payments.payment_blocklist_guard` for the profile. A value from Superposition overrides the merchant setting. The default seed file sets this key to `false`. If that value applies to your profile, set it to `true` in Superposition to enable the guard.
+{% endhint %}
+
+Send `POST /blocklist` with the following JSON body. Use the `X-Profile-Id` header to select the business profile if you have more than one.
+
+```json
+{ "type": "generic_card_bin", "data": "424242" }
+```
+
+* Check a BIN with `GET /blocklist/lookup?data=424242`. Check `blocked` and look for `payment` in `transaction_types`.
+* List entries with `GET /blocklist?data_kind=generic_card_bin`. The `data_kind` query parameter is required.
+* To remove the entry, send `DELETE /blocklist` with the same JSON body.
+
+Use the same profile for each of these calls.
+
 ### Pick your business profile first
 
 Choose the business profile from the selector at the top of **Payment Settings**, then open the **Block List** tab. Entries and card-attribute rules belong to that profile. Adding an entry does not automatically share it with your other profiles.
@@ -167,17 +187,18 @@ The second payment should fail before it reaches the processor. A blocked paymen
 
 * Payment status `failed`
 * `merchant_decision` set to `Rejected`
-* Error code `HE-03`
+* Error code `HE_03`
 * An error message that explains why the card was rejected
 
-Example error response:
+The blocked payment request returns HTTP `200` with this error body:
 
 ```json
 {
   "error": {
-    "type": "invalid_request",
+    "type": "blocked",
     "message": "We're unable to accept this card, please try another card or a different payment method",
-    "code": "HE-03"
+    "code": "HE_03",
+    "reason": "Blocked"
   }
 }
 ```

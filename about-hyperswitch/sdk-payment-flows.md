@@ -1,5 +1,5 @@
 ---
-icon: wave
+description: How the Hyperswitch SDK and server handle a payment, and how the flow varies by payment method
 metaLinks:
   alternates:
     - sdk-payment-flows.md
@@ -73,7 +73,7 @@ There are multiple stages in a Payment flow depending on the payment methods tha
 
 **e) Confirming the payment:** After the customer clicks pay, the SDK calls the payments/confirm endpoint with the customer's payment method details and post response, it displays the payment status
 
-<figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image.png" alt="Payment flow in five steps: create a client secret, load the SDK, the customer enters details, the SDK sends them securely, and the site shows the result"><figcaption></figcaption></figure>
 
 Here's a more detailed version of the payment flow:
 
@@ -205,7 +205,7 @@ Check the handle before you use it. `load()` never throws; when anything goes wr
 
 ### Get the hosted payment link out of the create response
 
-Send `payment_link: true` on `POST /payments` and the response carries a `payment_link` object. The hosted URL is `payment_link.link`. The object also carries `secure_link`, the URL for the secure variant, and `payment_link_id`.
+Send `payment_link: true` and `return_url` together on `POST /payments`. Omit `confirm` or set it to `false`. The response carries a `payment_link` object. The hosted URL is `payment_link.link`. The object also carries `secure_link`, the URL for the secure variant, and `payment_link_id`.
 
 ```json
 {

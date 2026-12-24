@@ -17,15 +17,19 @@ To mitigate this we would be storing the Network Transaction ID which will be a 
 
 In the following MIT payments basis the enablement of the feature and the availability of Network Transaction ID Juspay Hyperswitch will route your payments to the eligible set of connectors. (This will also be used for retries)
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2024-02-01 at 3.58.28 AM.png" alt=""><figcaption><p>MIT payment flow</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Screenshot 2024-02-01 at 3.58.28 AM.png" alt=""><figcaption><p>MIT payment flow</p></figcaption></figure>
 
 ### Supported Payment processors
 
-Hyperswitch supports the following processors for PG Agnostic Recurring Payments.
+Processors that support card payments with a network transaction ID include the following.
 
 * Stripe
 * Adyen
 * Cybersource
+* Checkout.com
+* Authorize.net
+
+For example, you can save a card with Checkout.com and charge it later through Authorize.net. Use the same customer ID and send `"confirm": true`, `"off_session": true` and `"recurring_details": {"type": "payment_method_id", "data": "pm_..."}` with the saved card's ID. See [Recurring payments](../../integration-guide/payment-suite/payments/recurring-payments.md) for both requests.
 
 In case you wish more processors to be covered for PG Agnostic Recurring Payments, please submit a feature request [here](https://github.com/juspay/hyperswitch/discussions/new?category=ideas-feature-requests).
 
@@ -34,16 +38,16 @@ In case you wish more processors to be covered for PG Agnostic Recurring Payment
 To start routing MIT payments across all supported connectors in addition to the connector through which the recurring payment was set up, use the below API to enable it for a business profile
 
 ```bash
-curl --location 'http://sandbox.hyperswitch.io/account/:merchant_id/business_profile/:profile_id/toggle_connector_agnostic_mit' \
+curl --location 'https://sandbox.hyperswitch.io/account/<merchant_id>/business_profile/<profile_id>/toggle_connector_agnostic_mit' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'api-key: api_key' \
+--header 'api-key: <enter your Hyperswitch API key here>' \
 --data '{
     "enabled": true
 }'
 ```
 
-All the payment methods saved with `setup_future_usage : off_session` after enabling this feature would now be eligible to be routed across the list of supported connectors during the subsequent MIT payments
+For card routing with a network transaction ID, save the card with `setup_future_usage: off_session` and ensure a network transaction ID is stored. The destination connector must be enabled for network transaction IDs in your deployment.
 
 ### FAQs
 
@@ -59,7 +63,7 @@ The [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/routing/rule) p
 
 Then, you can configure the rule as shown below using the metadata field in the Rule-Based Configuration.
 
-<figure><img src="../../../../.gitbook/assets/Routing rule for pg agnostic recurring payments.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Routing rule for pg agnostic recurring payments.png" alt=""><figcaption></figcaption></figure>
 
 This rule would be used in conjunction with the other active routing rules that you have configured.
 

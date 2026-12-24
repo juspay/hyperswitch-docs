@@ -12,7 +12,7 @@ description: Configure Payment Links UI
 
 Payment link UI can be configured at a business profile level and the same configuration will be used when payment links are created for that profile. This UI can be configured during payment links creation as well, doing this overrides any configuration that was set in the business profile.
 
-```
+```text
 {
     theme: String, /// Primary color for the payment link
     logo: String, /// Logo displayed in the details section
@@ -55,7 +55,7 @@ Include a list of key-value pairs in the details section of payment links. This 
 
 Example:
 
-```
+```json
 [
     {
         "key": "Business Country",
@@ -83,7 +83,7 @@ Customize the details section with a background image.
 
 Example:
 
-```
+```json
 {
   "url": "https://img.freepik.com/free-photo/abstract-blue-geometric-shapes-background_24972-1841.jpg",
   "position": "bottom",
@@ -129,7 +129,7 @@ Customize the text displayed on the "Pay Now" button in the payment widget.
 
 These configurations can only be made at business profile level and cannot be overridden during payment links creation.
 
-```
+```text
 {
     domain_name: String, /// Custom domain name to be used for hosting the link
     business_specific_configs: HashMap<String, PaymentLinkConfigRequest>, /// List of UI configs for multi theme setup
@@ -154,7 +154,7 @@ For comprehensive guidance on Style IDs, text consistency best practices, and mu
 
 Example:
 
-```
+```json
 {
     "style1": {
         "theme": "#3B845E",
@@ -189,11 +189,11 @@ Use the API to configure payment link settings at the business profile level. Th
 
 Refer to API reference for updating business profile [here](https://api-reference.hyperswitch.io/v1/business-profile/business-profile--update#response-payment-link-config).
 
-```
+```bash
 curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE_ID}}' \
     --header 'Content-Type: application/json' \
-    --header 'api-key: {{ADMIN_API_KEY}}' \
-    '{
+    --header 'api-key: {{API_KEY}}' \
+    --data '{
         "payment_link_config": {
             "theme": "#4E6ADD",
             "logo": "https://hyperswitch.io/favicon.ico",
@@ -240,7 +240,7 @@ curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE
 
 #### List of defaults for the payment link UI config
 
-```
+```javascript
 {
     theme: "#212E46",
     logo: "https://live.hyperswitch.io/payment-link-assets/Merchant_placeholder.png",

@@ -9,7 +9,7 @@ metaLinks:
 # $0 Authorization
 
 {% hint style="info" %}
-In this section, we will understand zero-auth flow, it's usage, and webhook consumption
+An amount of zero alone does not select the setup flow. Without `payment_type`, a zero-amount card payment can succeed on Checkout.com but fail on Stripe. Send `"payment_type": "setup_mandate"` in the request that confirms the payment. If you create and confirm separately, include it in the confirm request even if you sent it at creation.
 {% endhint %}
 
 The zero amount authorization flow in Juspay Hyperswitch allows the merchant to validate customer payment data and charge the customer later. On customer registration, the merchant can initiate a zero-auth flow transaction with Hyperswitch to authenticate the customer payment method (card, bank account etc.) and receive authorization from the customer to use the payment method to charge them at a later point. A payment\_method\_id would be created and issued to the merchant. And in the future they can charge against this payment\_method\_id.
@@ -18,32 +18,33 @@ The following API cURLs demonstrate the usage of the zero-auth flow. The example
 
 ### How to use the zero amount authorization flow?
 
-1. Creating a 0 amount payment along with `setup_future_usage= off_session` to set up a mandate to store and charge the customer's payment method later **( Called as 'CIT' : Customer initiated transaction)**
+1. Create a customer-initiated transaction (CIT) with `"amount": 0` and `"payment_type": "setup_mandate"`. Set `setup_future_usage` to `off_session` for later charges. Use your profile ID in place of `<profile_id>` throughout.
 
 ```shell
-curl --location 'http://sandbox.hyperswitch.io/payments' \
+curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
 "amount": 0,
+"payment_type": "setup_mandate",
 "currency": "USD",
 "confirm": false,
 "customer_id": "zero_auth_test_customer",
-"email": "m.arjunkarthik@gmail.com",
-"name": "John Doe",
+"email": "jo.doe@example.com",
+"name": "Jo Doe",
 "phone": "999999999",
 "phone_country_code": "+1",
 "description": "Its my first payment request",
-"profile_id": <enter the relevant profile id>,
+"profile_id": "<profile_id>",
 "setup_future_usage": "off_session"
 }'
 ```
 
-2. Confirm the payment after collecting payment information from the user **\[You can skip this step if you are using the Hyperswitch Unified Checkout]**
+2. Confirm the payment after collecting the card details and the customer's consent. Use the `payment_id` from step 1 and the same `customer_id`. Send the actual consent details in `customer_acceptance`. If Unified Checkout confirms the payment for you, skip this API call.
 
 ```bash
-curl --location 'http://sandbox.hyperswitch.io/payments/{{payment_id}}/confirm' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>/confirm' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header 'api-key: <enter your Hyperswitch API key here>' \
@@ -53,74 +54,74 @@ curl --location 'http://sandbox.hyperswitch.io/payments/{{payment_id}}/confirm' 
     "payment_method_type": "credit",
     "payment_method_data": {
         "card": {
-            "card_number": "4111111111111111",
-            "card_exp_month": "01",
-            "card_exp_year": "2035",
-            "card_holder_name": "joseph Doe",
-            "card_cvc": "100"
+            "card_number": "4242424242424242",
+            "card_exp_month": "10",
+            "card_exp_year": "2030",
+            "card_holder_name": "Jo Doe",
+            "card_cvc": "123"
         }
     },
-    "customer_id": "GC222",
+    "customer_id": "zero_auth_test_customer",
     "setup_future_usage": "off_session",
     "payment_type": "setup_mandate",
     "customer_acceptance": {
         "acceptance_type": "online",
-        "accepted_at": "1963-05-03T04:07:52.723Z",
+        "accepted_at": "2026-12-11T10:00:00Z",
         "online": {
             "ip_address": "127.0.0.1",
             "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36"
         }
     },
     "browser_info": {
-        "ip_address": "172.0.0.1"
+        "ip_address": "127.0.0.1"
     },
     "billing": {
         "address": {
             "line1": "1467",
             "line2": "Harrison Street",
             "line3": "Harrison Street",
-            "city": "San Fransico",
+            "city": "San Francisco",
             "state": "California",
             "zip": "94122",
             "country": "US",
-            "first_name": "joseph",
+            "first_name": "Jo",
             "last_name": "Doe"
         },
         "phone": {
             "number": "9000000001",
-            "country_code": "+91"
+            "country_code": "+1"
         }
     }
 }'
 ```
 
-3. Retrieve the `payment_method_id` that was created against the above payment by retrieving the payment. You will get the payment\_method\_id in the response
+3. Retrieve the payment using the `payment_id` from step 1. Check for `"status": "succeeded"` and copy the saved card's `payment_method_id`.
 
 ```bash
-curl --location 'https://sandbox.hyperswitch.io/payments/<pass the payment_id>' \
+curl --location 'https://sandbox.hyperswitch.io/payments/<payment_id>' \
 --header 'Accept: application/json' \
---header 'api-key: <enter your Hyperswitch API key here>' \
+--header 'api-key: <enter your Hyperswitch API key here>'
 ```
 
 4. Charge the customer later by passing the payment\_method\_id **(Called as 'MIT': Merchant initiated Transaction)**
 
-Pass the above `payment_method_id` under the `recurring_details` object along with `off_session=true` in the payments request and confirm the payment. Make sure you are using the same `customer_id` and `profile_id` from the CIT.
+Replace `pm_...` in `recurring_details.data` with the `payment_method_id` from step 3. Send `off_session: true` and confirm the payment. Use the same customer and business profile as in the CIT. This example sends `profile_id` explicitly. You can omit it if both payments use the default profile.
 
 ```bash
-curl --location 'http://sandbox.hyperswitch.io/payments' \
+curl --location 'https://sandbox.hyperswitch.io/payments' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'api-key: use your Hyperswitch API key' \
+--header 'api-key: <enter your Hyperswitch API key here>' \
 --data-raw '{
-    "amount": 1231,
+    "amount": 10000,
     "currency": "USD",
     "confirm": true,
     "customer_id": "zero_auth_test_customer",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "off_session": true,
     "recurring_details": {
         "type": "payment_method_id",
-        "data": "pm_lmTnIO5EdCiiMgRPrV9x"
+        "data": "pm_..."
     }
 }'
 ```

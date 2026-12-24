@@ -1,3 +1,7 @@
+---
+description: What each column in the Payments Report CSV means
+---
+
 # Payments Report
 
 ## Payments Report — Column Reference

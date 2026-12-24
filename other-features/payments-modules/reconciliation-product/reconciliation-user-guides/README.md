@@ -1,3 +1,7 @@
+---
+description: Check that every payment reached your bank account for the right amount, one dashboard screen at a time
+---
+
 # Reconciliation User Guides
 
 This guide shows you how to use Hyperswitch Reconciliation to answer one simple question:
@@ -20,7 +24,7 @@ This guide assumes the following is already true for you. If any of these isn't,
 
 Every screen in this guide is explained using the same simple setup — a **3-way reconciliation**:
 
-```
+```text
 Your Order System (OMS) ──► PSP 1 ──┐
                                     ├──► Your Bank
                             PSP 2 ──┘

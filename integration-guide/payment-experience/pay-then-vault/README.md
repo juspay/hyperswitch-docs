@@ -15,7 +15,7 @@ Juspay Hyperswitch provides flexible payment processing with multiple flow patte
 Refer to Payments (Cards) section if your flow requires the SDK to initiate payments directly. In this model, the SDK handles the payment trigger and communicates downstream to the Hyperswitch server and your chosen Payment Service Providers (PSPs). This path is ideal for supporting dynamic, frontend-driven payment experiences.
 {% endhint %}
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-5488973c66c60d28c0d7cde47c7a479455933c64%252Fimage%2520%28167%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=913fa83b\&sv=2)
+![Payment types: one-time payments, payment method storage and recurring payments, each with its own flows](<../../../.gitbook/assets/image (167).png>)
 
 #### One-Time Payment Patterns <a href="#one-time-payment-patterns" id="one-time-payment-patterns"></a>
 
@@ -25,21 +25,27 @@ Refer to Payments (Cards) section if your flow requires the SDK to initiate paym
 
 **Endpoint:** `POST /payments`
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-e61ebf7b2846582278b74f9f2ab31ce1f21d3195%252Fimage%2520%28168%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=269ebedf\&sv=2)
+To retrieve a payment by your own ID, set `payment_id` when you create it. Use 1 to 64 ASCII letters, digits, `_` or `-`. For example, send `"payment_id": "order_1234"`, then call `GET /payments/order_1234`. The separate `merchant_order_reference_id` field does not set the payment ID.
+
+![Automatic capture: Hyperswitch authorizes and captures the payment in one request and returns succeeded](<../../../.gitbook/assets/image (168).png>)
 
 **Required Fields:**
 
+* `amount` and `currency`
 * `confirm: true`
-* `capture_method: "automatic"`
-* `payment_method`
+* `payment_method` and `payment_method_data`
 
-**Final Status:** `succeeded`
+The default `capture_method` is `automatic`.
+
+For a card, send `payment_method_type` (`credit` or `debit`) when you create or confirm the payment. If the payment succeeds with `payment_method_type: null`, a refund can fail with `400` `IR_04`. You cannot add this field to the refund request.
+
+**Status after successful capture:** `succeeded`
 
 **2. Two-Step Manual Capture**
 
 **Use Case:** Deferred capture (e.g., ship before charging)
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-67e537f14bfd445467c8f272b90655f5dd9698fb%252Fimage%2520%28170%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=8f9f7e07\&sv=2)
+![Manual capture sequence: authorize the payment, ship the goods, then capture the funds](<../../../.gitbook/assets/image (170).png>)
 
 **Flow:**
 
@@ -48,13 +54,13 @@ Refer to Payments (Cards) section if your flow requires the SDK to initiate paym
 3. **Capture:** `POST /payments/{payment_id}/capture`
 4. **Final Status:** `succeeded`
 
-Read more - [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/about-hyperswitch/payment-suite-1/payments-cards/manual-capture)
+With `manual`, you can capture only once, even if you capture just part of the amount. For multiple captures, create the payment with `"capture_method": "manual_multiple"` and send `amount_to_capture` in each capture request. See [Manual Capture](../../payment-suite/payments/manual-capture/README.md).
 
 **3. Fully Decoupled Flow**
 
 **Use Case:** Complex checkout journeys with multiple modification steps. Useful in headless checkout or B2B portals where data is filled progressively.
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-a6c4453837660d02246bd75a346253e5c312c546%252Fimage%2520%28171%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=c1396971\&sv=2)
+![Decoupled flow sequence: create the payment, update it, confirm it and optionally capture it](<../../../.gitbook/assets/image (171).png>)
 
 **Endpoints:**
 
@@ -67,7 +73,7 @@ Read more - [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/
 
 **Use Case:** Enhanced security with customer authentication
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-c7fa93ddd123c9c4b969bb39f439f14df454a190%252Fimage%2520%28172%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=8b16bef6\&sv=2)
+![3DS sequence: the customer is redirected to complete a challenge with the bank before the payment succeeds](<../../../.gitbook/assets/image (172).png>)
 
 **Additional Fields:**
 
@@ -75,7 +81,7 @@ Read more - [here](https://docs.hyperswitch.io/~/revisions/2M8ySHqN3pH3rctBK2zj/
 
 **Status Progression:** `processing` → `requires_customer_action` → `succeeded`
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/explore-hyperswitch/workflows/3ds-decision-manager)
+Read more - [link](../../workflows/3ds-decision-manager/README.md)
 
 #### Recurring payments and Payment storage <a href="#recurring-payments-and-payment-storage" id="recurring-payments-and-payment-storage"></a>
 
@@ -84,8 +90,9 @@ Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/
 **During Payment Creation:**
 
 * Add `setup_future_usage: "off_session"` or `"on_session"`
-* Include `customer_id`
-* **Result:** `payment_method_id` returned on success
+* For cards, include `customer_id` and `payment_method_type` (`credit` or `debit`).
+* Send `customer_acceptance` with the customer's consent when you create or confirm the payment. Without it, the payment can succeed without saving the card.
+* **Result:** Check for `payment_method_id` in the response or retrieve the payment with `GET /payments/{payment_id}` after confirmation.
 
 **Understanding `setup_future_usage`:**
 
@@ -94,40 +101,44 @@ Read more - [link](https://docs.hyperswitch.io/~/revisions/9QlGypixZFcbkq8oGjaF/
 
 **2. Using Saved Payment Methods**
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-d82f0cc65ff2e569bb82711ec5ce86123a78542d%252Fimage%2520%28173%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=6698b515\&sv=2)
+![Saved payment method sequence: create a payment, list the customer's payment tokens and confirm with one](<../../../.gitbook/assets/image (173).png>)
 
 **Steps:**
 
-1. **Initiate:** Create payment with `customer_id`
-2. **List:** Get saved cards via `GET /customers/payment_methods`
-3. **Confirm:** Use selected `payment_token` in confirm call
+1. Create a payment with `POST /payments` using the merchant secret key in `api-key`. Include `amount`, `currency` and the same `customer_id` used to save the card. Keep the returned `payment_id` and `client_secret`.
+2. Call `GET /customers/payment_methods?client_secret={client_secret}` with your **publishable key** in `api-key`. Select the card's `customer_payment_methods[].payment_token`.
+3. Use the merchant secret key in `api-key` for `POST /payments/{payment_id}/confirm`. Send `payment_method: "card"`, the card's `payment_method_type`, and the `payment_token` from step 2. If `requires_cvv` is true, include the CVC in `payment_method_data.card_token.card_cvc`.
+
+Use the token at confirmation. Sending a token from `GET /customers/{customer_id}/payment_methods` directly in Create can return `404` `HE_02`. For a [charge without the customer present](../../payment-suite/payments/recurring-payments.md), use `recurring_details` instead.
 
 **PCI Compliance and `payment_method_id`**
 
-Storing `payment_method_id` (which is a token representing the actual payment instrument, which could be a payment token, network token, or payment processor token) significantly reduces your PCI DSS scope. Hyperswitch securely stores the sensitive card details and provides you with this token. While you still need to ensure your systems handle `payment_method_id` and related customer data securely, you avoid the complexities of storing raw card numbers. Always consult with a PCI QSA to understand your specific compliance obligations.
+Hyperswitch stores the card details. The `payment_method_id` identifies the saved card. The separate `payment_token` is a temporary reference for checkout. While you still need to ensure your systems handle `payment_method_id` and related customer data securely, you avoid the complexities of storing raw card numbers. Always consult with a PCI QSA to understand your specific compliance obligations.
 
 #### Recurring Payment Flows <a href="#recurring-payment-flows" id="recurring-payment-flows"></a>
 
 **3. Customer-Initiated Transaction (CIT) Setup**
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-abd9b3e7c0c1d24d61e4a99cd7586670841e1f3c%252Fimage%2520%28174%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=b6b295b\&sv=2)
+For later merchant-initiated charges, send `customer_id`, `customer_acceptance` and `setup_future_usage: off_session` with the card details and `payment_method_type`. Use `payment_type: setup_mandate` only with `amount: 0`.
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+![Customer-initiated setup with a first charge or a zero-dollar authorization returns a payment method ID](<../../../.gitbook/assets/image (174).png>)
+
+Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 **4. Merchant-Initiated Transaction (MIT) Execution**
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-cc0a650c7ce3f037c769bf94776a7c9dac0a08c9%252Fimage%2520%28175%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=844c48d4\&sv=2)
+![MIT sequence: the merchant charges a saved payment_method_id with off_session set to true](<../../../.gitbook/assets/image (175).png>)
 
-Read more - [link](https://docs.hyperswitch.io/~/revisions/j00Urtz9MpwPggJzRCsi/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+Read more - [link](../../payment-suite/payments/recurring-payments.md)
 
 #### Status Flow Summary <a href="#status-flow-summary" id="status-flow-summary"></a>
 
-![](https://sites.gitbook.com/preview/site_gbSsq/~gitbook/image?url=https%3A%2F%2F1943537505-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252Fkf7BGdsPkCw9nalhAIlE%252Fuploads%252Fgit-blob-d5398451bd689564978c796db3690c4dd3aae69a%252Fimage%2520%28179%29.png%3Falt%3Dmedia\&width=768\&dpr=3\&quality=100\&sign=e3226751\&sv=2)
+![Payment state diagram from RequiresConfirmation through Processing to Succeeded, PartiallyCaptured or Failed](<../../../.gitbook/assets/image (179).png>)
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* **Terminal States:** `succeeded`, `failed`, `cancelled`, `partially_captured` are terminal states requiring no further action
-* **Capture Methods:** System supports `automatic` (funds captured immediately), `manual` (funds captured in a separate step), `manual_multiple` (funds captured in multiple partial amounts via separate steps), and `scheduled` (funds captured automatically at a future predefined time) capture methods.
+* **Payment status after capture:** With `partially_captured_and_capturable`, you can still capture more or release the remaining authorization. With `partially_captured`, you can refund the captured amount but cannot capture more. Do not cancel a partially captured `manual` payment. Changing its status to `cancelled` prevents refunds through the Refunds API.
+* **Capture methods:** Use `automatic` for immediate capture or `sequential_automatic` to authorize and capture in separate steps automatically. For later capture, use `manual` for one capture or `manual_multiple` for several. In v1, creating, updating or confirming a payment with `scheduled` returns `501 Not Implemented`. See [Manual Capture](../../payment-suite/payments/manual-capture/README.md).
 * **Authentication:** 3DS authentication automatically resumes payment processing after customer completion
 * **MIT Compliance:** Off-session recurring payments follow industry standards for merchant-initiated transactions
 

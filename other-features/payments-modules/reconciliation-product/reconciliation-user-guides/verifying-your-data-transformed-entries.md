@@ -1,3 +1,7 @@
+---
+description: Check that each row in your uploaded files became a correct, standard entry
+---
+
 # Verifying Your Data (Transformed Entries)
 
 _Time needed: \~10 minutes · Do this after uploading your files (Guide 2)_
@@ -9,6 +13,8 @@ Every file you upload gets broken down into individual rows, and each row become
 > **"Did every row of my files make it in cleanly?"**
 
 {% embed url="https://scribehow.com/o/qzpN4gAaRXWhBwFWaO3hnQ/viewer/Filtering_Transformed_Reconciliation_Entries_in_Hyperswitch__ibdnoy7aRp2RNPMyFFrPyQ" %}
+Walkthrough: filter transformed entries
+{% endembed %}
 
 ***
 
@@ -71,7 +77,7 @@ Click any entry to see its full lineage — the paper trail of where it came fro
 
 **Source** (which file, which ingestion) → **Transformation** (which config read it) → **Transformed Entry** (the result).
 
-<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.34.32 PM.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Screenshot 2026-08-25 at 11.34.32 PM.png" alt="Lineage panel tracing a transformed entry back through its transformation to the source file bank.csv"><figcaption></figcaption></figure>
 
 This answers "where did this number come from?" definitively: you can trace any entry back to the exact file — and re-download that file from Pipelines (Guide 2).
 

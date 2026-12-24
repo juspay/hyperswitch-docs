@@ -6,7 +6,7 @@ description: >-
 icon: block-brick
 ---
 
-# Headless SDK
+# Headless SDK (iOS)
 
 #### Customize the payment experience using Headless functions
 

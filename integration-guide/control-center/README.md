@@ -1,5 +1,6 @@
 ---
 icon: tower-control
+hidden: true
 ---
 
 # Control Center

@@ -210,7 +210,7 @@ Publishable keys for sandbox environments start with `pk_snd_`
 
 **Option B: Local setup using Docker**
 
-```
+```bash
 git clone --depth 1 --branch latest https://github.com/juspay/hyperswitch
 cd hyperswitch
 scripts/setup.sh
@@ -272,26 +272,26 @@ Integrate the Juspay Hyperswitch iOS SDK using CocoaPods. The SDK requires iOS 1
 
 1. Add the Hyperswitch SDK to your Podfile.
 
-```
+```ruby
 pod 'hyperswitch-sdk-ios'
 ```
 
 2. Install dependencies.
 
-```
+```bash
 pod install
 ```
 
 3. Initialize the SDK with your publishable key.
 
-```
+```swift
 import Hyperswitch
 paymentSession = PaymentSession(publishableKey: <YOUR_PUBLISHABLE_KEY>)
 ```
 
 4. For open source deployments, configure custom backend endpoints.
 
-```
+```swift
 paymentSession = PaymentSession(
   publishableKey: <YOUR_PUBLISHABLE_KEY>,
   customBackendUrl: <YOUR_SERVER_URL>,
@@ -317,7 +317,7 @@ Integrate the Juspay Hyperswitch Android SDK using Gradle. The SDK requires Andr
 
 1. Add the classpath to your project-level build.gradle.
 
-```
+```gradle
 buildscript {
   dependencies {
     classpath "io.hyperswitch:hyperswitch-gradle-plugin:$latest_version"
@@ -327,7 +327,7 @@ buildscript {
 
 2. Add the plugin to your app-level build.gradle.
 
-```
+```gradle
 plugins {
   id 'io.hyperswitch.plugin'
 }
@@ -335,7 +335,7 @@ plugins {
 
 3. Configure SDK options.
 
-```
+```gradle
 hyperswitch {
   sdkVersion = "1.1.5"
   features = [HyperFeature.SCANCARD, HyperFeature.NETCETERA]
@@ -344,7 +344,7 @@ hyperswitch {
 
 4. Implement HyperInterface in your Activity and initialize PaymentSession.
 
-```
+```kotlin
 val paymentSession = PaymentSession(applicationContext, "YOUR_PUBLISHABLE_KEY")
 ```
 
@@ -365,7 +365,7 @@ Hyperswitch provides a migration path from Stripe SDK integrations.
 
 Install dependencies.
 
-```
+```bash
 npm install @juspay-tech/react-native-hyperswitch @juspay-tech/hyper-node
 ```
 
@@ -373,19 +373,19 @@ Update server-side import.
 
 From:
 
-```
+```javascript
 const stripe = require("stripe")("your_stripe_api_key");
 ```
 
 To:
 
-```
+```javascript
 const stripe = require("@juspay-tech/hyper-node")("your_hyperswitch_api_key");
 ```
 
 Update Podfile sources.
 
-```
+```ruby
 source 'https://github.com/juspay/hyperswitch-pods.git'
 source 'https://cdn.cocoapods.org/'
 ```
@@ -398,7 +398,7 @@ Update imports from StripePaymentSheet to hyperswitch.
 
 Install dependency.
 
-```
+```bash
 npm install @juspay-tech/hyperswitch-node
 ```
 
@@ -458,7 +458,7 @@ Integrate the Juspay Hyperswitch iOS SDK using CocoaPods. The SDK requires iOS 1
 
 1. Add the Hyperswitch SDK to your Podfile.
 
-```
+```ruby
 pod 'hyperswitch-sdk-ios'
 ```
 
@@ -863,7 +863,7 @@ Yes. Hyperswitch provides customization options for payment sheet UI on both iOS
 
 Example Android configuration:
 
-```
+```kotlin
 val appearance = PaymentSheet.Appearance(
   typography = PaymentSheet.Typography(10.0f, R.font.MY_FONT)
 )
@@ -919,7 +919,7 @@ When you include an idempotency key in a request, Hyperswitch checks whether a r
 
 Include the idempotency key in the request header:
 
-```
+```http
 Idempotency-Key: <your-unique-key>
 ```
 
@@ -1090,6 +1090,8 @@ https://docs.hyperswitch.io/explore-hyperswitch/security-and-compliance/security
 ```
 GET /health        # liveness: the router process is up
 GET /health/ready  # deep check
+```text
+https://live.hyperswitch.io/api/health
 ```
 
 `/health/ready` checks database connectivity, Redis connectivity, vault availability, analytics component health, outgoing network connectivity, and other dependencies enabled in your deployment.
@@ -1098,7 +1100,7 @@ On Juspay Hyperswitch Cloud, Don't call health endpoints from your integration o
 
 **Kubernetes readiness probe**
 
-```
+```yaml
 readinessProbe:
   httpGet:
     path: /health/ready
@@ -1231,7 +1233,7 @@ Hyperswitch exports payment data through **S3-based data pipelines** for ingesti
 
 Data is exported in **CSV format with headers**, organised by merchant ID and date, updated approximately every **6 hours**, and retained for **7 days**.
 
-```
+```text
 s3://<bucket>/<merchant_id>/<version>/payments/<date>.csv
 ```
 
@@ -1553,7 +1555,7 @@ https://docs.hyperswitch.io/explore-hyperswitch/payments-modules/ai-powered-cost
 
 Payment data is exported to S3 in CSV format, updated approximately every **6 hours**, and retained for **7 days**.
 
-```
+```text
 s3://<bucket>/<merchant_id>/<version>/payments/<date>.csv
 ```
 
@@ -1627,7 +1629,7 @@ The Hyperswitch API does not define how long a refund takes to appear on a custo
 
 **API**
 
-```
+```http
 GET /refunds/{refund_id}
 ```
 
@@ -1685,7 +1687,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--create
 
 **Health check endpoint (self-hosted deployments)**
 
-```
+```bash
 curl http://localhost:8080/health/ready
 ```
 
@@ -1782,7 +1784,7 @@ Yes. The **unified `payment_method_id`** abstracts connector-specific tokens and
 
 **Enable connector-agnostic MIT**
 
-```
+```http
 POST /account/:merchant_id/business_profile/:profile_id/toggle_connector_agnostic_mit
 ```
 
@@ -1838,16 +1840,22 @@ Create the initial payment with `setup_future_usage`:
 * `on_session`: for future customer-present payments
 * `off_session`: for merchant-initiated payments
 
-Include `customer_acceptance` in the request. The response returns a `payment_method_id` to store for future transactions.
+Include `customer_id` and `customer_acceptance` in the request. Without consent, the payment can succeed without saving the card. Check for `payment_method_id` in the response or retrieve the payment with `GET /payments/{payment_id}` after confirmation.
 
 **MIT (subsequent payments)**
 
+Send a new `POST /payments` request with the same customer ID and the saved card's `payment_method_id`. Use the same business profile for setup and later charges. If that profile is not the default, send its `profile_id` in both requests.
+
 ```json
 {
+  "amount": 10000,
+  "currency": "USD",
+  "confirm": true,
+  "customer_id": "cus_123",
   "off_session": true,
   "recurring_details": {
     "type": "payment_method_id",
-    "data": "pm_lmTnIO5EdCiiMgRPrV9x"
+    "data": "pm_..."
   }
 }
 ```
@@ -1937,7 +1945,7 @@ https://docs.hyperswitch.io/explore-hyperswitch/workflows/3ds-decision-manager/3
 
 **Android setup**
 
-```
+```gradle
 hyperswitch {
   features = [HyperFeature.NETCETERA]
 }
@@ -2133,7 +2141,7 @@ https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart
 
 **API polling**: use when your server cannot receive inbound webhook requests, or as a fallback alongside webhooks.
 
-```
+```http
 GET /payments/{payment_id}
 ```
 

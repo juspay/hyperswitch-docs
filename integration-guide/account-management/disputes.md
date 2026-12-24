@@ -11,6 +11,8 @@ metaLinks:
 # Disputes / Chargebacks
 
 {% embed url="https://youtu.be/P0TVAsmBWTI" %}
+Video: managing disputes and chargebacks
+{% endembed %}
 
 A dispute occurs when a customer contacts their payment method issuer (card issuer/bank/wallet) to question or challenge a particular transaction so that the payment can be reversed.
 
@@ -30,7 +32,7 @@ Hyperswitch unifies all the dispute notifications from all your different proces
 
 Hyperswitch's unified disputes module uses the following stages and statuses to track your disputes:
 
-<div data-full-width="true"><figure><img src="../../.gitbook/assets/image (53).png" alt=""><figcaption></figcaption></figure></div>
+<div data-full-width="true"><figure><img src="../../.gitbook/assets/image (53).png" alt="Dispute lifecycle through the pre-dispute, dispute and pre-arbitration stages, with the possible outcomes of each"><figcaption></figcaption></figure></div>
 
 #### Pre-Dispute stage
 
@@ -60,7 +62,7 @@ Even after a successful dispute challenge, a payment method issuer might deem th
 
 You can view all your disputes by going to Operations -> Disputes section on your Hyperswitch dashboard
 
-<figure><img src="../../.gitbook/assets/image (137).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (137).png" alt="Disputes page in the dashboard listing disputes with their amount, stage, status and payment ID"><figcaption></figcaption></figure>
 
 #### 2. Generating Dispute Reports
 
@@ -70,7 +72,7 @@ You can view all your disputes by going to Operations -> Disputes section on you
 
 Clicking one of the disputes will take you to a page where you can see further information about the particular dispute
 
-<figure><img src="../../.gitbook/assets/image (138).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (138).png" alt="Dispute detail page showing the amount, status, connector, reason and payment ID"><figcaption></figcaption></figure>
 
 #### 4. Accepting/Challenging a Dispute
 

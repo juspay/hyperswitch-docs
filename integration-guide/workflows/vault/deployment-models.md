@@ -31,6 +31,6 @@ Juspay Hyperswitch supports multiple vault deployment models to match your PCI p
 | [SaaS Hyperswitch Vault](saas-orchestration-with-juspay-vault.md) | Managed by Hyperswitch               | Growing businesses seeking fully managed payment infrastructure          |
 | [Third-Party Vault](saas-orchestration-with-third-party-vault.md) | Shared / External PCI Responsibility | SaaS companies with compliance requirements for specific vault providers |
 
-<div align="center"><img src="../../../.gitbook/assets/vault-external-vaults.png" alt=""></div>
+<div align="center"><img src="../../../.gitbook/assets/vault-external-vaults.png" alt="Vault deployment options for self-hosted and Juspay-hosted Hyperswitch, using an integrated Juspay vault or an external vault"></div>
 
 All deployment models share the same `payment_method_id` token standard and are compatible with the [Vault-Then-Pay](../../payment-suite/payment-method-card/) payment flow.

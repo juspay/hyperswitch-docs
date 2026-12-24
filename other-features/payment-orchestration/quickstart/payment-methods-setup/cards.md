@@ -18,9 +18,11 @@ Apart from regular one-time payments, Hyperswitch supports saving a card, recurr
 
 1. Go to Hyperswitch dashboard and to connectors tab [here](https://app.hyperswitch.io/dashboard/connectors) and enable card.
 
+When you send card details to create or confirm a payment, include `"payment_method": "card"` and set `payment_method_type` to `credit` or `debit`. Without the subtype, the payment can succeed but a refund or a later off-session charge can fail.
+
 ### Saved Cards
 
-You could use Hyperswitch's PCI Compliant secure vault to safely store your customers' card data and retrieve them when they return to pay on your website/app. In addition, our hyper SDK has a checkbox on the payment page that you can use to take customers' consent to store their card data. To try out the save cards feature through API, include either of the values for the `setup_future_usage` field in your Payments API request body. This feature comes with [Unified Checkout](../../../../integration-guide/payment-experience/payment/web/).
+You could use Hyperswitch's PCI Compliant secure vault to safely store your customers' card data and retrieve them when they return to pay on your website/app. In addition, our hyper SDK has a checkbox on the payment page that you can use to take customers' consent to store their card data. To save a card through the API, send `customer_id`, `setup_future_usage` and `customer_acceptance` when you create and confirm the payment. Without the customer's consent, the payment can succeed without saving the card. This feature comes with [Unified Checkout](../../../../integration-guide/payment-experience/payment/web/).
 
 The Saved cards feature comes out of the box without any additional integration steps. The Unified Checkout SDK will fetch the saved cards details and show them to your users. All you need to do is create a customer or send a customer id when you call the Payments API. The cards belonging to that customer ID are securely stored and retrived from the card vault.
 
@@ -42,4 +44,4 @@ Follow the below guide to learn how to make a recurring payment with Hyperswitch
 
 ### Auth and Capture
 
-By default, all payments are auto-captured during authorization in Hyperswitch, but you can choose to separate capture from authorization by manually capturing an authorized payment later. Setting the `capture` field in payments/confirm API to `manual` will block the stated amount on the customer's card without charging them. To charge the customer an amount equal to or lesser than the blocked amount, use the payments/capture endpoint with the relevant details.
+By default, all payments are auto-captured during authorization in Hyperswitch, but you can choose to separate capture from authorization by manually capturing an authorized payment later. Set `capture_method` to `manual` when you create the payment for a single capture or `manual_multiple` for several captures. After authorization, call `POST /payments/{payment_id}/capture` with `amount_to_capture` for each capture.
