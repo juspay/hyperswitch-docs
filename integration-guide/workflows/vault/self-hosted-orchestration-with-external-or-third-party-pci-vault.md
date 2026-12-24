@@ -2,7 +2,6 @@
 description: >-
   Self-host Hyperswitch orchestration while outsourcing PCI compliance to an
   external vault provider like VGS or Tokenex
-icon: up-right-from-square
 metaLinks:
   alternates:
     - self-hosted-orchestration-with-external-or-third-party-pci-vault.md

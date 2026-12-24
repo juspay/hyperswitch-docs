@@ -3,7 +3,6 @@ description: >-
   Ideal for teams seeking to continue with their existing vault provider and
   avoid data migration
 hidden: true
-icon: square-up-right
 metaLinks:
   alternates:
     - hyperswitch-sdk-+-external-vault.md

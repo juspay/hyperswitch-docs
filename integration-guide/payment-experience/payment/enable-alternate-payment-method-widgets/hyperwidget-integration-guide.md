@@ -2,7 +2,6 @@
 description: >-
   Guide to integrating Hyperwidgets for enabling alternate payment methods
   (APMs) across multiple PSPs with minimal code changes.
-icon: plug-circle-bolt
 metaLinks:
   alternates:
     - hyperwidget-integration-guide.md

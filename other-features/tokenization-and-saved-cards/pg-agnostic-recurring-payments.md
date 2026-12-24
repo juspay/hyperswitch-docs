@@ -1,7 +1,6 @@
 ---
 description: Make recurring payments across processors
 hidden: true
-icon: arrows-repeat
 metaLinks:
   alternates:
     - pg-agnostic-recurring-payments.md

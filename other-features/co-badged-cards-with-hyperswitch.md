@@ -3,7 +3,6 @@ description: >-
   Learn how Juspay Hyperswitch automatically handles co-badged cards with
   intelligent routing across multiple payment networks for cost optimization and
   compliance.
-icon: credit-card
 metaLinks:
   alternates:
     - co-badged-cards-with-hyperswitch.md

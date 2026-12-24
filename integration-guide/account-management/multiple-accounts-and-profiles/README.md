@@ -2,7 +2,6 @@
 description: >-
   Set up your Hyperswitch account, choose between Standard and Platform setups,
   and configure organizations, merchants, and profiles for your business.
-icon: file-user
 hidden: true
 metaLinks:
   alternates:

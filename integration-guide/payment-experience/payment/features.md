@@ -4,7 +4,6 @@ description: >-
   credit card details in real-time, reducing manual entry errors and speeding up
   checkout.
 noIndex: true
-icon: barcode-read
 metaLinks:
   alternates:
     - features.md

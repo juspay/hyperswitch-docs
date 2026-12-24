@@ -1,6 +1,5 @@
 ---
 description: Implement Click to Pay for seamless secure checkout with passkeys
-icon: chevrons-right
 metaLinks:
   alternates:
     - ./

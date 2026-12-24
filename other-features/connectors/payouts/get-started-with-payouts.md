@@ -2,7 +2,6 @@
 description: >-
   Learn how to configure payout processors and process payouts via the
   Hyperswitch Dashboard and API.
-icon: flag-checkered
 metaLinks:
   alternates:
     - get-started-with-payouts.md

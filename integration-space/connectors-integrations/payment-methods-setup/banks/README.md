@@ -1,6 +1,5 @@
 ---
 description: Accept bank payment methods on your application
-icon: building-columns
 metaLinks:
   alternates:
     - >-

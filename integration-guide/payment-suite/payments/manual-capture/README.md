@@ -2,7 +2,6 @@
 description: >-
   Place a hold on your customers' funds and capture them later, fully or
   partially, in one capture or several
-icon: transmission
 metaLinks:
   alternates:
     - ./

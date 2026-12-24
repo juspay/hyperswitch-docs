@@ -1,5 +1,4 @@
 ---
-icon: tower-control
 hidden: true
 ---
 

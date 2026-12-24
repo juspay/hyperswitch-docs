@@ -4,7 +4,6 @@ description: >-
   integrate Over-The-Air (OTA) update capabilities into Android, iOS, and React
   Native applications effortlessly.
 noIndex: true
-icon: arrows-rotate-reverse
 metaLinks:
   alternates:
     - ./

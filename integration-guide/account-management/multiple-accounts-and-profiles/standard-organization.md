@@ -1,6 +1,5 @@
 ---
 description: Set up and operate a Standard Organization in Hyperswitch.
-icon: building
 ---
 
 # Standard Organization

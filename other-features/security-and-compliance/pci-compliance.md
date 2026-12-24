@@ -1,6 +1,5 @@
 ---
 description: A brief summary of PCI compliance for Hyperswitch Cloud users
-icon: credit-card
 metaLinks:
   alternates:
     - pci-compliance.md

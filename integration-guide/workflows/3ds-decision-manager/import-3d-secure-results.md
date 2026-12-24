@@ -1,6 +1,5 @@
 ---
 description: Process payments when 3D Secure runs outside Juspay Hyperswitch
-icon: shield-slash
 metaLinks:
   alternates:
     - import-3d-secure-results.md

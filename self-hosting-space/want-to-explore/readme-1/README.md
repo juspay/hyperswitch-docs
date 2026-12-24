@@ -1,5 +1,4 @@
 ---
-icon: screwdriver-wrench
 cover: .gitbook/assets/Hero visual V6 (2).png
 coverY: 0
 metaLinks:

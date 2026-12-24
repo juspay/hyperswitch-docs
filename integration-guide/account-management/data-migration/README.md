@@ -2,7 +2,6 @@
 description: >-
   Securely migrate payment data to or from Hyperswitch with zero business
   interruption, in coordination with your current payment service provider.
-icon: utility-pole-double
 metaLinks:
   alternates:
     - ./

@@ -2,7 +2,6 @@
 description: >-
   Integrate Hyperswitch SDK to your HTML Web App using REST API for a seamless
   payment experience
-icon: html5
 ---
 
 # HTML with REST API Integration

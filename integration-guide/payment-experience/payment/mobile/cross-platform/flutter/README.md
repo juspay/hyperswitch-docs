@@ -1,6 +1,5 @@
 ---
 description: Integrate unified checkout with your Flutter app
-icon: flutter
 metaLinks:
   alternates:
     - ./
