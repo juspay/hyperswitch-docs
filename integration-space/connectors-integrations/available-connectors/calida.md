@@ -33,7 +33,7 @@ To connect Calida to your Hyperswitch account, follow [Activate a connector on H
 
 ### Authentication
 
-Calida provides three values when you set up your account with them — contact Calida or visit [https://www.calida.com](https://www.calida.com) to get started:
+Calida provides three values when you set up your account with them. Contact Calida to get started:
 
 | Field | Hyperswitch configuration | Description |
 |---|---|---|
@@ -45,7 +45,7 @@ Enter these through the connector configuration form in the control center. The 
 
 ### Before you start
 
-1. Set up a Calida account at [https://www.calida.com/](https://www.calida.com/) to obtain the E-Order Token, Shop Name, and Source verification key.
+1. Set up a Calida account with Calida to obtain the E-Order Token, Shop Name, and Source verification key.
 2. Sign in to the [Hyperswitch control center](https://app.hyperswitch.io/).
 3. Open the connector configuration form and provide the fields named in Authentication.
 4. Use the configured base URL for the environment you are enabling.

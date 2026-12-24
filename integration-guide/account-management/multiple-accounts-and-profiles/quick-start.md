@@ -82,7 +82,7 @@ To connect a processor:
 
 With your API key in hand and a processor connected, run your first payment using the Payments Create API.
 
-* API: [Payments Create](https://api-reference.hyperswitch.io/v1/payments/payments--create) (`POST /v1/payments`)
+* API: [Payments Create](https://api-reference.hyperswitch.io/v1/payments/payments--create) (`POST /payments`)
 
 Pass your merchant API key in the request and Hyperswitch will route the payment based on the routing configuration of the matching profile. By default, priority-based routing is enabled, ordered by the time each processor was connected, and acts as your fallback if no other rule matches. You can configure volume-based or rule-based routing later from **Workflow** then **Routing**.
 

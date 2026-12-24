@@ -19,7 +19,7 @@ Use this guide to integrate Juspay Hyperswitch SDK to your Flutter app.
 * [Android Gradle Plugin](https://developer.android.com/studio/releases/gradle-plugin) 8.5+
 * [Gradle](https://gradle.org/releases/) 8.8+
 * [AndroidX](https://developer.android.com/jetpack/androidx/)
-* iOS 13.0 and above
+* iOS 15.1 and above
 * CocoaPods
 * npm
 

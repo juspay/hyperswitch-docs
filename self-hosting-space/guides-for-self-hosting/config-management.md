@@ -57,7 +57,7 @@ Configurations registered at a higher level cascade to every entity beneath, unl
     endpoint = "https://superposition.your-company.net/"  // example only
     org_id = "hyperswitch"
     workspace_id = "hyperswitch"
-    polling_interval = 50
+    polling_interval_milliseconds = 15000
     backup_file_path = "./config/superposition_seed.toml"
     ```
 

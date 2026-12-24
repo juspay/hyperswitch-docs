@@ -111,7 +111,7 @@ Decoupling the Vault UI from the SDK, enabling teams to build fully customized p
 * JP Morgan Orbital - Enhancement for flows
 * Worldpay WPG - Recurring cards
 
-[Learn more about the existing connectors supported by Hyperswitch](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+[Learn more about the existing connectors supported by Hyperswitch](https://docs.hyperswitch.io/integrations)
 
 ***
 
@@ -131,7 +131,7 @@ Adding GET APIs, authenticated with API keys, so merchants can fetch the latest 
 
 Making the full reconciliation dashboard embeddable, so merchants and platforms can place it inside their own products and internal tools with the same views, workflows and exception handling.
 
-[Learn more about existing reconciliation features](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/reconciliation)
+[Learn more about existing reconciliation features](../../other-features/payments-modules/reconciliation-product/README.md)
 
 ***
 

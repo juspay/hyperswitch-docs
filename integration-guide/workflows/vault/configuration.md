@@ -63,7 +63,7 @@ If you operate a **Platform Organization** (multiple Connected merchants under o
 - **Connected merchants share Customer and Payment Method scope** — a `payment_method_id` created for one Connected merchant is accessible to the Platform Merchant and other Connected merchants.
 - **Standard merchants maintain isolated vault scope** — their Payment Methods are never shared across merchants in the same organization.
 
-For the full platform setup guide, see [Platform Org and Merchant Setup](../../account-management/multiple-accounts-and-profiles/platform-org-and-merchant-setup.md).
+For the full platform setup guide, see [Platform Org and Merchant Setup](../../account-management/multiple-accounts-and-profiles/setting-up-platform-organization.md).
 
 ---
 

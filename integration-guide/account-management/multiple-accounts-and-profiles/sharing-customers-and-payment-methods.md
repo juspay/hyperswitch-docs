@@ -78,7 +78,7 @@ The same model applies to payment methods. A card or wallet saved against a cust
 
 Customers can be created via the customers endpoint.
 
-* API: [Create Customer](https://api-reference.hyperswitch.io/v1/customers/customers--create) (`POST /v1/customers`)
+* API: [Create Customer](https://api-reference.hyperswitch.io/v1/customers/customers--create) (`POST /customers`)
 
 The API key used to make the call determines where the customer is stored:
 
