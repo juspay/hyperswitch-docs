@@ -2,7 +2,6 @@
 description: >-
   Reference guidance for scaling Juspay Hyperswitch deployments and ensuring
   reliability in production environments
-icon: arrows-maximize
 metaLinks:
   alternates:
     - ./

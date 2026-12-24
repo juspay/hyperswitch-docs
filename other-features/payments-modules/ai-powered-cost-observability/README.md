@@ -3,7 +3,6 @@ description: >-
   Understand Juspay Hyperswitch Cost Observability to monitor interchange fees,
   detect anomalies, and optimize your payment processing costs across all
   processors
-icon: brain-circuit
 metaLinks:
   alternates:
     - ./

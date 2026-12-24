@@ -2,7 +2,6 @@
 description: >-
   Set up server infrastructure for over-the-air SDK updates with config.json and
   bundle hosting.
-icon: server
 metaLinks:
   alternates:
     - server-setup.md

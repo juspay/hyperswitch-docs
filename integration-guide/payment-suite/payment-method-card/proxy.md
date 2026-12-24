@@ -1,6 +1,5 @@
 ---
 description: Vault your card and use proxy endpoint for payment processing
-icon: almost-equal-to
 metaLinks:
   alternates:
     - proxy.md

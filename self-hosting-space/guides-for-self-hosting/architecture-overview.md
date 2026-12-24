@@ -2,7 +2,6 @@
 description: >-
   Overview of Juspay Hyperswitch architecture components including the app
   server, web SDK, card vault, and control center
-icon: sitemap
 metaLinks:
   alternates:
     - architecture-overview.md

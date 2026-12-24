@@ -2,7 +2,6 @@
 description: >-
   Try Hyperswitch and explore its modular architecture for a secure, streamlined
   payments
-icon: compass
 cover: .gitbook/assets/Hero visual V6 (2).png
 coverY: 0
 metaLinks:

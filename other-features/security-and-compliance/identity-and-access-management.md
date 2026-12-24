@@ -1,6 +1,5 @@
 ---
 description: Overview of Identity and Access Management (IAM) practices in Hyperswitch
-icon: id-card-clip
 metaLinks:
   alternates:
     - identity-and-access-management.md

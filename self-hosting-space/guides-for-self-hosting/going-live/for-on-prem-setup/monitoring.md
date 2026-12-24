@@ -1,6 +1,5 @@
 ---
 description: Visibility and control over your application
-icon: eyes
 metaLinks:
   alternates:
     - monitoring.md

@@ -1,6 +1,5 @@
 ---
 description: Hyperswitch roadmap (July to Sept'24)
-icon: road
 metaLinks:
   alternates:
     - roadmap-q3-2024.md

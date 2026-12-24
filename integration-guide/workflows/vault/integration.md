@@ -2,7 +2,6 @@
 description: >-
   Two integration paths for storing payment methods in Juspay Hyperswitch Vault:
   Server-to-Server API or the Vault SDK
-icon: plug-circle-bolt
 metaLinks:
   alternates:
     - integration.md

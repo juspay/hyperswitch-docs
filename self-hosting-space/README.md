@@ -1,6 +1,5 @@
 ---
 description: Install Hyperswitch on your K8s setup using our Helm charts
-icon: dharmachakra
 metaLinks:
   alternates:
     - ./

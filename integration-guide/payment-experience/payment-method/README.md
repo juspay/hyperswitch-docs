@@ -4,7 +4,6 @@ description: >-
   including S2S integration, tokenization, and the two-step payment pattern.
 hidden: true
 noIndex: true
-icon: arrow-progress
 metaLinks:
   alternates:
     - ./

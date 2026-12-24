@@ -2,7 +2,6 @@
 description: >-
   Import customer records and payment data from your current processor to ensure
   uninterrupted business operations
-icon: right-from-bracket
 metaLinks:
   alternates:
     - import-data-to-hyperswitch.md

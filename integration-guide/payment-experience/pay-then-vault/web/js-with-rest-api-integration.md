@@ -2,7 +2,6 @@
 description: >-
   Integrate Juspay Hyperswitch SDK to any Web App using hyperswitch-node for
   seamless payment processing
-icon: js
 ---
 
 # JS with REST API Integration

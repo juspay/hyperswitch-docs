@@ -2,7 +2,6 @@
 description: >-
   Configure and manage payment workflows including 3DS authentication, fraud
   detection, vault integration, smart retries, and intelligent routing.
-icon: arrow-progress
 metaLinks:
   alternates:
     - ./

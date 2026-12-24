@@ -1,6 +1,5 @@
 ---
 description: It's no rocket science
-icon: user-police-tie
 metaLinks:
   alternates:
     - ./

@@ -2,7 +2,6 @@
 description: >-
   Extend authorization hold periods beyond standard windows for flexible
   transaction capture
-icon: square-tenge
 metaLinks:
   alternates:
     - extended-authorization.md
