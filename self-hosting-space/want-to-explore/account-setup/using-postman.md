@@ -2,7 +2,6 @@
 description: >-
   Create your Hyperswitch account and add a payment provider using Hyperswitch
   APIs through postman
-icon: rocket-launch
 metaLinks:
   alternates:
     - using-postman.md

@@ -3,7 +3,6 @@ description: >-
   How a production grade Hyperswitch stack is provisioned using Terraform? An
   explanation of steps involved and infra automation coverage across cloud
   providers.
-icon: code
 ---
 
 # Provision Infrastructure using Terraform

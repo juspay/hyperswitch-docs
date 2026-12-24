@@ -2,7 +2,6 @@
 description: >-
   Split and route payments across multiple accounts or sub-merchants using
   Xendit's split settlement feature via Hyperswitch.
-icon: hexagon-xmark
 metaLinks:
   alternates:
     - xendit-split-payments.md

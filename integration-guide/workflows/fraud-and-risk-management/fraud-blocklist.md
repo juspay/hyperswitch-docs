@@ -1,6 +1,5 @@
 ---
 description: Block specific cards, BIN ranges, or card categories before processing a payment or card payout
-icon: ban
 metaLinks:
   alternates:
     - fraud-blocklist.md

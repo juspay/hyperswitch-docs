@@ -1,6 +1,5 @@
 ---
 description: Configure advanced rules with various payment parameters
-icon: clipboard-list-check
 metaLinks:
   alternates:
     - ./

@@ -1,7 +1,6 @@
 ---
 description: >-
   Self-host Hyperswitch orchestration while using SaaS Hyperswitch Vault for PCI compliance
-icon: server
 ---
 
 # Self-Hosted Payment Orchestrator with SaaS Hyperswitch Vault

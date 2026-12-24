@@ -3,7 +3,6 @@ description: >-
   Augments payment processing capabilities with your preferred Subscription
   Solution provider
 hidden: true
-icon: repeat
 metaLinks:
   alternates:
     - subscriptions.md

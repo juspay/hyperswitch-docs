@@ -2,7 +2,6 @@
 description: >-
   Integrate fraud and risk management providers with Juspay Hyperswitch to
   assess transaction risk before payment authorization.
-icon: shield-halved
 ---
 
 # Fraud Providers

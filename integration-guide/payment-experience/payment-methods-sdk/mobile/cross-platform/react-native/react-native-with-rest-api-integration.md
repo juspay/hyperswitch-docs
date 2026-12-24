@@ -2,7 +2,6 @@
 description: >-
   Integrate the Hyperswitch Card Form SDK in your React Native app to collect
   and vault card details, then execute payments through the REST API.
-icon: puzzle-piece
 ---
 
 # React Native with REST API Integration

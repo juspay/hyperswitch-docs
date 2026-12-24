@@ -2,7 +2,6 @@
 description: >-
   Describes production grade infrastructure provisioning using Terraform on AWS
   cloud
-icon: aws
 ---
 
 # On AWS using Terraform

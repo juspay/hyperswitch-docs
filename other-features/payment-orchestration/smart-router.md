@@ -1,7 +1,6 @@
 ---
 description: Infinite control over managing your payments
 hidden: true
-icon: swap
 metaLinks:
   alternates:
     - smart-router.md
