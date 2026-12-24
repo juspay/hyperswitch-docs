@@ -40,7 +40,7 @@ Juspay Hyperswitch acts as a Connector Abstraction Layer. You integrate our chec
 
 SaaS platforms must ensure that one account's routing rules, API keys, and customer data never leak to another. Building this "tenancy logic" from scratch is risky and delays time-to-market.
 
-Juspay Hyperswitch provides a built-in [Organisation → Account → Profile](https://docs.hyperswitch.io/explore-hyperswitch/account-management/multiple-accounts-and-profiles) data model designed specifically for platforms.
+Juspay Hyperswitch provides a built-in [Organisation → Account → Profile](../../integration-guide/account-management/multiple-accounts-and-profiles/README.md) data model designed specifically for platforms.
 
 | Level        | Purpose                              | Benefit                                                                           |
 | ------------ | ------------------------------------ | --------------------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ Additional capabilities:
 
 * **Platform Setup**: Configure hierarchical organizations with programmatic merchant onboarding. See Platform Organization.
 * **Granular Control**: Isolate API keys and routing rules at the Account ID level.
-* **Team Access**: Map your control center users to specific levels of the hierarchy using our [User Management](https://docs.hyperswitch.io/explore-hyperswitch/account-management/manage-your-team) controls.
+* **Team Access**: Map your control center users to specific levels of the hierarchy using our [User Management](../../integration-guide/account-management/manage-your-team.md) controls.
 
 ***
 
@@ -65,7 +65,7 @@ Treat account onboarding as an API call, not a support ticket. Juspay Hyperswitc
 | Capability         | Description                                                                                  | API Reference                                                                                                                                          |
 | ------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Instant Onboarding | Create a new account entity and inject their processor API keys                              | [Connector Configuration API](https://api-reference.hyperswitch.io/v1/merchant-connector-account/merchant-connector--create#merchant-connector-create) |
-| Flexible Liability | Support MoR models (platform holds funds) and Connected Account models (account holds funds) | [Account Management](https://docs.hyperswitch.io/explore-hyperswitch/account-management/multiple-accounts-and-profiles)                                |
+| Flexible Liability | Support MoR models (platform holds funds) and Connected Account models (account holds funds) | [Account Management](../../integration-guide/account-management/multiple-accounts-and-profiles/README.md)                                |
 
 #### Example: Create an account
 
@@ -88,7 +88,7 @@ curl --request POST \
   }'
 ```
 
-> **Try it in sandbox:** Use `https://sandbox.hyperswitch.io` for testing. See our [Sandbox Guide](https://docs.hyperswitch.io/integration-guide/account-management/sandbox-environment) for details.
+> **Try it in sandbox:** Use `https://sandbox.hyperswitch.io` for testing. See our [Sandbox Guide](../../integration-guide/control-center/getting-started.md) for details.
 
 ***
 
@@ -100,8 +100,8 @@ Juspay Hyperswitch normalises complex flows into a standard state machine. Your 
 
 | Feature           | Description                                                            | Reference                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Compliance Ready  | Automatically handles 3D Secure (3DS) challenges across all processors | [3D Secure (3DS)](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/payment-features/3d-secure-3ds) |
-| Unified Lifecycle | Perform Auth, Capture, and Void operations using a single API syntax   | [Connector Payment Flows](https://docs.hyperswitch.io/learn-more/hyperswitch-architecture/connector-payment-flows)  |
+| Compliance Ready  | Automatically handles 3D Secure (3DS) challenges across all processors | [3D Secure (3DS)](../../integration-guide/workflows/3ds-decision-manager/README.md) |
+| Unified Lifecycle | Perform Auth, Capture, and Void operations using a single API syntax   | [Connector Payment Flows](../../about-hyperswitch/hyperswitch-architecture/connector-payment-flows.md)  |
 
 ***
 
@@ -109,7 +109,7 @@ Juspay Hyperswitch normalises complex flows into a standard state machine. Your 
 
 If an account stores card data in a PSP-specific vault (e.g., a processor-specific Customer ID), they are vendor-locked. Switching providers means losing all saved customer cards, which destroys recurring revenue.
 
-Use the [Payment Vault](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards) to provide accounts with processor-independent token storage.
+Use the [Payment Vault](../../other-features/tokenization-and-saved-cards/README.md) to provide accounts with processor-independent token storage.
 
 | Benefit          | Description                                                                                               |
 | ---------------- | --------------------------------------------------------------------------------------------------------- |
@@ -117,7 +117,7 @@ Use the [Payment Vault](https://docs.hyperswitch.io/explore-hyperswitch/payment-
 | Interoperability | A card saved during a transaction on one processor can be seamlessly charged via another processor later. |
 | Security         | Offload PCI-DSS compliance by using certified secure storage.                                             |
 
-**Reference**: [Network Tokenisation](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/network-tokenisation)
+**Reference**: [Network Tokenisation](../../other-features/network-tokenisation.md)
 
 ***
 
@@ -129,8 +129,8 @@ Juspay Hyperswitch translates the chaos of vendor responses into a clean, standa
 
 | Capability             | Description                                                                                  | Reference                                                                                                               |
 | ---------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Unified Errors         | Maps thousands of PSP error codes into a Standardised Error Reference (e.g., `card_expired`) | [Error Codes](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/web/error-codes)               |
-| Single Source of Truth | View transaction logs, refunds, and disputes across all accounts and processors in one view  | [Analytics and Operations](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations) |
+| Unified Errors         | Maps thousands of PSP error codes into a Standardised Error Reference (e.g., `card_expired`) | [Error Codes](../../integration-guide/payment-experience/pay-then-vault/web/error-codes.md)               |
+| Single Source of Truth | View transaction logs, refunds, and disputes across all accounts and processors in one view  | [Analytics and Operations](../../integration-guide/account-management/analytics-and-operations/README.md) |
 
 ***
 
@@ -142,8 +142,8 @@ Juspay Hyperswitch standardises the chaotic "Day 2" operations into a clean, uni
 
 | Feature              | Description                                                                                                         | Reference                                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Universal Webhooks   | Ingests disparate events and transforms them into a Standardised Webhook Schema                                     | [Webhooks](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/webhooks) |
-| Dispute Management   | Normalises the Disputes Lifecycle so you can surface evidence submission flows in your SaaS control center          | [Disputes](https://docs.hyperswitch.io/explore-hyperswitch/account-management/disputes)               |
+| Universal Webhooks   | Ingests disparate events and transforms them into a Standardised Webhook Schema                                     | [Webhooks](../../integration-guide/webhooks.md) |
+| Dispute Management   | Normalises the Disputes Lifecycle so you can surface evidence submission flows in your SaaS control center          | [Disputes](../../integration-guide/account-management/disputes.md)               |
 | Stateless Operations | Trigger refunds or voids using Relay APIs, even if the original payment wasn't processed through Juspay Hyperswitch | [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay#relay-create)                        |
 
 ***
@@ -156,7 +156,7 @@ Juspay Hyperswitch treats payments as "Critical Infrastructure" and provides dee
 
 | Feature          | Description                                                                                                              | Reference                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Connector Health | Continuously monitors success rates and latency of every connected processor; automatic failover to healthy alternatives | [Smart Router](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing) |
+| Connector Health | Continuously monitors success rates and latency of every connected processor; automatic failover to healthy alternatives | [Smart Router](../../integration-guide/workflows/intelligent-routing/README.md) |
 | Open Telemetry   | Emits standard OTel Traces for every request; pipe into Datadog, Prometheus, or Grafana                                  | [Monitoring](https://github.com/juspay/hyperswitch/blob/main/docs/architecture.md#monitoring) |
 | System Status    | Check current service status and incidents on Juspay Hyperswitch Cloud                                                   | [Hyperswitch Status](https://status.hyperswitch.io/)                                          |
 
@@ -166,9 +166,9 @@ Juspay Hyperswitch treats payments as "Critical Infrastructure" and provides dee
 
 Ready to get started? Here are the next steps:
 
-* [Set up multiple accounts and profiles](https://docs.hyperswitch.io/explore-hyperswitch/account-management/multiple-accounts-and-profiles) — Configure your platform hierarchy
-* [Configure intelligent routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing) — Set up smart routing rules for your accounts
-* [Configure smart retries](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/smart-retries) — Improve authorisation rates automatically
-* [Implement webhooks](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/webhooks) — Listen for payment events across all processors
+* [Set up multiple accounts and profiles](../../integration-guide/account-management/multiple-accounts-and-profiles/README.md) — Configure your platform hierarchy
+* [Configure intelligent routing](../../integration-guide/workflows/intelligent-routing/README.md) — Set up smart routing rules for your accounts
+* [Configure smart retries](../../integration-guide/workflows/smart-retries/README.md) — Improve authorisation rates automatically
+* [Implement webhooks](../../integration-guide/webhooks.md) — Listen for payment events across all processors
 * [View supported connectors](https://hyperswitch.io/integrations) — See the full list of integrated payment providers
-* [Try it in sandbox](https://docs.hyperswitch.io/integration-guide/account-management/sandbox-environment) — Test your integration without touching production
+* [Try it in sandbox](../../integration-guide/control-center/getting-started.md) — Test your integration without touching production

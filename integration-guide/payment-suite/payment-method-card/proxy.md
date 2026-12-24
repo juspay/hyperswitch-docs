@@ -162,7 +162,7 @@ The merchant server calls the "List Payment Methods" API using the `session_id`.
 
 #### Execute Proxy Payment (Server-Side)
 
-The merchant server initiates the payment by sending a request to the [Hyperswitch vault proxy](https://docs.hyperswitch.io/~/revisions/01bZ2maqjwpnmrttix7i/explore-hyperswitch/payments-modules/vault/hyperswitch-vault-pass-through-proxy-payments) endpoint using the `payment_method_id`. The proxy securely replaces the token with the actual card data from the Vault and forwards the request to the Payment Service Provider (PSP), returning the final payment response to the merchant.
+The merchant server initiates the payment by sending a request to the [Hyperswitch vault proxy](https://api-reference.hyperswitch.io/v2/proxy/proxy-v1) endpoint using the `payment_method_id`. The proxy securely replaces the token with the actual card data from the Vault and forwards the request to the Payment Service Provider (PSP), returning the final payment response to the merchant.
 
 #### New User Payments Flow
 
