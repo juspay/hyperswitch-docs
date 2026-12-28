@@ -36,7 +36,7 @@ Prism was extracted from Juspay Hyperswitch and is an actively used component in
 
 ### How does Prism handle PCI compliance?
 
-Prism is PCI-Compliant by design. It operates as a stateless library with no data storage and no logging—meaning no PCI data is ever persisted.
+Prism operates as a stateless library with no data storage and no logging, so no PCI data is ever persisted by the library. Your own PCI scope depends on whether raw card data passes through your systems.
 
 Prism provides you with the flexibility to:
 - Outsource your PCI compliance to third-party vaults/payment processors of your choice
@@ -46,7 +46,7 @@ Learn more from the [PCI compliance section](./architecture/compliance/complianc
 
 ### How is sensitive data protected when using Prism?
 
-No data is logged to any server. The library is credential-free and can be embedded into your app without any risks or compliance involved.
+No data is logged or stored by the library. Processor credentials are passed in with each request and are not stored or logged. Your PCI scope depends on the mode you choose: if you use processor tokenization, raw card data never reaches your systems; if you pass raw card data through Prism, you need to manage PCI compliance yourself.
 
 Just like an optical prism, it takes an input (beam of light), transforms (refracts), and sends it to the target payment processor endpoint of your choice.
 
@@ -66,7 +66,7 @@ It was extracted from Juspay Hyperswitch and is an actively used component in pr
 
 ### How many payment processors and methods does Prism support?
 
-Prism supports supports multiple connectors and numerous payment methods (beyond cards). An elaborate list is available in the [Supported Connectors List](https://github.com/juspay/hyperswitch-prism/blob/main/docs-generated/all_connector.md).
+Prism supports multiple connectors and numerous payment methods (beyond cards). An elaborate list is available in the [Supported Connectors List](https://github.com/juspay/hyperswitch-prism/blob/main/docs-generated/all_connector.md).
 
 A quick summary of the payment methods as below.
 - **Cards**: Visa, Mastercard, Amex, etc.

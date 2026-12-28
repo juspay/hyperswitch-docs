@@ -9,7 +9,6 @@ description: Answers about reconciliation files, matching, exceptions, reporting
 * File Ingestion & Formats
 * Matching & Reconciliation Logic
 * Exceptions & Mismatches
-* Reporting & Visibility
 * Configuration & Control
 * Data Integrity & Security
 * Operational
@@ -57,7 +56,7 @@ Duplicate rows — based on your configured unique field — are automatically d
 
 #### Can we ingest files via SFTP/API/manual upload?
 
-Yes, three methods are supported:
+Yes, four methods are supported:
 
 1. Automated PSP webhook ingestion
 2. Secure managed file-drop ingestion (SFTP-style)
