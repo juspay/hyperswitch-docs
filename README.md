@@ -221,8 +221,6 @@ Here's how [Hyperswitch handles horizontal scaling under high throughput](https:
 [Reliability →](about-hyperswitch/hyperswitch-architecture/README.md)\
 Achieve consistent uptime and resiliency through modular design and built-in fault tolerance.
 
-Here's how [Hyperswitch handles idempotency and message ordering](https://deepwiki.com/search/what-guarantees-does-the-syste_1bc51ad9-d897-4d9a-bce6-7d0a19cf00c4#1).
-
 </details>
 
 ### Go Live with Hyperswitch
