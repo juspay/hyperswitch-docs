@@ -27,7 +27,7 @@ This page consists of steps for how **Apple Pay** can be enabled in Hyperswitch 
 * Click on **Proceed** after making the necessary changes to your API Keys (if required).
 * Select **Apple Pay** under the Wallet section to enable it.
 * Prepare Apple Pay certificates for CyberSource by following the steps mentioned [here](apple-pay.md#steps-to-prepare-apple-pay-certificates-for-cybersource-integration).
-* To configure these steps in the Hyperswitch dashboard, please follow the steps mentioned [here](https://docs.hyperswitch.io/integrations/~/revisions/ZvEM9fIqChWsb1sRGPnD/wallets/apple-pay).
+* To configure these steps in the Hyperswitch dashboard, please follow the steps mentioned [here](../../../wallets/apple-pay/README.md).
 * Click on **Enable** and then **Proceed**, review your configuration and changes, and click **Done**.
 
 #### Points to Remember for Apple Pay Payments via CyberSource

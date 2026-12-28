@@ -32,7 +32,7 @@ Simulate a successful test card payment with the following credentials
 
 | Connector       | Card Number      | MM/YY | CVV | Reference - More Test Credentials                                                                           |
 | --------------- | ---------------- | ----- | --- | ----------------------------------------------------------------------------------------------------------- |
-| Adyen           | 4000020000000000 | 03/30 | 737 | [Click here](https://docs.adyen.com/development-resources/testing/test-card-numbers)                        |
+| Adyen           | 4000020000000000 | 03/30 | 737 | [Click here](https://docs.adyen.com/development-resources/test-cards-and-credentials/test-card-numbers)                        |
 | Bluesnap        | 6011000180331112 | 02/26 | 123 | [Click here](https://developers.bluesnap.com/reference/test-credit-cards)                                   |
 | Authorize.net   | 4242424242424242 | 12/25 | 100 | [Click here](https://developer.authorize.net/hello_world/testing_guide.html)                                |
 | Braintree       | 4111111111111111 | 12/25 | 100 | [Click here](https://developer.paypal.com/braintree/docs/reference/general/testing/php#credit-card-numbers) |
@@ -96,7 +96,7 @@ Phone number: +4408082580300
 OTP: 123456 (Random 6-digit different from 999999)
 ```
 
-For testing more scenarios, please refer [Klarna - Sample customer data](https://docs.klarna.com/resources/test-environment/sample-customer-data/)
+For testing more scenarios, please refer [Klarna - Sample customer data](https://docs.klarna.com/acquirer/klarna/resources/developer-tools/sample-data/sample-customer-data/)
 
 #### Google Pay - Test credentials
 

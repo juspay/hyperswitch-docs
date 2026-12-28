@@ -26,4 +26,4 @@ Volt is a payment platform that builds a global infrastructure and creates a sin
 4. On your dashboard, visit **Configuration** > **Customers** and click on the merchant's name. Scroll down to the **Credentials** section to get the **Username** and an option to regenerate the **Password**.
 5. Select all the payment methods you wish to use Volt for. Ensure that this is the same as the ones configured on your Volt dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Volt on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Volt on Hyperswitch control center.

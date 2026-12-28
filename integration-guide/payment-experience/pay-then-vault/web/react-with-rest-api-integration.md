@@ -41,7 +41,7 @@ import { hyperElements } from "@juspay-tech/react-hyper-js";
 
 #### 2.3 Load `hyper-js`
 
-Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```js
 const hyperPromise = loadHyper("YOUR_PUBLISHABLE_KEY",{
@@ -73,7 +73,7 @@ useEffect(() => {
 
 #### 2.5 Initialise `HyperElements`
 
-Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization) to the `HyperElements` component.
+Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](../../payment/web/customization.md) to the `HyperElements` component.
 
 ```js
 <div className="App">

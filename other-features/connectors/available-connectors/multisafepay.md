@@ -30,4 +30,4 @@ MultiSafepay is a Dutch fintech company that provides a range of payment solutio
 3. MultiSafepay **API Key** can be found in your MultiSafepay dashboard under **Integrations** > **Site**.
 4. Select all the payment methods you wish to use MultiSafepay for. Ensure that this is the same as the ones configured on your MultiSafepay dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate MultiSafepay on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate MultiSafepay on Hyperswitch control center.

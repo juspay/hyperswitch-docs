@@ -27,4 +27,4 @@ Braintree is a payment processor that allows online businesses to accept payment
 3. The Braintree Merchant ID, Public Key, and Private Key are available in your Braintree dashboard under: **Home page > Settings > API**.
 4. To set webhooks, navigate to **Home page > Settings > API > Webhooks** and create a new webhook.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Braintree on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Braintree on Hyperswitch control center.
