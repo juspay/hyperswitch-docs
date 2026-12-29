@@ -16,7 +16,7 @@ Processors continue to handle authorization, clearing, and settlement. The orche
 
 If you're new to Hyperswitch, start here:
 
-* [What is Hyperswitch?](https://docs.hyperswitch.io/about-hyperswitch/readme-2)
+* [What is Hyperswitch?](../about-hyperswitch/readme-2.md)
 * [Architecture Overview](https://hyperswitch.io/blog/building-hyperswitch-the-world-s-first-open-source-payments-platform)
 
 ### Does orchestration replace my payment processor?
@@ -39,7 +39,7 @@ Orchestration:
 
 For implementation details, see:
 
-* [Connector Integration](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+* [Connector Integration](../other-features/connectors/README.md)
 * [Payments API Reference](https://api-reference.hyperswitch.io/introduction?_gl=1*1bcxxw7*_gcl_au*MTI0MjY2OTQyLjE3NjU5ODIzNTE.*_ga*MTY2MzIzNjM1OC4xNzI3NjA1NDEy*_ga_1X38KQVJ1S*czE3NzI0MjY1OTUkbzIzMiRnMSR0MTc3MjQyNzYwNSRqMjIkbDAkaDA.*_fplc*ZCUyRjdYWkhSbjAyaTRFM0I4TWRLalZzN00lMkJ6bjhyb2V0UTgyY2hNMEN5dUVLMkFmdUNEeWQlMkZjYUh6YnlKdGxnS1BLTFJzUHRFM0xoRyUyRnd0VHJjT2QxTGxOMXRib1FDJTJGU2QzQTRDdVRYb2hEaXk2dkpFQVQlMkJUYmlQQ0xaMnpRJTNEJTNE)
 
 ### Why would I need orchestration if I already use a PSP?
@@ -56,7 +56,7 @@ Common triggers include:
 
 For routing and configuration examples:
 
-* [Routing Documentation](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing)
+* [Routing Documentation](../integration-guide/workflows/intelligent-routing/README.md)
 
 ### How does orchestration improve authorization rates?
 
@@ -69,7 +69,7 @@ Approval improvements typically come from:
 
 For technical details:
 
-* [Routing Rules Configuration](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing/rule-based-routing)
+* [Routing Rules Configuration](../integration-guide/workflows/intelligent-routing/rule-based-routing.md)
 
 ### How does orchestration reduce processing costs?
 
@@ -82,7 +82,7 @@ Cost optimization may involve:
 
 To configure cost-based routing:
 
-* [Connector Matrix](https://juspay.io/integrations)
+* [Least Cost Routing](../integration-guide/workflows/intelligent-routing/least-cost-routing.md)
 
 ### How complex is it to implement?
 
@@ -95,8 +95,8 @@ Implementation typically involves:
 
 Start here:
 
-* [Your First Payment Guide](https://docs.hyperswitch.io/#your-first-payment)
-* [Unified Local Setup Using Docker](https://docs.hyperswitch.io/hyperswitch-open-source/readme-1/unified-local-setup-using-docker)
+* [Accept Payments Quickstart](../other-features/payment-orchestration/quickstart/README.md)
+* [Unified Local Setup Using Docker](https://docs.hyperswitch.io/self-hosting/want-to-explore/readme-1/unified-local-setup-using-docker)
 
 For API details:
 
@@ -126,7 +126,7 @@ Best practices include:
 
 See:
 
-* [Deployment Guide](https://docs.hyperswitch.io/hyperswitch-open-source/readme-1)
+* [Deployment Guide](https://docs.hyperswitch.io/self-hosting/guides-for-self-hosting/deployment-overview)
 
 ### How does orchestration affect PCI compliance?
 
@@ -141,7 +141,7 @@ Considerations include:
 
 For more details:
 
-* [Security and Compliance Overview](https://docs.hyperswitch.io/explore-hyperswitch/security-and-compliance)
+* [Security and Compliance Overview](../other-features/security-and-compliance/README.md)
 
 ### How does orchestration handle multiple payment methods?
 
@@ -158,7 +158,7 @@ Supported methods may include:
 See:
 
 * [Supported Payment Methods](https://juspay.io/integrations)
-* [Connector Documentation](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+* [Connector Documentation](../other-features/connectors/README.md)
 
 ### How does reporting and reconciliation work?
 
@@ -166,9 +166,9 @@ Hyperswitch centralizes transaction metadata and routing decisions, enabling uni
 
 For logging and monitoring:
 
-* Observability Documentation
-* Log Export and Storage
+* [Monitoring and Alerts](https://docs.hyperswitch.io/self-hosting/guides-for-self-hosting/monitoring-and-alerts)
+* [Monitoring (On-Prem Setup)](https://docs.hyperswitch.io/self-hosting/guides-for-self-hosting/going-live/for-on-prem-setup/monitoring)
 
 This simplifies:
 
-* [Cross-PSP reconciliation](https://docs.hyperswitch.io/explore-hyperswitch/payments-modules/reconciliation-product)
+* [Cross-PSP reconciliation](../other-features/payments-modules/reconciliation-product/README.md)
