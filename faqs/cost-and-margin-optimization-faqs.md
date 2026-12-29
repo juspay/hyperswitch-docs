@@ -51,7 +51,7 @@ Cost reduction is a data analysis problem first and a routing problem second.
 
 <summary>Can routing actually lower interchange or markup?</summary>
 
-Routing cannot change interchange rates directly, as interchange is determined by:
+Processor routing cannot change interchange rates directly, as interchange is determined by:
 
 * Card type
 * Merchant category
@@ -63,6 +63,7 @@ However, routing can influence:
 * Cross-border assessment fees
 * FX spread
 * Authorization performance
+* Network fees on co-badged debit cards, by choosing the lowest-cost eligible debit network (Least Cost Routing)
 
 Processors may offer:
 
