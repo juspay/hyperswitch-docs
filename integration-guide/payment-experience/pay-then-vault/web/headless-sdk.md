@@ -3,7 +3,6 @@ description: >-
   Juspay Hyperswitch is designed to facilitate the integration and management of
   payment-related functionalities in a decoupled or headless architecture with
   flexibility to customize your checkout UI.
-icon: table-cells
 ---
 
 # Headless SDK (Web)
@@ -12,7 +11,7 @@ Customize the payment experience using Headless functions
 
 **1. Initialize the Hyperswitch SDK**
 
-Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 <pre class="language-javascript"><code class="lang-javascript"><strong>// Source Hyperloader on your HTML file using the &#x3C;script /> tag
 </strong>hyper = Hyper.init("YOUR_PUBLISHABLE_KEY",{
@@ -163,7 +162,7 @@ function handleSubmit() {
 
 **5. Add CVC Collection (Non PCI Approach)**
 
-The `CardCVCElement` renders a secure iframe to collect the customer's CVC without exposing sensitive data to your application. You can follow the [React Integration](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/web/react-with-rest-api-integration).
+The `CardCVCElement` renders a secure iframe to collect the customer's CVC without exposing sensitive data to your application. You can follow the [React Integration](react-with-rest-api-integration.md).
 
 ```javascript
 import React, { useState, useEffect } from "react";

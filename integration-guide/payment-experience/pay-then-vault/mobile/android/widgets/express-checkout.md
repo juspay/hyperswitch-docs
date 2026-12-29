@@ -2,7 +2,6 @@
 description: >-
   Learn how to integrate the Express Checkout widget for one-click payments
   using saved payment methods with Juspay Hyperswitch SDK.
-icon: cart-circle-check
 ---
 
 # Express Checkout

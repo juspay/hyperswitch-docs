@@ -2,7 +2,6 @@
 description: >-
   Server to Server tokenization with Hyperswitch Vault Service for PCI compliant
   merchants
-icon: server
 metaLinks:
   alternates:
     - server-to-server-vault-tokenization.md

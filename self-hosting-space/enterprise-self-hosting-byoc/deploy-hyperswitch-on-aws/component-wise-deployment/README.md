@@ -1,6 +1,5 @@
 ---
 description: Deploy each Hyperswitch component individually
-icon: list-ol
 metaLinks:
   alternates:
     - ./

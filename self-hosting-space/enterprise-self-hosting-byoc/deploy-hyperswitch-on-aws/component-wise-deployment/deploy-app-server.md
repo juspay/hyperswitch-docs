@@ -1,6 +1,5 @@
 ---
 description: Deploy the Juspay Hyperswitch server on the cloud
-icon: server
 metaLinks:
   alternates:
     - deploy-app-server.md

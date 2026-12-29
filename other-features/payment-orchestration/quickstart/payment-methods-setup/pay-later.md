@@ -1,6 +1,5 @@
 ---
 description: Accept pay later options through Juspay Hyperswitch
-icon: calendar-day
 metaLinks:
   alternates:
     - pay-later.md

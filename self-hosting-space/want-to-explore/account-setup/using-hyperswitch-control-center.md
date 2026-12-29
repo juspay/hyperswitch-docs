@@ -2,7 +2,6 @@
 description: >-
   Create your Hyperswitch account and add a payment provider via the control
   center
-icon: building-columns
 metaLinks:
   alternates:
     - using-hyperswitch-control-center.md

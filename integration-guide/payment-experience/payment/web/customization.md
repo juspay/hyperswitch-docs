@@ -1,6 +1,5 @@
 ---
 description: Customize your Web unified checkout for Juspay Hyperswitch
-icon: bars-progress
 metaLinks:
   alternates:
     - customization.md
@@ -512,7 +511,7 @@ The `paymentMethodOrder` property allows you to specify the order in which payme
 ```javascript
 var paymentElementOptions = {
   ...,
-  paymentMethodOrder: ["card", "ideal", "sepaDebit", "sofort"],
+  paymentMethodOrder: ["card", "ideal", "sepa_debit", "sofort"],
 };
 
 <PaymentElement id="payment-element" options={paymentElementOptions} />;

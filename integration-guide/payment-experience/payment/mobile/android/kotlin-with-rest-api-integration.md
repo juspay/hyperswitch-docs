@@ -1,6 +1,5 @@
 ---
 description: Integrate hyper SDK to your Kotlin App using hyperswitch-node
-icon: k
 metaLinks:
   alternates:
     - kotlin-with-rest-api-integration.md

@@ -2,7 +2,6 @@
 description: >-
   Store and retrieve sensitive payment credentials through vault providers
   integrated with Juspay Hyperswitch.
-icon: vault
 ---
 
 # Vault Providers

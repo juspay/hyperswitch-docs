@@ -1,6 +1,5 @@
 ---
 description: 'Visual customization: Colors, shapes, specific UI components'
-icon: bars-progress
 metaLinks:
   alternates:
     - customization.md

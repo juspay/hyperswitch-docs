@@ -1,7 +1,6 @@
 ---
 description: >-
   Understand the Organization, Merchant Account, and Business Profile hierarchy.
-icon: people-roof
 metaLinks:
   alternates:
     - hyperswitch-account-structure.md

@@ -1,6 +1,5 @@
 ---
 description: Integrate card vaulting with your web application
-icon: globe-pointer
 ---
 
 # Web

@@ -1,6 +1,5 @@
 ---
 description: Use Rules to reduce cardholder friction on transactions
-icon: screwdriver-wrench
 metaLinks:
   alternates:
     - get-started-with-3ds-decision-manager.md

@@ -2,7 +2,6 @@
 description: >-
   Security and compliance guidelines for Juspay Hyperswitch production
   deployments including encryption, access control, and PCI DSS requirements
-icon: shield-check
 metaLinks:
   alternates:
     - security-and-compliance.md

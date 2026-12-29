@@ -29,8 +29,8 @@ Set up a trusted domain, such as `localhost:5500`, by updating the business prof
 ```
 curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE_ID}}' \
     --header 'Content-Type: application/json' \
-    --header 'api-key: {{ADMIN_API_KEY}}' \
-    '{
+    --header 'api-key: {{API_KEY}}' \
+    --data '{
         "payment_link_config": {
             "allowed_domains": [
                 "localhost:5500"
@@ -41,17 +41,18 @@ curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE
 
 **2. Create payment links**
 
-Use the following API request to create payment links, which will return both the open and secure links.
+Use the configured profile to create both the open and secure links. Include `return_url` in the same request as `"payment_link": true` and leave `confirm` unset or `false`.
 
 ```
 curl --location '{{BASE_URL}}/payments' \
     --header 'Content-Type: application/json' \
     --header 'api-key: {{API_KEY}}' \
-    '{
+    --data '{
         "amount": 100,
         "currency": "USD",
         "payment_link": true,
-        "profile_id": "pro_YXlbYtgiANENrZgxdL8Q"
+        "return_url": "https://example.com/done",
+        "profile_id": "{{PROFILE_ID}}"
     }'
 ```
 

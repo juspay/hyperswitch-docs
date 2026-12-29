@@ -3,22 +3,58 @@ version: 1
 site:
   title: Hyperswitch Documentation
   structure:
-    - type: space
-      key: space-docs
-      title: Documentation
+    - type: section
+      key: section-docs
+      title: Payments
       path: docs
       default: true
-      content:
-        directory: ./
-    - type: space
-      key: space-integrations
+      icon: credit-card
+      children:
+        - type: space
+          key: space-docs
+          title: Payments
+          path: docs
+          default: true
+          content:
+            directory: ./
+    - type: section
+      key: section-integrations
       title: Integrations
       path: integrations
-      content:
-        directory: ./integration-space
-    - type: space
-      key: space-self-hosting
+      icon: plug
+      children:
+        - type: space
+          key: space-integrations
+          title: Integrations
+          path: integrations
+          default: true
+          content:
+            directory: ./integration-space
+    - type: section
+      key: section-self-hosting
       title: Self-Hosting
       path: self-hosting
-      content:
-        directory: ./self-hosting-space
+      icon: server
+      children:
+        - type: space
+          key: space-self-hosting
+          title: Self-Hosting
+          path: self-hosting
+          default: true
+          content:
+            directory: ./self-hosting-space
+    - type: section-group
+      key: section-group-resources
+      title: Resources
+      icon: circle-info
+      children:
+        - type: external-link
+          key: link-api-reference
+          title: API Reference
+          icon: code
+          url: https://api-reference.hyperswitch.io
+        - type: external-link
+          key: link-github
+          title: GitHub
+          icon: github
+          url: https://github.com/juspay/hyperswitch

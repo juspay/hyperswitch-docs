@@ -1,6 +1,5 @@
 ---
 description: Activate fraud risk management solutions in Juspay Hyperswitch
-icon: shield-plus
 metaLinks:
   alternates:
     - activating-frm-in-hyperswitch.md

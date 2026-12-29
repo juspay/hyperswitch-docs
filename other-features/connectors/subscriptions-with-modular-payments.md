@@ -3,7 +3,6 @@ description: >-
   Learn how to augment subscription billing providers (Chargebee, Recurly,
   Stripe Billing) with Hyperswitch payments orchestration — decoupling payments
   for full control over card vaulting, routing, ret
-icon: repeat
 metaLinks:
   alternates:
     - subscriptions-with-modular-payments.md

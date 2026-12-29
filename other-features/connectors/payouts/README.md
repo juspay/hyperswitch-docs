@@ -3,7 +3,6 @@ description: >-
   Distribute funds programmatically to bank accounts, cards, and wallets via
   Hyperswitch's unified payout infrastructure — with smart routing, bulk
   operations, and independent tokenization.
-icon: file-invoice-dollar
 metaLinks:
   alternates:
     - ./
@@ -16,8 +15,8 @@ metaLinks:
 The Juspay Hyperswitch Payouts infrastructure allows you to programmatically distribute funds to third parties, including affiliates, contractors, and merchants, across a variety of payment methods. By integrating with global processors, Hyperswitch helps you manage the entire payout lifecycle from a single point of control.
 
 * **Automate at scale:** Orchestrate high-volume bulk payouts or schedule recurring distributions.
-* **Optimize reliability:** Use [smart retries](https://docs.hyperswitch.io/explore-hyperswitch/connectors/payouts/smart-retries-in-payout) and routing to minimize failed transfers.
-* **Maintain compliance:** Reduce your PCI burden with secure, [processor-agnostic tokenization](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/network-tokenisation).
+* **Optimize reliability:** Use [smart retries](smart-retries-in-payout.md) and routing to minimize failed transfers.
+* **Maintain compliance:** Reduce your PCI burden with secure, [processor-agnostic tokenization](../../network-tokenisation.md).
 * **Unified visibility:** Track every payout across different regions and connectors in one dashboard.
 
 <figure><img src="../../../.gitbook/assets/payouts.png" alt=""><figcaption></figcaption></figure>
@@ -30,7 +29,7 @@ Move funds to bank accounts, cards, or digital wallets through your preferred co
 
 #### Intelligence and routing
 
-Maximize payout success with [Smart Retries](https://docs.hyperswitch.io/explore-hyperswitch/connectors/payouts/smart-retries-in-payout). If a payout fails due to a temporary connector error, Hyperswitch automatically retries the transaction through the most viable path, ensuring your partners get paid on time without manual intervention.
+Maximize payout success with [Smart Retries](smart-retries-in-payout.md). If a payout fails due to a temporary connector error, Hyperswitch automatically retries the transaction through the most viable path, ensuring your partners get paid on time without manual intervention.
 
 #### Flexible data handling
 

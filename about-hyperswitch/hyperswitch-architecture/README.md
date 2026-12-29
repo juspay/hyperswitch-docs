@@ -1,6 +1,5 @@
 ---
 description: A 30,000 feet view of Hyperswitch's architecture
-icon: folder-tree
 metaLinks:
   alternates:
     - ./

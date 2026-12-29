@@ -3,7 +3,6 @@ description: >-
   Configure Stripe Split Settlement in Hyperswitch to distribute payments
   between your platform and connected accounts using direct or destination
   charges.
-icon: stripe
 metaLinks:
   alternates:
     - >-
@@ -118,7 +117,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
 
 <details>
 
-<summary>Response of CIT Call</summary>
+<summary>Request for CIT Call</summary>
 
 ```bash
 {
@@ -138,7 +137,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
         }
     },
     "authentication_type": "no_three_ds",
-    "return_url": "",
+    "return_url": "https://example.com",
     "name": "John Doe",
     "phone": "999999999",
     "phone_country_code": "+65",
@@ -149,7 +148,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "09",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "123"
         }

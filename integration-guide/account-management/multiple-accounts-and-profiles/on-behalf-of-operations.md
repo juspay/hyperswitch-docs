@@ -1,6 +1,5 @@
 ---
 description: How the Platform Merchant initiates operations on behalf of a Connected Merchant using the Platform API Key.
-icon: user-shield
 ---
 
 # On-Behalf-of Operations

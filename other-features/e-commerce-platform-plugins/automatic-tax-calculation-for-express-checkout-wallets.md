@@ -2,7 +2,6 @@
 description: >-
   Setup Taxjar on Hyperswitch to automatically calculate tax in case of Express
   checkout wallets
-icon: filter-circle-dollar
 metaLinks:
   alternates:
     - automatic-tax-calculation-for-express-checkout-wallets.md

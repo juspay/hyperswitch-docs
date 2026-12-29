@@ -2,7 +2,6 @@
 description: >-
   Configure over-the-air updates for Hyperswitch SDK on Android using
   HyperOTAReact for seamless app updates without store releases.
-icon: android
 ---
 
 # Android

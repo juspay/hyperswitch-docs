@@ -29,7 +29,7 @@ Bitpay provides a cryptocurrency checkout route with automatic capture. Payment 
 |---|---|---|---|---|---|---|
 | crypto | Crypto | not supported | supported | automatic | 30 | 8 |
 
-The feature matrix declares refunds, but the refund execute request returns `NotImplemented`. Do not rely on refunds until [the declaration gap is resolved](https://github.com/juspay/hyperswitch/issues/14296).
+The feature matrix declares refunds, but the refund execute request returns `NotImplemented`. Do not rely on refunds until the declaration gap is resolved.
 
 ### Authentication
 

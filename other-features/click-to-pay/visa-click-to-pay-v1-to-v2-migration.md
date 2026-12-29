@@ -3,7 +3,6 @@ description: >-
   Visa Click to Pay is evolving to provide a better checkout experience with
   enhanced security features and improved performance. This guide will help you
   migrate from V1 to V2 in less than 30 minutes.
-icon: cc-visa
 metaLinks:
   alternates:
     - visa-click-to-pay-v1-to-v2-migration.md
@@ -468,8 +467,7 @@ visaCheckout.trackEvent({
 For additional support:
 
 * Contact Visa support team at support@visa.com
-* Visit our developer portal at https://developer.visa.com
-* Join our developer community at https://community.visa.com
+* Visit the [Visa Developer portal](https://developer.visa.com)
 
 ### Documentation
 

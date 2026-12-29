@@ -2,7 +2,6 @@
 description: >-
   Secure tokenization using Hyperswitch's PCI compliant Vault SDK for React
   applications with REST API integration.
-icon: rocket-vertical
 metaLinks:
   alternates:
     - vault-sdk-react-with-rest-api-integration.md
@@ -49,7 +48,7 @@ const app = express();
 app.post(`/create-payment-methods-session`, async (req, res) => {
   try {
     const response = await fetch(
-      `https://sandbox.hyperswitch.io/v1/payment-methods-session`,
+      `https://sandbox.hyperswitch.io/v1/payment-method-sessions`,
       {
         method: "POST",
         headers: {

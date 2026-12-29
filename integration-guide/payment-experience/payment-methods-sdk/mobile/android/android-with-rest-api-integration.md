@@ -2,7 +2,6 @@
 description: >-
   Integrate the Hyperswitch Card Form SDK in your Android app to collect and
   vault card details, then execute payments through the REST API.
-icon: k
 ---
 
 # Android with REST API Integration
@@ -20,7 +19,7 @@ This guide covers two flows:
 The Android SDK tokenizes cards; it does not confirm payments. After tokenization, execute the payment from your server, as described in [Use the token to pay](android-with-rest-api-integration.md#use-the-token-to-pay).
 {% endhint %}
 
-A reference implementation is available in the [`juspay/hyperswitch-sdk-android`](https://github.com/juspay/hyperswitch-sdk-android) repository: [`PaymentMethodsActivity.kt`](https://github.com/juspay/hyperswitch-sdk-android/blob/main/demo-app/src/main/kotlin/io/hyperswitch/demoapp/PaymentMethodsActivity.kt) in the demo app, which talks to the `/create-payment-method-session` endpoint of [`mockServer.js`](https://github.com/juspay/hyperswitch-client-core/blob/main/mockServer.js), a minimal Express server.
+A reference implementation is available in the [`juspay/hyperswitch-sdk-android`](https://github.com/juspay/hyperswitch-sdk-android) repository: [`CardFormActivity.kt`](https://github.com/juspay/hyperswitch-sdk-android/blob/main/demo-app/src/main/kotlin/io/hyperswitch/demoapp/flows/paymentmethods/CardFormActivity.kt) in the demo app, which talks to the `/create-payment-method-session` endpoint of [`mockServer.js`](https://github.com/juspay/hyperswitch-client-core/blob/main/mockServer.js), a minimal Express server.
 
 #### Integration flow
 
@@ -293,6 +292,8 @@ A field declared in XML shows nothing until it is bound. A form takes one field 
 
 Tokenization does not move money. Confirm the payment from your server with `POST {BASE}/payments/{payment_id}/confirm`, authenticated with your secret API key, using the saved card's `payment_token` from the saved-card list (section 1). Only the required fields are shown below; see the [API reference](https://api-reference.hyperswitch.io) for optional fields such as `return_url` and `browser_info`.
 
+These examples use a saved credit card. Set `payment_method_type` to the selected card's actual type (`credit` or `debit`).
+
 **Saved card, no CVC required** (`requires_cvv` is `false`)
 
 ```json
@@ -310,6 +311,7 @@ Pass the CVC token from `result.card.tokens` (section 2.5) in `payment_method_da
 ```json
 {
   "payment_method": "card",
+  "payment_method_type": "credit",
   "payment_token": "token_...",
   "payment_method_data": {
     "card_token": {
@@ -484,7 +486,7 @@ Session expiry is enforced by Hyperswitch; create a new session when the current
 #### Resources
 
 * [Customization](customization.md): field and card details events
-* [Demo app](https://github.com/juspay/hyperswitch-sdk-android/blob/main/demo-app/src/main/kotlin/io/hyperswitch/demoapp/PaymentMethodsActivity.kt): `juspay/hyperswitch-sdk-android`
+* [Demo app](https://github.com/juspay/hyperswitch-sdk-android/blob/main/demo-app/src/main/kotlin/io/hyperswitch/demoapp/flows/paymentmethods/CardFormActivity.kt): `juspay/hyperswitch-sdk-android`
 * React Native equivalent: [React Native with REST API Integration](../cross-platform/react-native/react-native-with-rest-api-integration.md)
 * Web equivalents: [JS](../../web/card-form-sdk-js-with-rest-api-integration.md) · [React](../../web/card-form-sdk-react-with-rest-api-integration.md)
 * [Hyperswitch Dashboard](https://app.hyperswitch.io)

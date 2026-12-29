@@ -27,4 +27,4 @@ BlueSnap is a payment platform that allows businesses to easily accept online an
 3. The BlueSnap API keys **Username** and **Password** can be found in your BlueSnap dashboard under API settings.
 4. Select all the payment methods you wish to use BlueSnap for. Ensure that this is the same as the ones configured on your BlueSnap dashboard under Checkout Page -> Payment methods.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate BlueSnap on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate BlueSnap on Hyperswitch control center.

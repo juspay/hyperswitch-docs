@@ -3,7 +3,6 @@ description: >-
   Authorize and capture a card payment in a single step — the simplest and most
   common one-time payment pattern.
 hidden: true
-icon: hands-holding-dollar
 metaLinks:
   alternates:
     - instant-payment-auto-capture.md
@@ -55,10 +54,10 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
@@ -135,10 +134,10 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 

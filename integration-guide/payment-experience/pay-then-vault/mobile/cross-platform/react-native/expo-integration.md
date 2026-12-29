@@ -1,6 +1,5 @@
 ---
 description: Integrate Juspay Hyperswitch SDK with Expo for React Native apps
-icon: reacteurope
 ---
 
 # Expo integration

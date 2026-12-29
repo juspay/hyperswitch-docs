@@ -1,7 +1,6 @@
 ---
 description: >-
   Deploy Vault Standalone with SaaS Hyperswitch Vault for PCI-compliant merchants to store and retrieve raw payment method data for use with their own payment engine
-icon: shield-check
 ---
 
 # Standalone Vaulting Service with SaaS Hyperswitch General Purpose Vault (PCI Environment)
@@ -63,7 +62,7 @@ Once your PCI-compliant merchant status is enabled, you can use the following AP
 
 Create a customer profile before tokenizing payment methods.
 
-**API Reference**: [Create Customer API](https://api-reference.hyperswitch.io/v2/api-reference/customers/customers--create)
+**API Reference**: [Create Customer API](https://api-reference.hyperswitch.io/v2/customers/customers--create-v1)
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/customers' \
@@ -82,7 +81,7 @@ curl --location 'https://sandbox.hyperswitch.io/customers' \
 
 Tokenize a payment method and store it securely in the vault.
 
-**API Reference**: [Create Payment Method API](https://api-reference.hyperswitch.io/v2/api-reference/payment-methods/payment-methods--create)
+**API Reference**: [Create Payment Method API](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--create-v1)
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payment_methods' \
@@ -135,7 +134,7 @@ curl --location 'https://sandbox.hyperswitch.io/payment_methods' \
 
 Retrieve a tokenized payment method including raw payment method data. This endpoint returns the complete card details for PCI-compliant merchants.
 
-**API Reference**: [Retrieve Payment Method API](https://api-reference.hyperswitch.io/v2/api-reference/payment-methods/payment-methods--retrieve)
+**API Reference**: [Retrieve Payment Method API](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--retrieve-v1)
 
 ```bash
 curl --location 'https://sandbox.hyperswitch.io/payment_methods/pm_1234567890abcdef' \
@@ -183,7 +182,7 @@ curl --location 'https://sandbox.hyperswitch.io/payment_methods/pm_1234567890abc
 
 Update details of a saved payment method.
 
-**API Reference**: [Update Payment Method API](https://api-reference.hyperswitch.io/v2/api-reference/payment-methods/payment-methods--update)
+**API Reference**: [Update Payment Method API](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--update-v1)
 
 ```bash
 curl --location --request PUT 'https://sandbox.hyperswitch.io/payment_methods/pm_1234567890abcdef/update_saved_payment_method' \
@@ -214,7 +213,7 @@ curl --location --request PUT 'https://sandbox.hyperswitch.io/payment_methods/pm
 
 Remove a payment method from the vault.
 
-**API Reference**: [Delete Payment Method API](https://api-reference.hyperswitch.io/v2/api-reference/payment-methods/payment-methods--delete)
+**API Reference**: [Delete Payment Method API](https://api-reference.hyperswitch.io/v2/payment-methods/payment-method--delete-v1)
 
 ```bash
 curl --location --request DELETE 'https://sandbox.hyperswitch.io/payment_methods/pm_1234567890abcdef' \

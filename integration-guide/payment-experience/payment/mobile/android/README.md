@@ -1,6 +1,5 @@
 ---
 description: Integrate unified checkout on your Android app
-icon: android
 metaLinks:
   alternates:
     - ./

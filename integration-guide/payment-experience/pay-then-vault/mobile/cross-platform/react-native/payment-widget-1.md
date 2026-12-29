@@ -1,6 +1,5 @@
 ---
 description: The embedded CVC Element that collects the cvc number.
-icon: input-password
 ---
 
 # CVC Element

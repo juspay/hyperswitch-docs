@@ -26,4 +26,4 @@ CyberSource offers global payment solutions to help businesses accept payments a
 3. CyberSource API credentials — **API Key**, **Secret Key**, and **Merchant ID** — can be found in your CyberSource dashboard.
 4. Select all the payment methods you wish to use CyberSource for. Ensure that this is the same as the ones configured on your CyberSource dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate CyberSource on Hyperswitch control center.
+[Steps](../../activate-connector-on-hyperswitch/README.md) to activate CyberSource on Hyperswitch control center.

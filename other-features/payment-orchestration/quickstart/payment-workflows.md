@@ -1,6 +1,5 @@
 ---
 description: Explore composable payment workflows for Vertical SaaS platforms
-icon: code-compare
 metaLinks:
   alternates:
     - payment-workflows.md

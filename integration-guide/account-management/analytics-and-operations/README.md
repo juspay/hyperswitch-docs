@@ -2,7 +2,6 @@
 description: >-
   Explore analytics dashboards and operational tools to monitor payment
   conversion, manage refunds, and streamline workflows
-icon: chart-pie-simple-circle-dollar
 metaLinks:
   alternates:
     - ./

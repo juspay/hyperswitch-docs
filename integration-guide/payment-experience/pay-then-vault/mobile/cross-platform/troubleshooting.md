@@ -1,6 +1,5 @@
 ---
 description: Troubleshoot common issues with React Native and Flutter SDKs
-icon: cloud-question
 ---
 
 # Troubleshooting

@@ -28,4 +28,4 @@ The Bank of America Corporation is an American multinational investment bank and
 4. On your dashboard, visit Payment Configuration → Key Management and generate a key; you will receive a **Shared Secret** and **API Secret**.
 5. Select all the payment methods you wish to use Bank of America for. Ensure that this is the same as the ones configured on your Bank of America dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Bank of America on the Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Bank of America on the Hyperswitch control center.

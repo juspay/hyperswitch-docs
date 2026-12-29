@@ -1,6 +1,5 @@
 ---
 description: Automatically retry payments with an alternative processor
-icon: magnifying-glass-arrows-rotate
 metaLinks:
   alternates:
     - ./

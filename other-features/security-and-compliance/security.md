@@ -1,6 +1,5 @@
 ---
 description: Comprehensive measures safeguarding Data Integrity within Hyperswitch
-icon: cloud-check
 metaLinks:
   alternates:
     - security.md

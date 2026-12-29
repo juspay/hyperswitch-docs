@@ -1,6 +1,5 @@
 ---
 description: Route payments using merchant-defined conditions such as amount, currency, country, payment method, and customer context
-icon: ruler
 metaLinks:
   alternates:
     - rule-based-routing.md
@@ -101,6 +100,8 @@ Also review **Decision Engine Routing** > **Default Fallback** for the selected 
 <figure><img src="../../../.gitbook/assets/decision-engine-rule-based-fallback.png" alt="Rule-Based builder showing Stripe for USD card payments, Adyen under Default Fallback Gateway, and the completed configuration in Rule details."><figcaption><p>Review Default Fallback Gateway and the completed configuration in Rule details before saving.</p></figcaption></figure>
 
 ### 4. Save And Activate
+
+If you use the v1 API, [create and activate the routing config](README.md#create-and-activate-a-payment-routing-config-with-the-v1-api) in separate requests. Send `{}` as the JSON body of `POST /routing/{routing_algorithm_id}/activate`.
 
 1. Review the conditions, processor preferences, and fallback, then click **Create Rule**.
 2. On the Rule-Based list, find your saved configuration. Its status is **Inactive**. Saving alone does not change payment routing.

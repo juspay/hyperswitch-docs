@@ -2,7 +2,6 @@
 description: >-
   Set up a local development environment for Hyperswitch backend, SDK, and
   Control Center components
-icon: diamonds-4
 metaLinks:
   alternates:
     - ./
@@ -40,7 +39,7 @@ The Hyperswitch App Server is the core engine for processing payments. It offers
 
 The Hyperswitch SDK delivers a seamless and unified checkout experience across platforms:
 
-* **Platform Support**: Available for [Web](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide/web), [Android, and iOS](https://github.com/juspay/hyperswitch-client-core),.
+* **Platform Support**: Available for [Web](https://docs.hyperswitch.io/integration-guide/payment-suite/payment-method-card/web), [Android, and iOS](https://github.com/juspay/hyperswitch-client-core),.
 * **Multi-Method Support**: Handles cards, wallets, BNPL, bank transfers, and more.
 * **Flow Adaptability**: Supports the nuances of different PSPs' payment flows.
 * **Saved Payment Methods**: When integrated with the locker, the SDK automatically displays stored cards or other saved instruments for returning users.

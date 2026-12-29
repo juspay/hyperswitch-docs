@@ -2,7 +2,6 @@
 description: >-
   Comprehensive guide to monitoring, logging, and alerting for Juspay
   Hyperswitch production deployments
-icon: monitor-waveform
 metaLinks:
   alternates:
     - monitoring-and-alerts.md

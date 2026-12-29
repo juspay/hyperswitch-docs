@@ -2,7 +2,6 @@
 description: >-
   Explore Juspay Hyperswitch Reconciliation module to eliminate revenue leakage
   through automated matching across order management, PSP, and bank systems
-icon: database
 metaLinks:
   alternates:
     - ./

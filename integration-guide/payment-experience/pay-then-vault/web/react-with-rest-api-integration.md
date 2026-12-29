@@ -1,6 +1,5 @@
 ---
 description: Integrate Hyperswitch SDK with React and REST API for web checkout
-icon: react
 ---
 
 # React with REST API Integration
@@ -42,7 +41,7 @@ import { hyperElements } from "@juspay-tech/react-hyper-js";
 
 #### 2.3 Load `hyper-js`
 
-Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Call `loadHyper` with your publishable API keys to configure the library. To get a publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```js
 const hyperPromise = loadHyper("YOUR_PUBLISHABLE_KEY",{
@@ -74,7 +73,7 @@ useEffect(() => {
 
 #### 2.5 Initialise `HyperElements`
 
-Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization) to the `HyperElements` component.
+Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](../../payment/web/customization.md) to the `HyperElements` component.
 
 ```js
 <div className="App">
@@ -101,7 +100,7 @@ const [isLoading, setIsLoading] = useState(false);
 
 #### 2.7 Store a reference to `Hyper`
 
-Access the `hyper-js` library in your CheckoutForm component by using the `useHyper()` and `useWidgets()` hooks. If you need to access Widgets via a class component, use the `WidgetsConsumer` instead. You can find the API for these methods here.
+Access the `hyper-js` library in your CheckoutForm component by using the `useHyper()` and `useWidgets()` hooks. You can find the API for these methods here.
 
 ```js
 const hyper = useHyper();
@@ -236,7 +235,7 @@ var unifiedCheckoutOptions = {
 3. **`buttonText (optional)`** - The text to display on the payment button.\
    Default value: **Pay Now**
 
-For customization, please follow the [`Customization docs`](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/customization#id-5.-confirm-button).
+For customization, please follow the [`Customization docs`](customization.md#id-6.-confirm-button).
 
 </details>
 {% endtab %}
@@ -244,7 +243,7 @@ For customization, please follow the [`Customization docs`](https://docs.hypersw
 
 #### 3.2 Display payment status message
 
-When Hyperswitch redirects the customer to the `return_url`, the `payment_client_secret` query parameter is appended by hyper-js. Use this to retrieve the Payment to determine what to show to your customer.
+When Hyperswitch redirects the customer to the `return_url`, the `payment_intent_client_secret` query parameter is appended by hyper-js. Use this to retrieve the Payment to determine what to show to your customer.
 
 ```js
 //Look for a parameter called `payment_intent_client_secret` in the url which gives a payment ID, which is then used to retrieve the status of the payment

@@ -2,7 +2,6 @@
 description: >-
   Understand multi-tenancy architecture to manage multiple tenants with
   customized and logically isolated Hyperswitch stack environments
-icon: cubes-stacked
 metaLinks:
   alternates:
     - multi-tenancy-with-hyperswitch.md

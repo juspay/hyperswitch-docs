@@ -2,7 +2,6 @@
 description: >-
   Run additional services like scheduler, monitoring, and data analytics with
   Docker profiles
-icon: arrows-to-circle
 metaLinks:
   alternates:
     - run-additional-services.md

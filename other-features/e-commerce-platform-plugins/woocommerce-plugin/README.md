@@ -42,12 +42,12 @@ With Hyperswitch private card vault, your business can exercise complete control
 
 In addition to the above, Hyperswitch also offers
 
-* Access to **40+ processors** and **80+** [**payment methods**](https://hyperswitch.io/docs/paymentMethods/testCredentials)
+* Access to **40+ processors** and **80+** [**payment methods**](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/payment-methods-setup/test-credentials)
 * **PCI L1 certified** to store credit/debit card data
 * **GDPR ready** to store customer data
-* [**Smart routing engine**](https://hyperswitch.io/docs/features/smartRouter) to define business rules to optimize your payment processing costs and boost conversion rates
+* [**Smart routing engine**](../../payment-orchestration/smart-router.md) to define business rules to optimize your payment processing costs and boost conversion rates
 * **Single unified dashboard** for analytics, payment operations, refunds
-* [**Smart retries**](https://hyperswitch.io/docs/features/smartRetries) to enhance conversion rate
+* [**Smart retries**](../../../integration-guide/workflows/smart-retries/README.md) to enhance conversion rate
 * **Local payment methods** for 40+ countries
 * [**Direct API and SDK Integrations**](https://api-reference.hyperswitch.io/introduction) to support your business as it grows multifold
 * **Customize your Payment Experience** - although this plugin is built to seamlessly tailor the payment experience to match your website's branding by blending the payment sheet into your WordPress theme, if you wish to, you can further customize the "Appearance" and "Layout" of the payment sheet using styles or pre-built themes.

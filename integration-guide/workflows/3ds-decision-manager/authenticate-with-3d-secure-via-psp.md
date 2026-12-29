@@ -1,6 +1,5 @@
 ---
 description: Authenticate payments using 3D Secure via payment service providers
-icon: rotate-exclamation
 metaLinks:
   alternates:
     - authenticate-with-3d-secure-via-psp.md

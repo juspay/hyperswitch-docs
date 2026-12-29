@@ -2,7 +2,6 @@
 description: >-
   Integrate with 200+ connectors enabling 150+ payment methods with zero
   development effort.
-icon: plug
 metaLinks:
   alternates:
     - https://app.gitbook.com/s/kf7BGdsPkCw9nalhAIlE/other-features/connectors
@@ -12,7 +11,7 @@ metaLinks:
 
 ### Overview
 
-Connectors are integrations that allow Juspay Hyperswitch to talk to external payment services such as PSPs, Acquirers, [APMs](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/enable-alternate-payment-method-widgets), [Card vaults](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault), [3DS authentications](https://docs.hyperswitch.io/explore-hyperswitch/workflows/3ds-decision-manager), [Fraud management](https://docs.hyperswitch.io/explore-hyperswitch/workflows/fraud-and-risk-management), [Subscription](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/subscriptions), Payouts and more. They act as bridges between your Hyperswitch setup and the third-party services that move or manage money for your business.
+Connectors are integrations that allow Juspay Hyperswitch to talk to external payment services such as PSPs, Acquirers, [APMs](https://docs.hyperswitch.io/integration-guide/payment-suite/payment-method-card/enable-alternate-payment-method-widgets), [Card vaults](https://docs.hyperswitch.io/integration-guide/workflows/vault), [3DS authentications](https://docs.hyperswitch.io/integration-guide/workflows/3ds-decision-manager), [Fraud management](https://docs.hyperswitch.io/integration-guide/workflows/fraud-and-risk-management), [Subscription](https://docs.hyperswitch.io/other-features/payment-orchestration/subscriptions), Payouts and more. They act as bridges between your Hyperswitch setup and the third-party services that move or manage money for your business.
 
 Every provider has its own APIs, authentication methods, and feature sets. Hyperswitch standardizes these differences through connectors, exposing a single unified Payments API. This means you can add, switch, or remove processors without rewriting your code—just plug in credentials and start transacting.
 
@@ -74,6 +73,6 @@ Hyperswitch supports a wide variety of connectors to manage your entire financia
 
 | Resource                                                                                                               | Description                                                           |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [**Activate Connector**](https://docs.hyperswitch.io/explore-hyperswitch/connectors/activate-connector-on-hyperswitch) | A detailed guide on how to configure a connector and payment methods. |
+| [**Activate Connector**](connectors-integrations/activate-connector-on-hyperswitch/README.md) | A detailed guide on how to configure a connector and payment methods. |
 | [**Integrations Directory**](https://hyperswitch.io/integrations)                                                      | Learn more about all the available connectors and payments methods.   |
 | [**Request Integration**](https://inviter.co/hyperswitch-slack)                                                        | Don't see your processor? Raise an integration request on Slack.      |

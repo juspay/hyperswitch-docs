@@ -2,7 +2,6 @@
 description: >-
   Customize your iOS Unified Checkout with fonts, colors, shapes and layouts to
   match your brand guidelines.
-icon: bars-progress
 metaLinks:
   alternates:
     - customization.md

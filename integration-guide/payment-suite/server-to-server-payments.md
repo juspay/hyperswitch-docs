@@ -2,7 +2,6 @@
 description: >-
   Drive checkout from your own backend and fetch the payment, its payment
   methods and the wallet session tokens in a single call
-icon: server
 metaLinks:
   alternates:
     - server-to-server-payments.md

@@ -101,7 +101,7 @@ Hyperswitch verifies each webhook with HMAC-SHA256 over the timestamp followed b
 3. The Airwallex API Key and Client ID are found in your Airwallex dashboard under **Developer → API Keys**.
 4. Select all payment methods you wish to use Airwallex for. Ensure these match the ones configured in your Airwallex dashboard.
 
-[Steps to activate Airwallex on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Airwallex on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ***
 

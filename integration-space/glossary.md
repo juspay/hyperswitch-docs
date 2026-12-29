@@ -120,7 +120,7 @@ A-Z reference for Connector Service terminology.
 
 ## I
 
-**Idempotency Key** — Unique identifier preventing duplicate operations. Retry the same request safely.
+**Idempotency Key** — Unique value that lets you retry a request without repeating the operation. Hyperswitch doesn't read an `Idempotency-Key` header. Send your own unique `payment_id`, `refund_id` or `payout_id` instead: Hyperswitch refuses a request that reuses one with error `HE_01`.
 
 **Incremental Authorization** — Increase authorized amount after initial authorization. Used by hotels and car rentals.
 

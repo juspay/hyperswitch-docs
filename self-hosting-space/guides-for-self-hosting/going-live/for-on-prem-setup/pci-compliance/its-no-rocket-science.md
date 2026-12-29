@@ -1,6 +1,5 @@
 ---
 description: Demystifying PCI compliance and it's requirements
-icon: cake-slice
 metaLinks:
   alternates:
     - its-no-rocket-science.md

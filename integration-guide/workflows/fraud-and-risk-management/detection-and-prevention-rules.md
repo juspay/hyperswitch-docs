@@ -2,7 +2,6 @@
 description: >-
   Card testing guard designed to identify suspicious patterns of failed
   transactions and prevent further abuse.
-icon: hexagon-minus
 ---
 
 # Detection and Prevention Rules

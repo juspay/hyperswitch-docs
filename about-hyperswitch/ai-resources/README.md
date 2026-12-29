@@ -4,7 +4,6 @@ description: >-
   MCP Server for documentation and API operations
 hidden: true
 noIndex: true
-icon: brain-circuit
 metaLinks:
   alternates:
     - ./

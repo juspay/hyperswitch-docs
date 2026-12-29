@@ -1,6 +1,5 @@
 ---
 description: Get started with Split Payments via Juspay Hyperswitch
-icon: split
 metaLinks:
   alternates:
     - hyperswitch-split-payments.md

@@ -2,7 +2,6 @@
 description: >-
   Collect and vault card details on web and mobile with the Hyperswitch Card
   Form SDK, then execute payments from your server through the REST API.
-icon: layer-group
 ---
 
 # Payment Methods SDK

@@ -3,7 +3,6 @@ description: >-
   Configure Stripe Split Settlement in Hyperswitch to distribute payments
   between your platform and connected accounts using direct or destination
   charges.
-icon: stripe
 metaLinks:
   alternates:
     - stripe-split-payments.md
@@ -26,11 +25,11 @@ metaLinks:
 
 ### Overview
 
-Juspay Hyperswitch supports Stripe's Split Settlements functionality, allowing you to create charges and distribute payments between your platform and connected accounts (sellers or service providers). This feature is implemented in Hyperswitch through the `SplitPaymentsRequest` and supports both payment authorization and [refund processing](https://docs.hyperswitch.io/api-reference/refunds).
+Juspay Hyperswitch supports Stripe's Split Settlements functionality, allowing you to create charges and distribute payments between your platform and connected accounts (sellers or service providers). This feature is implemented in Hyperswitch through the `SplitPaymentsRequest` and supports both payment authorization and [refund processing](https://api-reference.hyperswitch.io/v1/refunds/refunds--create).
 
 ### Payment Authorization
 
-In the [Payment Create](https://docs.hyperswitch.io/api-reference/payments/create) request, include the Stripe split rule as provided below to dictate fund distribution at the time of transaction.
+In the [Payment Create](https://api-reference.hyperswitch.io/v1/payments/payments--create) request, include the Stripe split rule as provided below to dictate fund distribution at the time of transaction.
 
 ```json
 "split_payments": {
@@ -133,7 +132,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
 
 <details>
 
-<summary>Response of CIT Call</summary>
+<summary>Request for CIT Call</summary>
 
 ```bash
 {
@@ -153,7 +152,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
         }
     },
     "authentication_type": "no_three_ds",
-    "return_url": "",
+    "return_url": "https://example.com",
     "name": "John Doe",
     "phone": "999999999",
     "phone_country_code": "+65",
@@ -164,7 +163,7 @@ In a CIT call, passing `customer_id` is mandatory along with the Stripe Split se
         "card": {
             "card_number": "4242424242424242",
             "card_exp_month": "09",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "123"
         }

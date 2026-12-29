@@ -1,6 +1,5 @@
 ---
 description: Build cross-platform payments with React Native and Flutter SDKs
-icon: buffer
 ---
 
 # Cross Platform

@@ -1,6 +1,5 @@
 ---
 description: Balancing Auth Rate and Cost Savings
-icon: hexagon-nodes
 ---
 
 # Multi-objective Routing

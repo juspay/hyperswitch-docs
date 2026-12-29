@@ -3,7 +3,6 @@ description: >-
   Overview of Juspay Hyperswitch deployment models including self-deployed,
   hosted SaaS, and point solutions
 hidden: true
-icon: flux-capacitor
 metaLinks:
   alternates:
     - deployment-models.md

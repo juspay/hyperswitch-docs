@@ -1,6 +1,5 @@
 ---
 description: Hyperswitch roadmap (Oct to Dec'23)
-icon: road
 metaLinks:
   alternates:
     - roadmap-q4-2023.md
@@ -36,9 +35,9 @@ There are a lot of problems to be solved in payments, but our majority of our cu
 
 ### Developer Experience
 
-* 🟩 Installation scripts for cloud deployment using EKS (on AWS). [Try the installation from here](https://docs.hyperswitch.io/self-hosting/hyperswitch-open-source/deploy-on-kubernetes-using-helm/deploy-on-aws-using-helm-charts)
+* 🟩 Installation scripts for cloud deployment using EKS (on AWS). [Try the installation from here](https://docs.hyperswitch.io/self-hosting/want-to-explore/readme/deploy-on-aws-using-helm-charts)
 * 🟩 Publish developer docs for self-hosting Hyperswitch. [Checkout the documentation here](https://opensource.hyperswitch.io/)
-* 🟩 Hyperswitch Woocommerce plugin for Wordpress users. [Install the Woocommerce plugin](https://hyperswitch.io/docs/sdkIntegrations/wooCommercePlugin/wooCommercePluginOverview)
+* 🟩 Hyperswitch Woocommerce plugin for Wordpress users. [Install the Woocommerce plugin](../../other-features/e-commerce-platform-plugins/woocommerce-plugin/README.md)
 * 🟩 AWS menu-driven Hyperswitch installation support
 * 🟩 Optimizing Hyperswitch application overhead from 30ms to 20ms
 
@@ -54,7 +53,7 @@ There are a lot of problems to be solved in payments, but our majority of our cu
 
 ### Improving Authorization Rates
 
-* 🟩 Smart retry with 3DS for fraud declined payments. [Learn more about the feature](https://hyperswitch.io/docs/features/smartRetries)
+* 🟩 Smart retry with 3DS for fraud declined payments. [Learn more about the feature](../../integration-guide/workflows/smart-retries/README.md)
 * :articulated\_lorry: Paypal Vault flows for improving repeat user experience
 * :articulated\_lorry:💪 Enhancing 3DS experience with Delegated Authentication and Visa's Digital Authentication Framework (for SCA markets)
 * :articulated\_lorry:💪 Improve authorization rates for bank payments through Open banking integration for UK/EU

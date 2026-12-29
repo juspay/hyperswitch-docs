@@ -2,7 +2,6 @@
 description: All the payment use-cases for SaaS providers
 hidden: true
 noIndex: true
-icon: desktop
 metaLinks:
   alternates:
     - for-saas-providers.md
@@ -20,35 +19,35 @@ Whether you're a startup or an established enterprise, Hyperswitch provides the 
 
 Automate and streamline recurring payments with flexible subscription models, ensuring a hassle-free experience for both customers and teams.
 
-* [Saving a payment method for future recurring payments](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/quickstart/mandates-and-recurring-payments#saving-a-payment-method-for-future-mit-payments)
-* [PG agnostic card forwarding for recurring payments](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/subscriptions/pg-agnostic-recurring-payments)
+* [Saving a payment method for future recurring payments](../integration-guide/payment-suite/payments/save-a-payment-method/README.md#saving-a-payment-method-for-future-mit-payments)
+* [PG agnostic card forwarding for recurring payments](../other-features/tokenization-and-saved-cards/pg-agnostic-recurring-payments.md)
 
 #### Passive churn reduction
 
 Maximize revenue by reducing passive churn due to payment failures in recurring payment.
 
-* [Reducing passive churn with smart retries for failed recurring payments](https://juspay.io/blog/juspay-aiops-solution-to-reduce-passive-churn)
+* [Smart payment retries: which declines should be retried](https://juspay.io/blog/smart-payment-retries-which-declines-should-be-retried)
 
 **Optimize Payment Costs**
 
 Optimize payment costs by ensuring that every transaction flows through the most cost-effective processor, and get actionable insights to reduce costs with AI, along with deeper visibility into transaction fees and anomaly detection.
 
-* [Smart routing](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/smart-router)
-* [AI Ops cost observability with HyperSense](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations/hypersense-ai-powered-payment-operations)
+* [Smart routing](../other-features/payment-orchestration/smart-router.md)
+* [AI Ops cost observability with HyperSense](../other-features/payments-modules/ai-powered-cost-observability/README.md)
 
 #### Global payment support with no code connector integrations
 
 Reduce weeks or even months of development on payment connector integrations and support for various payment methods with Hyperswitch’s no-code solution.
 
 * [List of 70+ supported connectors and 150+ payment methods](https://hyperswitch.io/pm-list)
-* [How to configure a connector in few clicks](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+* [How to configure a connector in few clicks](../other-features/connectors/activate-connector-on-hyperswitch/README.md)
 
 #### Simplified payment operations
 
 Enhance efficiency in your payment operations by accessing unified analytics, managing teams with custom roles and profiles, and more, all with just a few clicks from the powerful Hyperswitch Control Center.
 
-* [Access unified analytics](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations)
-* [Manage your team](https://docs.hyperswitch.io/explore-hyperswitch/account-management/manage-your-team)
+* [Access unified analytics](../integration-guide/account-management/analytics-and-operations/README.md)
+* [Manage your team](../integration-guide/account-management/manage-your-team.md)
 
 {% hint style="info" %}
 **Have Questions?**\

@@ -2,12 +2,11 @@
 description: >-
   Integrate Juspay Hyperswitch SDK to any Web App using hyperswitch-node for
   seamless payment processing
-icon: js
 ---
 
 # JS with REST API Integration
 
-**Before following these steps, please configure your payment methods** [here](https://hyperswitch.io/docs/paymentMethods/cards). Use this guide to integrate Juspay Hyperswitch SDK to your app with any framework. If you are using React framework please go through React Integration to use a dedicated wrapper.\\
+**Before following these steps, please configure your payment methods** [here](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/payment-methods-setup). Use this guide to integrate Juspay Hyperswitch SDK to your app with any framework. If you are using React framework please go through React Integration to use a dedicated wrapper.\\
 
 #### [<mark style="color:blue;">Demo App</mark>](https://github.com/PritishBudhiraja/hyperswitch-demo-app/archive/refs/heads/master.zip)
 
@@ -246,9 +245,9 @@ async function checkStatus() {
     return;
   }
 
-  const { payment } = await hyper.retrievePayment(clientSecret);
+  const { paymentIntent } = await hyper.retrievePaymentIntent(clientSecret);
 
-  switch (payment.status) {
+  switch (paymentIntent.status) {
     case "succeeded":
       showMessage("Payment succeeded!");
       break;

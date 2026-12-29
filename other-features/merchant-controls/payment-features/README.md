@@ -3,7 +3,6 @@ description: >-
   Explore Hyperswitch SDK features including secure card input, 3D Secure
   authentication, tokenization, and platform-specific payment capabilities for
   web and mobile.
-icon: sparkles
 metaLinks:
   alternates:
     - ./

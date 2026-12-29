@@ -2,7 +2,6 @@
 description: >-
   Choose the right Vault deployment model based on your hosting preference and
   PCI compliance posture
-icon: layer-group
 metaLinks:
   alternates:
     - deployment-models.md

@@ -25,8 +25,8 @@ Klarna allows businesses to provide direct payments, pay later options, and inst
 
 #### Prerequisites
 
-1. You need to be registered with Klarna in order to proceed. In case you aren't, you can quickly set up your Klarna account [here](https://www.klarna.com/us/business/).
+1. You need to be registered with Klarna in order to proceed. In case you aren't, you can quickly set up your Klarna account [here](https://www.klarna.com/business/).
 2. You should have a registered Hyperswitch account. You can access your account from the [Hyperswitch dashboard](https://app.hyperswitch.io/register).
 3. The Klarna API key can be found in your Klarna dashboard under settings.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Klarna on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Klarna on Hyperswitch control center.

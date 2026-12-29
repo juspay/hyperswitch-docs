@@ -1,6 +1,5 @@
 ---
 description: How Intelligent Routing learns each processor's true per-transaction fee from your settlement data - the cost model behind cost-aware routing
-icon: calculator
 ---
 
 # Cost Estimation

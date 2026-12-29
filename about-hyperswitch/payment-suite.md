@@ -4,7 +4,6 @@ description: >-
   orchestration, checkout experiences, and payment operations.
 hidden: true
 noIndex: true
-icon: suitcase
 metaLinks:
   alternates:
     - payment-suite.md
@@ -28,7 +27,7 @@ Juspay Hyperswitch provides an open-source, lightweight and full-stack solution 
 
 ### Developer Resources
 
-<table data-column-title-hidden data-view="cards" data-full-width="false"><thead><tr><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden></th><th data-hidden></th><th data-hidden data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;">Signup and try a payment</mark></td><td><a href="https://app.hyperswitch.io/">https://app.hyperswitch.io/</a></td><td></td><td></td><td></td></tr><tr><td><mark style="color:blue;">Integrate with your app</mark></td><td><a href="https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide">https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide</a></td><td></td><td></td><td></td></tr><tr><td><mark style="color:blue;">API Reference</mark></td><td><a href="https://api-reference.hyperswitch.io/introduction">https://api-reference.hyperswitch.io/introduction</a></td><td></td><td></td><td></td></tr></tbody></table>
+<table data-column-title-hidden data-view="cards" data-full-width="false"><thead><tr><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden></th><th data-hidden></th><th data-hidden data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;">Signup and try a payment</mark></td><td><a href="https://app.hyperswitch.io/">https://app.hyperswitch.io/</a></td><td></td><td></td><td></td></tr><tr><td><mark style="color:blue;">Integrate with your app</mark></td><td><a href="../integration-guide/payment-experience/README.md">../integration-guide/payment-experience/README.md</a></td><td></td><td></td><td></td></tr><tr><td><mark style="color:blue;">API Reference</mark></td><td><a href="https://api-reference.hyperswitch.io/introduction">https://api-reference.hyperswitch.io/introduction</a></td><td></td><td></td><td></td></tr></tbody></table>
 
 {% hint style="info" %}
 **Have Questions?**\

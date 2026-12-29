@@ -1,6 +1,5 @@
 ---
 description: Optimize debit payment cost by routing through the lowest-cost eligible network
-icon: hand-holding-dollar
 metaLinks:
   alternates:
     - least-cost-routing.md

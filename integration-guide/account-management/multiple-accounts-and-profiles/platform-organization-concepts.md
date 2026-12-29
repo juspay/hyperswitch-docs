@@ -1,6 +1,5 @@
 ---
 description: Conceptual reference for Platform Organizations, Platform Merchants, and Connected and Standard merchants.
-icon: sitemap
 metaLinks:
   alternates:
     - platform-organization-concepts.md

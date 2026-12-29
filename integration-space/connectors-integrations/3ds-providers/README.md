@@ -2,7 +2,6 @@
 description: >-
   Connect external 3DS authentication providers to Juspay Hyperswitch for
   EMV 3DS 2.X cardholder verification independent of the payment processor.
-icon: lock
 ---
 
 # 3DS Providers

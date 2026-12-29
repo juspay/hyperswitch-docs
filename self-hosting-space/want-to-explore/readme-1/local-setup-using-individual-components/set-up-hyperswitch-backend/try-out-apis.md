@@ -2,7 +2,6 @@
 description: >-
   Explore Hyperswitch APIs using Postman to create payments, refunds, and manage
   merchant accounts
-icon: arrow-up-triangle-square
 metaLinks:
   alternates:
     - try-out-apis.md

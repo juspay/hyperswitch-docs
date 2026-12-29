@@ -2,7 +2,6 @@
 description: >-
   Learn how to integrate the Card Element widget for accepting card payments in
   your Android app using Juspay Hyperswitch SDK.
-icon: cc-visa
 ---
 
 # Card Element

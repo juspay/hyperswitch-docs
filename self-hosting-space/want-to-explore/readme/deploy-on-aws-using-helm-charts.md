@@ -1,5 +1,4 @@
 ---
-icon: aws
 ---
 
 # Deploy on AWS using Helm Charts

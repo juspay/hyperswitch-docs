@@ -2,7 +2,6 @@
 description: >-
   Vault a payment method first, then use the token to execute payments via
   Server-to-Server API — giving you granular control over the payment lifecycle
-icon: hand-holding-circle-dollar
 metaLinks:
   alternates:
     - ./

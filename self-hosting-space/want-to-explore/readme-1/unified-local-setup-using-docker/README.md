@@ -2,7 +2,6 @@
 description: >-
   Run Hyperswitch locally using Docker with one command for rapid development
   and testing
-icon: badge-check
 metaLinks:
   alternates:
     - ./

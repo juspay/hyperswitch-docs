@@ -1,6 +1,5 @@
 ---
 description: Set up server-side payment creation and SDK integration for Juspay Hyperswitch
-icon: server
 ---
 
 # Server Setup

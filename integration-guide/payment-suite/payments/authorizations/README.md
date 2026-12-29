@@ -2,7 +2,6 @@
 description: >-
   Overview of specialized authorization flows including zero-auth, estimate,
   incremental, extended, and partial authorizations
-icon: building-magnifying-glass
 metaLinks:
   alternates:
     - ./

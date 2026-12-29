@@ -3,7 +3,6 @@ description: >-
   Use any Standalone 3DS server to run 3D Secure (3DS) authentication and
   authorize the payment with any payment provider (PSP).
 hidden: true
-icon: up-right-from-square
 metaLinks:
   alternates:
     - external-authentication-for-3ds-1.md
@@ -76,7 +75,6 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
     "description": "Its my first payment request",
     "authentication_type": "three_ds",
     "return_url": "https://google.com",
-    "setup_future_usage": "on_session",
     "browser_info": {
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36",
         "accept_header": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8",
@@ -119,7 +117,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
         "card": {
             "card_number": "4000000000002370",
             "card_exp_month": "08",
-            "card_exp_year": "25",
+            "card_exp_year": "2030",
             "card_holder_name": "joseph Doe",
             "card_cvc": "999"
         }
@@ -159,7 +157,7 @@ curl --location 'https://sandbox.hyperswitch.io/payments/pay_xXr8btC2depRWfVYKmN
 After the challenge is completed, the status should go to `succeeded`.
 
 {% hint style="warning" %}
-**Visit** [**this**](../../3ds-decision-manager/native-3ds-authentication-for-mobile-payments.md) **page to complete few additional steps to enable this feature for Mobile SDK.**
+**Visit** [**this**](native-3ds-authentication-for-mobile-payments.md) **page to complete few additional steps to enable this feature for Mobile SDK.**
 {% endhint %}
 
 {% hint style="success" %}

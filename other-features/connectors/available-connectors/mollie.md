@@ -29,4 +29,4 @@ Mollie is a payments platform that offers effortless payments, seamless checkout
 3. Mollie **API Key** and **Password** can be found in your Mollie dashboard.
 4. Select all the payment methods you wish to use Mollie for. Ensure that this is the same as the ones configured on your Mollie dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Mollie on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Mollie on Hyperswitch control center.

@@ -1,6 +1,5 @@
 ---
 description: Distribute payment traffic across multiple processors by percentage
-icon: chart-simple
 metaLinks:
   alternates:
     - volume-based-routing.md

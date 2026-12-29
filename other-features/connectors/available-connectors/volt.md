@@ -20,10 +20,10 @@ Volt is a payment platform that builds a global infrastructure and creates a sin
 
 #### Prerequisites
 
-1. You need to be registered with Volt for account creation. You can register your Volt account [here](https://www.clubprophet.com/products---prophetpay).
+1. You need to be registered with Volt for account creation. You can register your Volt account [here](https://www.volt.io/).
 2. You should have a registered Hyperswitch account. You can access your account from the [Hyperswitch dashboard](https://app.hyperswitch.io/).
 3. On your dashboard, visit **Configuration** > **Application** and create an application. In your application, under the **Credentials** section you will find the **Client Id** and **Client Secret**.
 4. On your dashboard, visit **Configuration** > **Customers** and click on the merchant's name. Scroll down to the **Credentials** section to get the **Username** and an option to regenerate the **Password**.
 5. Select all the payment methods you wish to use Volt for. Ensure that this is the same as the ones configured on your Volt dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Volt on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Volt on Hyperswitch control center.

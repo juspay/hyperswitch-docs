@@ -1,6 +1,5 @@
 ---
 description: Effectively enhance fraud detection with your preferred FRM engine
-icon: shield-check
 metaLinks:
   alternates:
     - ./

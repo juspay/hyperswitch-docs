@@ -2,7 +2,6 @@
 description: >-
   Set up the Hyperswitch MCP server to enable AI clients to search docs and
   explore Sandbox APIs safely
-icon: user-robot-xmarks
 metaLinks:
   alternates:
     - setup-mcp-server.md

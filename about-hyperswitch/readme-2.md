@@ -1,6 +1,5 @@
 ---
 description: 'Hyperswitch: Open-Source Payments Platform by Juspay'
-icon: earth-asia
 cover: ../.gitbook/assets/Hero visual V6 (2).png
 coverY: 0
 metaLinks:

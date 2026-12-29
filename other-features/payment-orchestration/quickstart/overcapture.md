@@ -4,7 +4,6 @@ description: >-
   Overcapture feature, supporting post-authorization adjustments for Stripe and
   Adyen.
 hidden: true
-icon: plus
 metaLinks:
   alternates:
     - overcapture.md

@@ -145,9 +145,9 @@ async function checkStatus() {
     return;
   }
 
-  const { payment } = await hyper.retrievePayment(clientSecret);
+  const { paymentIntent } = await hyper.retrievePaymentIntent(clientSecret);
 
-  switch (payment.status) {
+  switch (paymentIntent.status) {
     case "succeeded":
       showMessage("Payment succeeded!");
       break;

@@ -57,7 +57,7 @@ PayPal connects to Hyperswitch as a `PaymentGateway` connector using OAuth2 auth
 3. PayPal's **Client Secret** and **Client ID** are found in your PayPal developer dashboard.
 4. Select all payment methods you wish to use PayPal for. Ensure these match the ones configured in your PayPal dashboard.
 
-[Steps to activate PayPal on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate PayPal on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ***
 

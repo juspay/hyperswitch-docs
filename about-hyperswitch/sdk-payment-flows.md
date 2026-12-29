@@ -205,7 +205,7 @@ Check the handle before you use it. `load()` never throws; when anything goes wr
 
 ### Get the hosted payment link out of the create response
 
-Send `payment_link: true` on `POST /payments` and the response carries a `payment_link` object. The hosted URL is `payment_link.link`. The object also carries `secure_link`, the URL for the secure variant, and `payment_link_id`.
+Send `payment_link: true` and `return_url` together on `POST /payments`. Omit `confirm` or set it to `false`. The response carries a `payment_link` object. The hosted URL is `payment_link.link`. The object also carries `secure_link`, the URL for the secure variant, and `payment_link_id`.
 
 ```json
 {

@@ -58,7 +58,7 @@ Global Payments connects to Hyperswitch as a `PaymentGateway` connector using a 
 3. Global Payments **App Key**, **App ID**, and **Account Name** are found in your dashboard under **My Account → My Apps & Keys**.
 4. Select all payment methods you wish to use Global Payments for. Ensure these match the ones configured in your Global Payments dashboard.
 
-[Steps to activate Global Payments on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Global Payments on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ***
 

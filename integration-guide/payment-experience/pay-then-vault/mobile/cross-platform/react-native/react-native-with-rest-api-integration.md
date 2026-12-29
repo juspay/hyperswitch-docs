@@ -2,7 +2,6 @@
 description: >-
   Integrate Juspay Hyperswitch SDK to your React Native App using
   hyperswitch-node
-icon: puzzle-piece
 ---
 
 # React Native with REST API Integration
@@ -129,7 +128,7 @@ return (
     <Button
       variant="primary"
       title="Checkout"
-      onPress={openPaymentSheet}
+      onPress={checkout}
     />
   </Screen>
 );

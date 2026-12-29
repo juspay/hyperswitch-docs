@@ -2,7 +2,6 @@
 description: >-
   Integrate Hyperswitch SDK to your HTML Web App using REST API for a seamless
   payment experience
-icon: html5
 metaLinks:
   alternates:
     - html-with-rest-api-integration.md
@@ -10,7 +9,7 @@ metaLinks:
 
 # HTML with REST API Integration
 
-**Before following these steps, please configure your payment methods** [here](https://hyperswitch.io/docs/paymentMethods/cards). Use this guide to integrate `hyperswitch` SDK to your HTML app. You can also use this demo app as a reference with your Juspay Hyperswitch credentials to test the setup.
+**Before following these steps, please configure your payment methods** [here](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/payment-methods-setup). Use this guide to integrate `hyperswitch` SDK to your HTML app. You can also use this demo app as a reference with your Juspay Hyperswitch credentials to test the setup.
 
 ### [<mark style="color:blue;">Demo App</mark>](https://github.com/PritishBudhiraja/hyperswitch-demo-app/archive/refs/heads/master.zip)
 
@@ -51,7 +50,7 @@ Add one empty placeholder `div` to your checkout form for each Widget that you'l
 
 #### 2.3 Initialize HyperLoader
 
-Initialize `HyperLoader` onto your app with your publishable key with the `Hyper` constructor. You'll use `HyperLoader` to create the Unified Checkout and complete the payment on the client. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize `HyperLoader` onto your app with your publishable key with the `Hyper` constructor. You'll use `HyperLoader` to create the Unified Checkout and complete the payment on the client. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 **Standard Configuration**
 
@@ -309,7 +308,7 @@ const unifiedCheckoutOptions = {
 3. **`buttonText (optional)`** - The text to display on the payment button.\
    Default value: **Pay Now**
 
-For customization, please follow the [`Customization docs`](https://docs.hyperswitch.io/hyperswitch-cloud/integration-guide/web/customization#id-5.-confirm-button).
+For customization, please follow the [`Customization docs`](customization.md).
 
 </details>
 
@@ -328,9 +327,9 @@ async function checkStatus() {
     return;
   }
 
-  const { payment } = await hyper.retrievePayment(clientSecret);
+  const { paymentIntent } = await hyper.retrievePaymentIntent(clientSecret);
 
-  switch (payment.status) {
+  switch (paymentIntent.status) {
     case "succeeded":
       showMessage("Payment succeeded!");
       break;

@@ -2,7 +2,6 @@
 description: >-
   Secure tokenization using Hyperswitch's PCI compliant Payment Methods
   Management SDK for JavaScript applications with REST API integration.
-icon: globe-pointer
 ---
 
 # Vault SDK - JS with REST API Integration
@@ -29,7 +28,7 @@ First, you'll need to set up your server to create payment method sessions, whic
 
 **Obtaining Your API Keys**
 
-Get your API key from the [Hyperswitch dashboard](https://app.hyperswitch.io/developers?tabIndex=1) under Developers -> API Keys section. You'll need both your API key and profile ID for server and client integration.
+Get your API key from the [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/developer-api-keys) under Developers -> API Keys section. You'll need both your API key and profile ID for server and client integration.
 
 **Creating a Payment Methods Session Endpoint**
 

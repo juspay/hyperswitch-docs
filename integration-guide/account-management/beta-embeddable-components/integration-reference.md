@@ -14,8 +14,6 @@ This SDK allows you to embed the Hyperswitch connector configuration directly in
 
 Repository URL: [https://github.com/juspay/hyperswitch-control-center-embedded](https://github.com/juspay/hyperswitch-control-center-embedded)
 
-Demo URL: [https://embedded-ssr.netlify.app/](https://embedded-ssr.netlify.app/)
-
 ## Prerequisites & Compatibility
 
 Before you begin, ensure your environment meets the following requirements:
@@ -255,7 +253,7 @@ function App() {
         </div>
       ) : (
         <HyperswitchProvider hyperswitchInstance={hyperswitchInstance}>
-          <ConnectorConfiguration url="https://app.hyperswitch.io/api" />
+          <ConnectorConfiguration url="https://app.hyperswitch.io/" />
         </HyperswitchProvider>
       )}
     </div>
@@ -290,5 +288,5 @@ Context provider that holds the authentication state.
 The UI Component that renders the settings form.
 
 * **url (string)**: The base URL for the Hyperswitch Dashboard API.
-  * Sandbox:[ https://app.hyperswitch.io](https://app.hyperswitch.io/api)
+  * Sandbox:[ https://app.hyperswitch.io](https://app.hyperswitch.io/)
   * Default:[ http://localhost:9000](http://localhost:9000)

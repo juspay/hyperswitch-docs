@@ -2,7 +2,6 @@
 description: All the payment use-cases for marketplace/platforms
 hidden: true
 noIndex: true
-icon: shop
 metaLinks:
   alternates:
     - for-marketplace-platforms.md
@@ -20,40 +19,40 @@ With features like multi-rail payouts, intelligent routing, and Hypersense, Hype
 
 Efficiently process payouts using diverse rails to suit business needs and customer preferences
 
-* [Process payouts via Visa Direct, Mastercard, Same-Day ACH, and more](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/payouts)
+* [Process payouts via Visa Direct, Mastercard, Same-Day ACH, and more](../other-features/connectors/payouts/README.md)
 
 #### Improve conversion rates
 
 Enhance the buyer experience with a seamless checkout
 
-* [Enable express checkout payment option for users](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide/web/node-and-react#id-3.-complete-the-checkout-on-the-client)
-* [Customize your Checkout page](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide/web/customization)
-* [Intelligent routing to improve first attempt authorization rates](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/smart-router/intelligent-routing)
+* [Enable express checkout payment option for users](../integration-guide/payment-experience/payment/web/react-with-rest-api-integration.md)
+* [Customize your Checkout page](../integration-guide/payment-experience/payment/web/customization.md)
+* [Intelligent routing to improve first attempt authorization rates](../integration-guide/workflows/intelligent-routing/README.md)
 
 #### **Optimize payment costs**
 
 Optimize payment costs by ensuring that every transaction flows through the most cost-effective processor, and get actionable insights to reduce costs with AI, along with deeper visibility into transaction fees and anomaly detection.
 
-* [Smart routing](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/smart-router)
-* [AI Ops cost observability with HyperSense](https://docs.hyperswitch.io/explore-hyperswitch/account-management/analytics-and-operations/hypersense-ai-powered-payment-operations)
+* [Smart routing](../other-features/payment-orchestration/smart-router.md)
+* [AI Ops cost observability with HyperSense](../other-features/payments-modules/ai-powered-cost-observability/README.md)
 
 #### Global payment support with no code connector integrations
 
 Reduce weeks or even months of development on payment connector integrations and support for various payment methods with Hyperswitch’s no-code solution.
 
 * [List of 70+ supported connectors and 150+ payment methods](https://hyperswitch.io/pm-list)
-* [How to configure a connector in few clicks](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+* [How to configure a connector in few clicks](../other-features/connectors/activate-connector-on-hyperswitch/README.md)
 
 #### Modular card vaulting options
 
 Fulfill diverse client needs with customizable card vaulting options, including platform-level (unified), PSP-specific, and client-scoped vaulting.
 
-* [Card vaulting and tokenisation](https://docs.hyperswitch.io/features/payment-flows-and-management/tokenization-and-saved-cards)
+* [Card vaulting and tokenisation](../other-features/tokenization-and-saved-cards/README.md)
 
 #### Fully managed compliance and security
 
 Enjoy hassle-free compliance with evolving regulatory standards, maintaining top-notch security without added complexity.
 
-* [Compliance and data security](https://docs.hyperswitch.io/security-and-compliance/overview)
-* [Data privacy](https://docs.hyperswitch.io/security-and-compliance/security)
+* [Compliance and data security](../other-features/security-and-compliance/README.md)
+* [Data privacy](../other-features/security-and-compliance/security.md)
 * [PCI compliance](../other-features/security-and-compliance/pci-compliance.md)

@@ -2,7 +2,6 @@
 description: >-
   Juspay Hyperswitch Vault — secure, modular payment method storage with
   flexible PCI compliance options
-icon: vault
 metaLinks:
   alternates:
     - ./

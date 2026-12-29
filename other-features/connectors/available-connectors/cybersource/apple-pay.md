@@ -51,7 +51,7 @@ We recommend passing these fields when creating the Payment Intent with Hyperswi
 
 * Create an Apple Merchant ID by following the steps mentioned [here](https://docs.hyperswitch.io/integrations/wallets/apple-pay#creating-an-apple-merchantid).
 * Validate your merchant domain by following the steps mentioned [here](https://docs.hyperswitch.io/integrations/wallets/apple-pay#validating-merchant-domain).
-* Create Apple Merchant ID certificates by following the steps mentioned [here](../../../wallets/apple-pay/ios-application.md#creating-apple-merchantid-certificate-and-private-key).
+* Create Apple Merchant ID certificates by following the steps mentioned [here](https://docs.hyperswitch.io/integrations/wallets/apple-pay/ios-application#creating-apple-merchantid-certificate-and-private-key).
 * Log into your CyberSource Console and navigate to `Payment Configuration > Digital Payment Solutions`.
 
 <figure><img src="../../../../.gitbook/assets/Screenshot 2024-03-14 at 3.26.23 PM.png" alt=""><figcaption></figcaption></figure>

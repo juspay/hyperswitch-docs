@@ -1,6 +1,5 @@
 ---
 description: Choose the right routing strategy for your payment traffic
-icon: route
 ---
 
 # Routing Strategies

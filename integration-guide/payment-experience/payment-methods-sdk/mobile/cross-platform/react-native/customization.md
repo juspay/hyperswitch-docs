@@ -1,6 +1,5 @@
 ---
 description: Listen to Card Form SDK events in your React Native integration
-icon: square-sliders-vertical
 ---
 
 # Customization (Payment Methods SDK, React Native)

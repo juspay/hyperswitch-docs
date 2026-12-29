@@ -3,7 +3,6 @@ description: >-
   Configure volume-based, rule-based, or fallback routing strategies to
   distribute payout traffic across multiple processors using the Hyperswitch
   Smart Router.
-icon: swap
 metaLinks:
   alternates:
     - >-
@@ -23,7 +22,7 @@ The Juspay Hyperswitch Smart Router allows you to define logic for distributing 
 
 > **Note:** Routing configurations for payout operations are isolated from payment operations. Modifying payout routing rules will not impact your payment routing logic and vice-versa.
 
-For a conceptual deep dive into the routing engine, refer to the [Smart Router Overview](https://docs.hyperswitch.io/explore-hyperswitch/connectors/payouts/route-your-payout-transactions-using-smart-router).
+For a conceptual deep dive into the routing engine, refer to the [Smart Router Overview](route-your-payout-transactions-using-smart-router.md).
 
 ### Prerequisites
 
@@ -45,9 +44,9 @@ Navigate to Workflow -> Payout Routing in your [Dashboard](https://app.hyperswit
 
 Hyperswitch supports three distinct formats for payout orchestration:
 
-* [Volume-Based Routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing/volume-based-routing): Distribute a percentage of total payout traffic across multiple connectors.
-* [Rule-Based Routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing/rule-based-routing): Create conditional logic to route payouts by supported attributes. Payout rules use the same normalized routing field names as payment rules: `payment_method` and `payment_method_type`. For payouts, `payment_method` always comes from the request's `payout_type`. `payment_method_type` comes from `payout_method_data` when the request carries it, and otherwise falls back to the type of the stored payment method, which is what happens on the saved-method path where no `payout_method_data` is sent. So a rule matching on `payment_method_type` still applies to saved-method payouts; it just reads the stored method's type rather than a request field. See [`make_dsl_input_for_payouts`](https://github.com/juspay/hyperswitch/blob/6fd72e5e6653326acaaf19b5f6aa76a524ff202e/crates/router/src/core/payments/routing.rs#L203-L222).
-* [Default Fallback Routing](https://docs.hyperswitch.io/explore-hyperswitch/workflows/intelligent-routing/default-fallback-routing): Establish a static priority list. If a primary processor is unavailable, the system attempts the payout with the next processor in the sequence.
+* [Volume-Based Routing](https://docs.hyperswitch.io/integration-guide/workflows/intelligent-routing/volume-based-routing): Distribute a percentage of total payout traffic across multiple connectors.
+* [Rule-Based Routing](https://docs.hyperswitch.io/integration-guide/workflows/intelligent-routing/rule-based-routing): Create conditional logic to route payouts by supported attributes. Payout rules use the same normalized routing field names as payment rules: `payment_method` and `payment_method_type`. For payouts, `payment_method` always comes from the request's `payout_type`. `payment_method_type` comes from `payout_method_data` when the request carries it, and otherwise falls back to the type of the stored payment method, which is what happens on the saved-method path where no `payout_method_data` is sent. So a rule matching on `payment_method_type` still applies to saved-method payouts; it just reads the stored method's type rather than a request field. See [`make_dsl_input_for_payouts`](https://github.com/juspay/hyperswitch/blob/6fd72e5e6653326acaaf19b5f6aa76a524ff202e/crates/router/src/core/payments/routing.rs#L203-L222).
+* [Default Fallback Routing](https://docs.hyperswitch.io/integration-guide/workflows/intelligent-routing/default-fallback-routing): Establish a static priority list. If a primary processor is unavailable, the system attempts the payout with the next processor in the sequence.
 
 <table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td></td><td>Volume Based Routing</td><td></td><td><a href="../../../.gitbook/assets/image (71).png">image (71).png</a></td></tr><tr><td></td><td>Rule Based Routing</td><td></td><td><a href="../../../.gitbook/assets/image (72).png">image (72).png</a></td></tr><tr><td></td><td>Default fallback Routing</td><td></td><td><a href="../../../.gitbook/assets/image (73).png">image (73).png</a></td></tr></tbody></table>
 

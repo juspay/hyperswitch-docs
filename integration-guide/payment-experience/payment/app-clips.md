@@ -4,7 +4,6 @@ description: >-
   instantly (via QR code, NFC, or link) to let users complete payments quickly
   without installing the full app.
 noIndex: true
-icon: app-store
 metaLinks:
   alternates:
     - app-clips.md

@@ -2,7 +2,6 @@
 description: >-
   Learn how to safely export your payment data from Hyperswitch to a PCI-DSS
   compliant payment processor.
-icon: left-from-bracket
 metaLinks:
   alternates:
     - export-data-from-hyperswitch.md

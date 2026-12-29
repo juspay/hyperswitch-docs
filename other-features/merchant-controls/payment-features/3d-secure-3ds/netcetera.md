@@ -1,6 +1,5 @@
 ---
 description: Configure Netcetera SDK for external 3DS authentication with Hyperswitch
-icon: link-simple
 metaLinks:
   alternates:
     - netcetera.md

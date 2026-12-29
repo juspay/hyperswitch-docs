@@ -1,6 +1,5 @@
 ---
 description: Improve successful payments by routing traffic to processors with stronger recent authorization performance
-icon: badge-check
 metaLinks:
   alternates:
     - auth-rate-based-routing.md

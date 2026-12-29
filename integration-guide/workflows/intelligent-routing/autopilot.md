@@ -2,7 +2,6 @@
 description: >-
   Let Intelligent Routing self-tune its auth-rate routing from your live traffic
   - no dials to manage - while keeping your manual overrides untouched.
-icon: gauge
 ---
 
 # Autopilot

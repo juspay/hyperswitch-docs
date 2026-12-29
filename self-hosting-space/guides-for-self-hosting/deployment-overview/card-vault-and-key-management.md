@@ -2,7 +2,6 @@
 description: >-
   Enterprise key management configuration for Juspay Hyperswitch Card Vault
   including encryption architecture and HSM integration
-icon: key
 metaLinks:
   alternates:
     - card-vault-and-key-management.md

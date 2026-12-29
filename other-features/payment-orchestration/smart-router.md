@@ -1,7 +1,6 @@
 ---
 description: Infinite control over managing your payments
 hidden: true
-icon: swap
 metaLinks:
   alternates:
     - smart-router.md
@@ -45,8 +44,8 @@ Hyperswitch Smart Router Engine evaluates every payment request against your pre
 
 To test the Smart Router, after activating one rule, we can make a Test Payment using the [Hyperswitch Dashboard](https://app.hyperswitch.io/sdk)
 
-{% content-ref url="/broken/pages/l28HCGRBvHUVXZcSIrCF" %}
-[Broken link](/broken/pages/l28HCGRBvHUVXZcSIrCF)
+{% content-ref url="../connectors/activate-connector-on-hyperswitch/test-a-payment-with-connector.md" %}
+[Try a Payment](../connectors/activate-connector-on-hyperswitch/test-a-payment-with-connector.md)
 {% endcontent-ref %}
 
 <details>

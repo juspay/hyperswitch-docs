@@ -1,6 +1,5 @@
 ---
 description: SDK method details
-icon: dart-lang
 ---
 
 # SDK Reference

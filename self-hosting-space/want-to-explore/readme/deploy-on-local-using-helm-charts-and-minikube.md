@@ -2,7 +2,6 @@
 description: >-
   A step-by-step guide to deploying Hyperswitch locally using Helm and Minikube,
   with setup, access, cleanup, and troubleshooting instructions.
-icon: kubernetes
 metaLinks:
   alternates:
     - deploy-on-local-using-helm-charts-and-minikube.md

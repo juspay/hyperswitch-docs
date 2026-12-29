@@ -1,7 +1,6 @@
 ---
 description: Augment your subscriptions with payments orchestration capabilities
 hidden: true
-icon: arrows-rotate-reverse
 metaLinks:
   alternates:
     - copy-of-subscriptions.md
@@ -172,7 +171,7 @@ The correct flow depends on whether you intend to charge the customer immediatel
 
 **Configuration Parameters :**
 
-* Pass below parameters while calling payments API for [Zero Dollar Auth](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/zero-amount-authorization-1)
+* Pass below parameters while calling payments API for [Zero Dollar Auth](authorizations/zero-amount-authorization-1.md)
 * `setup_future_usage: "off_session"`
 * `amount: 0`
 * `payment_type: "setup_mandate"`
@@ -222,7 +221,7 @@ The correct flow depends on whether you intend to charge the customer immediatel
 
 **Configuration Parameters :**
 
-* Pass below parameters while calling payments API for [Zero Dollar Auth](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/zero-amount-authorization-1)
+* Pass below parameters while calling payments API for [Zero Dollar Auth](authorizations/zero-amount-authorization-1.md)
 * `setup_future_usage: "off_session"`
 * `amount: 0`
 * `payment_type: "setup_mandate"`

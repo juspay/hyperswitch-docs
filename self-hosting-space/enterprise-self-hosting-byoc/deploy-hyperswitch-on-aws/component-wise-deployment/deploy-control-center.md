@@ -2,7 +2,6 @@
 description: >-
   Use the standalone deployment script to deploy Juspay Hyperswitch control
   center on AWS quickly
-icon: building-columns
 metaLinks:
   alternates:
     - deploy-control-center.md
