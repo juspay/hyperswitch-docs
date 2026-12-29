@@ -23,4 +23,4 @@ On connector errors, Prism puts structured error details in the `grpc-status-det
 
 Raw requests can include unmasked headers and bodies. Treat all four fields as sensitive and expose them only to trusted clients. With both flags off, compact error details such as code, message, HTTP status, and connector IDs remain available.
 
-See [config defaults](../../../crates/common/ucs_env/src/configs.rs), [payload gating](../../../crates/common/external-services/src/service.rs), and [gRPC error encoding](../../../crates/common/ucs_env/src/error.rs).
+See [config defaults](https://github.com/juspay/hyperswitch-prism/blob/main/crates/common/ucs_env/src/configs.rs), [payload gating](https://github.com/juspay/hyperswitch-prism/blob/main/crates/common/external-services/src/service.rs), and [gRPC error encoding](https://github.com/juspay/hyperswitch-prism/blob/main/crates/common/ucs_env/src/error.rs).

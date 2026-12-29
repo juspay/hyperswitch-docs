@@ -26,4 +26,4 @@ Checkout.com is a global payment company that provides a gateway, an acquirer an
 4. Your Checkout API key, Processing Channel ID, and Checkout Secret Key are available in your Checkout dashboard under the [Developers section](https://dashboard.sandbox.checkout.com/developers/get-started).
 5. To configure a new webhook endpoint, navigate to the webhooks section of your Checkout dashboard and create a new webhook.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Checkout on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Checkout on Hyperswitch control center.

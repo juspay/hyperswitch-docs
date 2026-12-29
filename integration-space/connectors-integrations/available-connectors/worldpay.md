@@ -73,7 +73,7 @@ Webhook source verification is implemented. Hyperswitch reads the final signatur
 3. Have the connector credentials listed in [Connector-Specific Notes](#connector-specific-notes) ready.
 4. Select all payment methods you wish to use Worldpay for. Ensure these match the ones configured in your Worldpay dashboard.
 
-[Steps to activate Worldpay on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Worldpay on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ***
 

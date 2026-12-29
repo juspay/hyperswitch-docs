@@ -14,7 +14,7 @@ metaLinks:
 
 #### 1. Initialize the Hyperswitch SDK
 
-Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize Juspay Hyperswitch Headless SDK onto your app with your publishable key. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 **Standard Implementation**
 
@@ -187,7 +187,7 @@ function handleSubmit() {
 
 #### 5. Add CVC Collection (Non PCI Approach)
 
-The `CardCVCElement` renders a secure iframe to collect the customer's CVC without exposing sensitive data to your application. You can follow the [React Integration](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/web/react-with-rest-api-integration).
+The `CardCVCElement` renders a secure iframe to collect the customer's CVC without exposing sensitive data to your application. You can follow the [React Integration](react-with-rest-api-integration.md).
 
 ```javascript
 import React, { useState, useEffect } from "react";

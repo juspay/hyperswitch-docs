@@ -28,4 +28,4 @@ Coinbase Commerce is the easiest way to start accepting crypto payments. It prov
 2. You should have a registered Hyperswitch account. You can access your account from the [Hyperswitch dashboard](https://app.hyperswitch.io/register).
 3. The Coinbase API key can be found in your Coinbase dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Coinbase on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Coinbase on Hyperswitch control center.

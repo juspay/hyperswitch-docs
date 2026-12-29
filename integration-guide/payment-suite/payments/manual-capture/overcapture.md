@@ -123,7 +123,7 @@ Normally `amount_to_capture` may not exceed `amount_capturable`, and a capture a
 
 Stripe and Adyen are the connectors declared to support overcapture. On any other connector the requested value is cleared, so `is_overcapture_enabled` comes back empty rather than `false`, and overcapture does not apply whatever you send. If you need overcapture on a different connector, contact the Hyperswitch support team.
 
-Of those two, only Stripe carries overcapture in its own connector implementation today, which is why the example above uses it. The Adyen connector implementation sends no overcapture field and reads no overcapture result, so on that path an Adyen payment can report `is_overcapture_enabled: true` from the fallback described above. Adyen can also be routed through the Unified Connector Service, which does map an overcapture result, so what you get back depends on how your Adyen traffic is routed. Confirm overcapture with Adyen and with your Hyperswitch contact before relying on it; the tracking issue is [juspay/hyperswitch#14275](https://github.com/juspay/hyperswitch/issues/14275).
+Of those two, only Stripe carries overcapture in its own connector implementation today, which is why the example above uses it. The Adyen connector implementation sends no overcapture field and reads no overcapture result, so on that path an Adyen payment can report `is_overcapture_enabled: true` from the fallback described above. Adyen can also be routed through the Unified Connector Service, which does map an overcapture result, so what you get back depends on how your Adyen traffic is routed. Confirm overcapture with Adyen and with your Hyperswitch contact before relying on it.
 
 ### Before you go live
 
