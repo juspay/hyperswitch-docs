@@ -115,6 +115,21 @@ Activating a different configuration replaces the currently active configuration
 
 <figure><img src="../../../.gitbook/assets/decision-engine-rule-based-active.png" alt="Rule-Based list showing USD card routing marked Active, with Stripe as its destination and a Rule activated successfully confirmation."><figcaption><p>Confirm that your configuration is Active and review its conditions and destination processor.</p></figcaption></figure>
 
+### Choose The Processor For One Payment
+
+To create and activate a routing configuration with the API instead of the dashboard, see [Create and activate a payment routing config with the v1 API](README.md#create-and-activate-a-payment-routing-config-with-the-v1-api).
+
+To choose the processor for a single payment without changing the active configuration, send `routing` in `POST /payments` with both the processor name and its `merchant_connector_id`.
+
+```json
+"routing": {
+  "type": "single",
+  "data": { "connector": "authorizedotnet", "merchant_connector_id": "mca_..." }
+}
+```
+
+If `merchant_connector_id` is missing, the server still accepts the request, but the payment doesn't follow your active configuration either: it goes to the profile's default fallback processor. Check `connector` in the response to see which processor took the payment.
+
 ### Example Payment Outcomes
 
 With the Priority example active, payments follow these paths.

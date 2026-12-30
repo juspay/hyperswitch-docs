@@ -90,6 +90,10 @@ For a $0 setup, change the first request to use `"amount": 0` and `"payment_type
 
 If you have a network transaction ID from another processor, send `"off_session": true`, `"payment_method": "card"` and the card's `payment_method_type`. Use `network_transaction_id_and_card_details` as the `recurring_details.type`. Put `network_transaction_id`, `card_number`, `card_exp_month` and `card_exp_year` directly in `recurring_details.data`.
 
+See [Processing MIT payments without a saved payment method](save-a-payment-method/README.md#processing-mit-payments-without-a-saved-payment-method) for a full request body.
+
+If `"payment_method": "card"` is missing, the server answers `400` `IR_39` with `No eligible connector was found for the current payment method configuration`.
+
 #### 2. Zero Dollar Authorization (Mandate-Only Setup)
 
 **Use Case:** Use this for free trials, pay-later models, or delayed billing. This flow validates the payment method details without charging the customer's card.
