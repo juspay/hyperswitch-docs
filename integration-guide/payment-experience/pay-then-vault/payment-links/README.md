@@ -26,7 +26,7 @@ Introducing Payment Links - Seamlessly integrate into Juspay Hyperswitch without
 
 Yes. Your custom domain can be included in the default payment\_link\_config object as part of the business profile update.
 
-This involves adding CNAME records and TLS certificates which ends up being a slightly complex process. Please reach out to our [Support](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-1k6cz4lee-SAJzhz6bjmpp4jZCDOtOIg) to test this feature out with your custom domain.
+This involves adding CNAME records and TLS certificates which ends up being a slightly complex process. Please reach out to our [Support](https://inviter.co/hyperswitch-slack) to test this feature out with your custom domain.
 
 </details>
 

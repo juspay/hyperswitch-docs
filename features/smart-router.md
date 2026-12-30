@@ -36,7 +36,7 @@ Hyperswitch Smart Router Engine evaluates every payment request against your pre
 
 ## How to configure the Smart Router?
 
-[Hyperswitch dashboard](https://app.hyperswitch.io/routing) provides a simple, intuitive UI to configure multiple Routing rules on your dashboard under the **Routing** tab. There are three routing rule formats that Hyperswitch currently supports.\
+[Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/routing) provides a simple, intuitive UI to configure multiple Routing rules on your dashboard under the **Routing** tab. There are three routing rule formats that Hyperswitch currently supports.\
 \
 
 

@@ -31,7 +31,7 @@ Juspay Hyperswitch acts as a stateless integration layer. You can utilise our [C
 
 | Capability        | Description                                                                                     | Reference                                                                                                |
 | ----------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Unified Schema    | Maps disparate upstream APIs (Stripe, Adyen, Checkout.com) into a single Request/Response Model | [Payment Intent Flow](https://api-reference.hyperswitch.io/v1/payments/payments--create#payments-create) |
+| Unified Schema    | Maps disparate upstream APIs (Stripe, Adyen, Checkout.com) into a single Request/Response Model | [Payment Intent Flow](https://api-reference.hyperswitch.io/v1/payments/payments--create) |
 | Rapid Expansion   | Enable local payment methods (LPMs) like Klarna, WeChat Pay, or Afterpay via configuration      | [Supported Connectors](https://hyperswitch.io/integrations)                                              |
 | Open Contribution | Fork the repo, add a connector, and run it locally or contribute back                           | [Open Source](https://github.com/juspay/hyperswitch)                                                     |
 
@@ -46,7 +46,7 @@ Juspay Hyperswitch supports a "Bring Your Own Cloud" model. You can deploy the e
 | Capability         | Description                                                                                                                            | Reference                                                                                                        |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Zero Data Egress   | Sensitive card data (PAN) never leaves your infrastructure; you maintain full ownership of logs and database                           | [Self-Managed Guide](https://docs.hyperswitch.io/self-hosting/enterprise-self-hosting-byoc/deploy-hyperswitch-on-aws) |
-| Compliance Control | Define TLS Termination (the point where encrypted traffic is decrypted) and key management strategies using AWS KMS or HashiCorp Vault | [Security Architecture](https://github.com/juspay/hyperswitch/blob/main/docs/architecture.md#security)           |
+| Compliance Control | Define TLS Termination (the point where encrypted traffic is decrypted) and key management strategies using AWS KMS or HashiCorp Vault | [Security Architecture](https://docs.hyperswitch.io/learn-more/operations/security-and-compliance/security)           |
 | No Vendor Lock-in  | You host the code, so you are not dependent on an external vendor's uptime or roadmap                                                  | [Open Source](https://github.com/juspay/hyperswitch)                                                             |
 
 ***
@@ -91,12 +91,12 @@ Juspay Hyperswitch provides a [standalone Vault Service](../../other-features/to
 
 Some Fintechs only need to control specific parts of the lifecycle—like issuing refunds or capturing authorized funds—without routing the initial checkout through Hyperswitch.
 
-Use our [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay#relay-create) to interact with underlying processors directly. This "passthrough" mode lets you leverage Juspay Hyperswitch's unified API for post-payment operations while keeping your existing checkout flow intact.
+Use our [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay) to interact with underlying processors directly. This "passthrough" mode lets you leverage Juspay Hyperswitch's unified API for post-payment operations while keeping your existing checkout flow intact.
 
 | Capability           | Description                                                                                                               | Reference                                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Unified Refunds      | Issue a refund by passing the `connector_resource_id`; we handle the upstream API call and return a standardised response | [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay#relay-create)                              |
-| State Reconciliation | Poll the status of any transaction across any connected processor using a single API endpoint                             | [Transaction Status](https://api-reference.hyperswitch.io/v1/payments/payments--retrieve#payments-retrieve) |
+| Unified Refunds      | Issue a refund by passing the `connector_resource_id`; we handle the upstream API call and return a standardised response | [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay)                              |
+| State Reconciliation | Poll the status of any transaction across any connected processor using a single API endpoint                             | [Transaction Status](https://api-reference.hyperswitch.io/v1/payments/payments--retrieve) |
 
 ***
 

@@ -37,7 +37,7 @@ For this step you would need the following from your AWS account
 3. Secret Access Key
 4. Session Token (if you have MFA set up)
 
-You can create or manage your access keys from `IAM > Users` inside your AWS Console. For more information, [click here](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey)
+You can create or manage your access keys from `IAM > Users` inside your AWS Console. For more information, [click here](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-key-self-managed.html#Using_CreateAccessKey)
 
 Once you have the keys run the below command
 

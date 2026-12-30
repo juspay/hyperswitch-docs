@@ -37,7 +37,7 @@ const hyperswitch = require('hyperswitch')('snd_efe...');
 
 hyperswitch.paymentIntents.create(
   {
-    // Refer the request body of payments from this API https://app.swaggerhub.com/apis-docs/bernard-eugine/HyperswitchAPI/0.0.1#/Payments/Create%20a%20Payment
+    // Refer the request body of payments from this API https://api-reference.hyperswitch.io/v1/payments/payments--create
     amount: 10000,
     currency: "USD",
     capture_method: "automatic",
@@ -104,7 +104,7 @@ const hyperswitch = new Hyperswitch('snd_efe...');
 
 const payments_response = await hyperswitch.paymentIntents.create(
   {
-    // Refer the request body of payments from this API https://app.swaggerhub.com/apis-docs/bernard-eugine/HyperswitchAPI/0.0.1#/Payments/Create%20a%20Payment
+    // Refer the request body of payments from this API https://api-reference.hyperswitch.io/v1/payments/payments--create
     amount: 10000,
     currency: "USD",
     capture_method: "automatic",
@@ -172,7 +172,7 @@ There is a sample server code that uses the node sdk. Below are the available fu
 | Customers       | <ul><li>Create a customer</li><li>Retrieve a customer</li><li>Delete a customer</li></ul>                                                  |
 | Payment Methods | <ul><li>Create a payment method</li><li>List customer's payment methods</li><li>List merchant's payment methods</li></ul>                  |
 
-The request body(req.body) for all API's below can be referred from [API reference](https://app.swaggerhub.com/apis-docs/bernard-eugine/HyperswitchAPI/0.0.1)
+The request body(req.body) for all API's below can be referred from [API reference](https://api-reference.hyperswitch.io/introduction)
 
 ```js
 const express = require("express");
@@ -186,7 +186,7 @@ const hyperswitch = require('@juspay-tech/hyperswitch-node')('snd_b8df3xxx......
 app.use(express.static("public"));
 app.use(express.json());
 
-// The request body(req.body) for all API's below can be referred from https://app.swaggerhub.com/apis-docs/bernard-eugine/HyperswitchAPI/0.0.1
+// The request body(req.body) for all API's below can be referred from https://api-reference.hyperswitch.io/introduction
 
 // Customer API
 

@@ -32,8 +32,6 @@ Your payment experience will load faster, because Hyperswitch eliminates the nec
 
 _How?_ Hyperswitch is standalone PCI compliant for accepting and storing card information, thus eliminating the need to load javascript libraries of multiple payment processors.
 
-[Check out our demo store](https://hswpdemo.store/)
-
 #### Future proofing
 
 With Hyperswitch private card vault, your business can exercise complete control of your customers' cards on file. No payment processor can put you in a precarious situation by simply blocking your payments, or by increasing processing fees. With the Hyperswitch dashboard, you can add/switch payment processors on the go.

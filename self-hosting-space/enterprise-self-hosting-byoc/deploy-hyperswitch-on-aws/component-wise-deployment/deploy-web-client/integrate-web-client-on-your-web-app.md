@@ -14,7 +14,7 @@ In this section, you will learn to integrate the web client on your web app
 Assuming that the web client is hosted successfully, you can now integrate the web client on your HTML web app with the following steps.
 
 {% hint style="info" %}
-If your web app is in other tech stack (for eg., React, Angular, etc.), you can follow our [documentation](https://app.gitbook.com/o/JKqEWJaaVJcFy28N5Z3d/s/kf7BGdsPkCw9nalhAIlE/) for reference integrations.
+If your web app is in other tech stack (for eg., React, Angular, etc.), you can follow our [documentation](https://docs.hyperswitch.io/integration-guide/web) for reference integrations.
 {% endhint %}
 
 ### 1. Build checkout page on the client <a href="#id-2-build-checkout-page-on-the-client" id="id-2-build-checkout-page-on-the-client"></a>

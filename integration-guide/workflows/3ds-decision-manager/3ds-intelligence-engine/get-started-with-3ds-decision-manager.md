@@ -36,6 +36,6 @@ For example: If you wish to enforce 3DS for transactions over $100, you can defi
 <figure><img src="../../../../.gitbook/assets/3ds-rule_example.png" alt="Example active 3DS rule: if the amount is greater than 100 and the currency is USD, request 3DS"><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
-* Rules set in the **3DS Decision Manager** can be overridden if an explicit value is passed in the `/payments` request using the `authentication_type` parameter. ([API Reference](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type))
+* Rules set in the **3DS Decision Manager** can be overridden if an explicit value is passed in the `/payments` request using the `authentication_type` parameter. ([API Reference](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type-one-of-0))
 * Some processors may mandate 3DS regardless of your configuration.
 {% endhint %}

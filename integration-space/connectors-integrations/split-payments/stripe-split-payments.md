@@ -54,7 +54,7 @@ The response includes charge details for [Split Settlements](https://docs.hypers
 
 ### Split Refunds via Hyperswitch
 
-For [Refunds](https://api-reference.hyperswitch.io/v1/refunds/refunds--create#refunds-create), include the appropriate split refund configuration based on the original `charge_type`.
+For [Refunds](https://api-reference.hyperswitch.io/v1/refunds/refunds--create), include the appropriate split refund configuration based on the original `charge_type`.
 
 **1. For "charge\_type": "direct"**
 

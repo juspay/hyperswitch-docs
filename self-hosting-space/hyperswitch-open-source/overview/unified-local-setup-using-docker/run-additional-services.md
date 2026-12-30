@@ -40,4 +40,4 @@ You can run the **scheduler, data and monitoring services** by specifying suitab
     docker compose --profile scheduler --profile monitoring up -d
     ```
 
-Once the services have been confirmed to be up and running, you can proceed with [trying out our APIs](run-additional-services.md#try-out-our-apis).
+Once the services have been confirmed to be up and running, you can proceed with [trying out our APIs](../local-setup-using-individual-components/backend/try-out-apis.md).

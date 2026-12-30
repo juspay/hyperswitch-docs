@@ -26,16 +26,6 @@ Launch a ready-to-use Control Center test environment. No setup required, just l
 
 </details>
 
-<details>
-
-<summary><strong>Hosted playground environment (pre-configured)</strong></summary>
-
-[Explore playground →](https://app.hyperswitch.io/hsdemo/)
-
-Try all our product features in a pre-configured playground environment
-
-</details>
-
 ### Try Hyperswitch Deployment Quickly
 
 #### Deploy using Docker or Helm charts in local or a cloud environment:

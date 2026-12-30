@@ -17,7 +17,7 @@ Juspay Hyperswitch supports a wide range of parameters through the Payments Crea
 
 ### Card Payment Flow Configurations
 
-Hyperswitch enables multiple card payment configurations designed to support a wide range of industry-specific use cases through the unified [Payment Confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#payments-confirm) request.
+Hyperswitch enables multiple card payment configurations designed to support a wide range of industry-specific use cases through the unified [Payment Confirm](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request.
 
 <figure><img src="../.gitbook/assets/Juspay hyperswitch - Architecture deepdive (6).png" alt="Hyperswitch card payment flow configurations diagram"><figcaption></figcaption></figure>
 

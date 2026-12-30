@@ -184,7 +184,7 @@ MITs are initiated by invoking the [`/payments`](https://api-reference.hyperswit
 
 Submit the Hyperswitch generated payment\_method\_id to process the MIT transaction. Depending on the merchant configurations the MIT will be processed with the same PSP or with a different PSP.
 
-#### [**Processor Payment Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-3)
+#### [**Processor Payment Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details)
 
 Submit a processor-issued token that represents the previously authorized payment instrument.
 
@@ -206,11 +206,11 @@ Contact Stripe support to request the following.
 * Explain your use case: enabling cross-processor MIT payments using network transaction IDs from card schemes
 {% endhint %}
 
-#### [**Network Transaction ID with Network Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-5) **:**
+#### [**Network Transaction ID with Network Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) **:**
 
 Submit the network transaction identifier in combination with the corresponding network tokenized card credentials.
 
-#### [**Limited Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-6) **:**
+#### [**Limited Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) **:**
 
 Use a reduced card data set captured at the time of subscription creation to authorize subsequent MITs.
 

@@ -348,7 +348,7 @@
 * [Postman Collection](https://www.postman.com/hyperswitch/hyperswitch-development/overview)
 * [Connectors Supported](https://juspay.io/integrations)
 * [Hyperswitch Status](https://status.hyperswitch.io/)
-* [Release Notes](https://hyperswitch.io/release-notes)
+* [Release Notes](https://github.com/juspay/hyperswitch/releases)
 * [Blog](https://hyperswitch.io/blog)
 * [Frequently Asked Questions](learn-more/frequently-asked-questions.md)
 * [Testing Payments](learn-more/test-payments-through-newman-wrapped-in-rust.md)

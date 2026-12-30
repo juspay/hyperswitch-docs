@@ -68,7 +68,7 @@ Webhook source verification is implemented. Hyperswitch reads the final signatur
 
 #### Prerequisites
 
-1. You need to be registered with Worldpay. Sign up at [worldpay.com](https://online.worldpay.com/).
+1. You need to be registered with Worldpay. Sign up at [worldpay.com](https://www.worldpay.com/).
 2. You should have a registered Hyperswitch account, accessible from the [Hyperswitch control center](https://app.hyperswitch.io/).
 3. Have the connector credentials listed in [Connector-Specific Notes](#connector-specific-notes) ready.
 4. Select all payment methods you wish to use Worldpay for. Ensure these match the ones configured in your Worldpay dashboard.

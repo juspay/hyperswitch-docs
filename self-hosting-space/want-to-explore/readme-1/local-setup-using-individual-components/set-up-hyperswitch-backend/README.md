@@ -34,14 +34,14 @@ This setup is meant for development. If you want a quick trial of Hyperswitch (w
     ```
 
     This will compile the payments router, the primary component within hyperswitch and then start it. Depending on the specifications of your machine, compilation can take around 15 minutes.
-5. (Optional) You can also choose to [start the scheduler and/or monitoring services](./#running-additional-services) in addition to the payments router.
+5. (Optional) You can also choose to [start the scheduler and/or monitoring services](../../unified-local-setup-using-docker/run-additional-services.md) in addition to the payments router.
 6.  Verify that the server is up and running by hitting the health endpoint:
 
     ```bash
     curl --head --request GET 'http://localhost:8080/health'
     ```
 
-    If the command returned a `200 OK` status code, proceed with [trying out our APIs](./#try-out-our-apis).
+    If the command returned a `200 OK` status code, proceed with [trying out our APIs](try-out-apis.md).
 
 ### Set up a Rust environment and other dependencies
 

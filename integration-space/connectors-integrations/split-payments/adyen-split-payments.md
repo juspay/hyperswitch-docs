@@ -109,7 +109,7 @@ Hyperswitch enforces several validation rules:
 
 ### Split Adyen Refunds via Juspay Hyperswitch
 
-In the [refund create request](https://api-reference.hyperswitch.io/v1/refunds/refunds--create#refunds-create), include the following according to your split rule.
+In the [refund create request](https://api-reference.hyperswitch.io/v1/refunds/refunds--create), include the following according to your split rule.
 
 ```json
 {
