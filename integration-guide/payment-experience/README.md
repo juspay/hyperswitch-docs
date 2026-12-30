@@ -15,27 +15,27 @@ Optimize your payments integration and unlock higher revenue with the Optimized 
 
 Use Hyperswitch to accept payments for your business globally. The below variations allow you to learn about the different integration options available
 
-[**Accept payments without code**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/payment-links)
+[**Accept payments without code**](https://docs.hyperswitch.io/integration-guide/integration-type/payment-links)
 
 Use payment links to accept payments without building any integration onto a website or an app.
 
-[**Build a checkout**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/web)
+[**Build a checkout**](https://docs.hyperswitch.io/integration-guide/web)
 
-Integrate the checkout in your website and [customize](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/web/customization) it as per your requirements.
+Integrate the checkout in your website and [customize](https://docs.hyperswitch.io/integration-guide/web/customization) it as per your requirements.
 
-[**Build advanced integration**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/web/headless)
+[**Build advanced integration**](https://docs.hyperswitch.io/integration-guide/payment-flow/payment-method-card/web/headless)
 
 Use our headless SDK to have full control over your checkout while using the payment-related functionalities in a decoupled architecture.
 
-[**Build an in-app integration**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/mobile)
+[**Build an in-app integration**](https://docs.hyperswitch.io/integration-guide/mobile)
 
-Use our mobile SDK to accept payments in [Android](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/mobile/android) or [iOS](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/mobile/ios) apps.
+Use our mobile SDK to accept payments in [Android](https://docs.hyperswitch.io/integration-guide/mobile/android) or [iOS](https://docs.hyperswitch.io/integration-guide/mobile/ios) apps.
 
-[**Build an APM-only integration**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/enable-alternate-payment-method-widgets)
+[**Build an APM-only integration**](https://docs.hyperswitch.io/integration-guide/payment-flow/payment-method-card/enable-alternate-payment-method-widgets)
 
 Use our Alternate Payment Method widget (APM widget) to power the global APMs in the unified format. This augments your existing checkout in a low code manner.
 
-[**Build a Vault SDK integration**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment-method)
+[**Build a Vault SDK integration**](https://docs.hyperswitch.io/integration-guide/payment-flow/payment-method-card/vault-then-pay)
 
 Use our Vault SDK to tokenize the card first and then proceed with payment using a vault token. The Vault SDK is flexible to work with [Hyperswitch unified payments API](https://api-reference.hyperswitch.io/v1/payments/payments--create) as well as the [Proxy or forwarding](https://api-reference.hyperswitch.io/v2/proxy/proxy-v1) API of Hyperswitch
 

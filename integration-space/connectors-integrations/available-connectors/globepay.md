@@ -37,7 +37,7 @@ Provide the **Partner Code** and **Credential Code** from [`globepay.connector_a
 
 ### Before you start
 
-Create or sign in to your [GlobePay account](https://www.globepay.co/services/) and obtain the **Partner Code** and **Credential Code**. GlobePay appears in the control center list ([`connectorList`](https://github.com/juspay/hyperswitch-control-center/blob/ecca16a27cb6acb336569ea30714fa05d867c765/src/screens/Connectors/ConnectorUtils.res#L89-L205)). Then follow [Activate a connector on Hyperswitch](../activate-connector-on-hyperswitch/README.md).
+Create or sign in to your [GlobePay account](https://pay.globepay.co/) and obtain the **Partner Code** and **Credential Code**. GlobePay appears in the control center list ([`connectorList`](https://github.com/juspay/hyperswitch-control-center/blob/ecca16a27cb6acb336569ea30714fa05d867c765/src/screens/Connectors/ConnectorUtils.res#L89-L205)). Then follow [Activate a connector on Hyperswitch](../activate-connector-on-hyperswitch/README.md).
 
 ### Payment flow
 

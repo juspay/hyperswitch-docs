@@ -88,7 +88,7 @@ The customer-facing subscription management interface allows the customers to mo
 The payment made for subscriptions can fail
 
 * **When customer is present in the flow** - The user will retry the payment using same or different payment method
-* **When customer is not present in the flow** - Once the merchant receives payment failed notification from Hyperswitch, they need to update the same with their subscription provider. All subscription providers have their own retry logics (default or configured by the merchant). Their retry logic will then send retry payment webhooks to the merchant. The merchant needs to consume the webhook and retrigger the payment with Hyperswitch ([more details](subscriptions.md#what-subscription-use-cases-do-we-support))
+* **When customer is not present in the flow** - Once the merchant receives payment failed notification from Hyperswitch, they need to update the same with their subscription provider. All subscription providers have their own retry logics (default or configured by the merchant). Their retry logic will then send retry payment webhooks to the merchant. The merchant needs to consume the webhook and retrigger the payment with Hyperswitch ([more details](subscriptions.md#use-cases-supported))
 
 ### Subscription reminder emails
 

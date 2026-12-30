@@ -97,7 +97,7 @@ To disable Juspay Hyperswitch branding in the SDK, you may set the `disableBrand
 configuration.disableBranding = true
 ```
 
-Finally, you can pass the object of PaymentSheetParams to `initPaymentSheet` as shown in the previous [section](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/mobile/cross-platform/flutter/pages/ebHaowJXpQAe8i2eaL8X#id-3.3-collect-payment-details).
+Finally, you can pass the object of PaymentSheetParams to `initPaymentSheet` as shown in the previous [section](flutter-with-rest-api-integration.md#id-3.-complete-the-checkout-on-the-client).
 
 {% hint style="info" %}
 Note: To support dark mode, pass objects of `ColorsObject` class for both light and dark colors to constructor of `DynamicColors` class like below.

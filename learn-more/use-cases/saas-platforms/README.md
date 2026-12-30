@@ -27,7 +27,7 @@ Juspay Hyperswitch acts as a Connector Abstraction Layer. You integrate our chec
 
 | Feature               | Description                                                          | Reference                                                                                                        |
 | --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Unified API           | Normalises 300+ processor APIs into a single Payment Intent Flow     | [Payment Intent Flow](https://api-reference.hyperswitch.io/v1/payments/payments--create#payments-create)         |
+| Unified API           | Normalises 300+ processor APIs into a single Payment Intent Flow     | [Payment Intent Flow](https://api-reference.hyperswitch.io/v1/payments/payments--create)         |
 | Zero-Code Integration | New processors added via configuration, not code                     | [Supported Connectors](https://juspay.io/integrations)                                                           |
 | Deployment Model      | Self-hosted (run in your infrastructure) or SaaS (managed by Juspay) | [Deployment Options](https://docs.hyperswitch.io/self-hosting/hyperswitch-open-source/deploy-hyperswitch-on-aws) |
 | Integration Model     | SDK (embedded checkout UI) or API (backend-only integration)         | [Platform Capabilities](https://docs.hyperswitch.io/explore-hyperswitch)                                         |
@@ -58,11 +58,11 @@ Additional capabilities:
 
 Manual onboarding via a control center is an operational bottleneck. To scale, platforms need to provision sub-accounts, inject credentials, and configure webhooks programmatically at the moment of signup.
 
-Treat account onboarding as an API call, not a support ticket. Juspay Hyperswitch exposes [Management APIs](https://api-reference.hyperswitch.io/v1/merchant-account/merchant-account--create#merchant-account-create) to fully automate the lifecycle.
+Treat account onboarding as an API call, not a support ticket. Juspay Hyperswitch exposes [Management APIs](https://api-reference.hyperswitch.io/v1/merchant-account/merchant-account--create) to fully automate the lifecycle.
 
 | Capability         | Description                                                                                  | API Reference                                                                                                                                          |
 | ------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Instant Onboarding | Create a new account entity and inject their processor API keys                              | [Connector Configuration API](https://api-reference.hyperswitch.io/v1/merchant-connector-account/merchant-connector--create#merchant-connector-create) |
+| Instant Onboarding | Create a new account entity and inject their processor API keys                              | [Connector Configuration API](https://api-reference.hyperswitch.io/v1/merchant-connector-account/merchant-connector--create) |
 | Flexible Liability | Support MoR models (platform holds funds) and Connected Account models (account holds funds) | [Account Management](https://docs.hyperswitch.io/explore-hyperswitch/account-management/multiple-accounts-and-profiles)                                |
 
 #### Example: Create an account
@@ -142,7 +142,7 @@ Juspay Hyperswitch standardises the chaotic "Day 2" operations into a clean, uni
 | -------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Universal Webhooks   | Ingests disparate events and transforms them into a Standardised Webhook Schema                                     | [Webhooks](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/webhooks) |
 | Dispute Management   | Normalises the Disputes Lifecycle so you can surface evidence submission flows in your SaaS control center          | [Disputes](https://docs.hyperswitch.io/explore-hyperswitch/account-management/disputes)               |
-| Stateless Operations | Trigger refunds or voids using Relay APIs, even if the original payment wasn't processed through Juspay Hyperswitch | [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay#relay-create)                        |
+| Stateless Operations | Trigger refunds or voids using Relay APIs, even if the original payment wasn't processed through Juspay Hyperswitch | [Relay APIs](https://api-reference.hyperswitch.io/v1/relay/relay)                        |
 
 ***
 

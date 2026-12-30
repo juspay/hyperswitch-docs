@@ -38,9 +38,9 @@ Simulate a successful test card payment with the following credentials
 | Checkout        | 4242424242424242 | 12/25 | 100 | [Click here](https://www.checkout.com/docs/testing/test-cards)                                              |
 | Fiserv          | 4005550000000019 | 02/35 | 123 | -                                                                                                           |
 | Global Payments | 4263970000005262 | 12/25 | 100 | [Click here](https://developer.globalpay.com/resources/test-card-numbers)                                   |
-| Nuvei           | 4444333322221111 | 12/25 | 123 | [Click here](https://helpdesk.nuvei.com/doku.php?id=developer:integration_docs:testing-guide)               |
+| Nuvei           | 4444333322221111 | 12/25 | 123 | [Click here](https://docs.nuvei.com/documentation/integration/testing/testing-cards/)               |
 | Stripe          | 4242424242424242 | 12/25 | 100 | [Click here](https://stripe.com/docs/testing#cards)                                                         |
-| Worldline       | 4012000033330026 | 12/25 | 123 | [Click here](https://epayments.developer-ingenico.com/documentation/testcases/detail/visa)                  |
+| Worldline       | 4012000033330026 | 12/25 | 123 | [Click here](https://docs.direct.worldline-solutions.com/en/integration/how-to-integrate/test-cases/index)                  |
 
 **Dummy Connector test cards**
 

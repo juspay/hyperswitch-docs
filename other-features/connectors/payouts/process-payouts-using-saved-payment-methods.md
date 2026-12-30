@@ -22,11 +22,11 @@ Payment methods are persisted in the [Hyperswitch Vault](../../../integration-gu
 
 ### Retrieving Saved Methods
 
-To process a payout, fetch the identifiers for a customer's saved methods via the [List Payment Methods API](https://api-reference.hyperswitch.io/v1/payment-methods/payment-method--retrieve#payment-method-retrieve). The response includes a `payment_token` required for transaction processing.
+To process a payout, fetch the identifiers for a customer's saved methods via the [List Payment Methods API](https://api-reference.hyperswitch.io/v1/payment-methods/payment-method--retrieve). The response includes a `payment_token` required for transaction processing.
 
 ### Executing the Payout
 
-The `payment_token` is passed in the [Payouts Create](https://api-reference.hyperswitch.io/v1/payouts/payouts--create#payouts-create) request to trigger the fund transfer using the customer's vaulted credentials.
+The `payment_token` is passed in the [Payouts Create](https://api-reference.hyperswitch.io/v1/payouts/payouts--create) request to trigger the fund transfer using the customer's vaulted credentials.
 
 ### Setup and Integration
 

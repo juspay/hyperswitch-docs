@@ -27,19 +27,19 @@ This section covers the steps to setup Juspay payment app through Saleor
 
 [Sign up](https://sandbox.portal.juspay.in/) to Hypercheckout dashboard and navigate to `Payments > PG Control Centre` to configure payment gateways and enable various Payment Methods.
 
-> **Note:** While configuring payment gateways, please ensure that you also set up it's webhook with Hypercheckout dashboard [refer](https://docs.juspay.in/resources/docs/common-resources/webhooks#Configuring-Webhooks).
+> **Note:** While configuring payment gateways, please ensure that you also set up it's webhook with Hypercheckout dashboard [refer](https://docs.juspay.in/resources/docs/common-resources/webhooks#configuring-webhooks).
 
 Juspay Saleor app relies on these webhooks to update the payment status accurately and in real-time.
 
 #### 2. Sign up to Saleor dashboard
 
-Sign up to [Saleor](https://auth.saleor.io/realms/saleor-cloud/login-actions/registration?client_id=cloud-console\&tab_id=ZC70teubjvo), set up a new project, and tailor your store to meet your unique needs.
+Sign up to [Saleor](https://cloud.saleor.io/signup), set up a new project, and tailor your store to meet your unique needs.
 
 ### 1. Setting up the Juspay App on your Saleor Dashboard
 
 #### 1.1 Install the App
 
-1. To access the Juspay Saleor Payment App, [click here](https://live.hyperswitch.io/saleor). You will be directed to a form where you can enter your Saleor API URL.
+1. Open the Juspay Saleor Payment App. You will be directed to a form where you can enter your Saleor API URL.
 
 <figure><img src="../../../.gitbook/assets/juspaySaleorInstall.png" alt=""><figcaption></figcaption></figure>
 
@@ -65,7 +65,7 @@ Sign up to [Saleor](https://auth.saleor.io/realms/saleor-cloud/login-actions/reg
 3. Click on `Save Configuration`
 4. Once you save the configuration, You will be provided with a webhook URL, please update it in your [Hyperswitch dashboard](../../../integration-guide/webhooks.md)
 
-> **Note:** To customize, your payment page. Please contact [Hyperswitch support](https://hyperswitch-io.slack.com/join/shared_invite/zt-2jqxmpsbm-WXUENx022HjNEy~Ark7Orw#/shared-invite/email)
+> **Note:** To customize, your payment page. Please contact [Hyperswitch support](https://inviter.co/hyperswitch-slack)
 
 **1.2.2 Configure for Indian payments**
 

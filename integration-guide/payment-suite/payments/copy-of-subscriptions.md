@@ -346,13 +346,13 @@ Hyperswitch supports decoupled transaction flows, allowing Merchant-Initiated Tr
 
 MITs are initiated by invoking the [`/payments`](https://api-reference.hyperswitch.io/v1/payments/payments--create) API with `off_session: true` and providing the available reference data in the `recurring_details` object. Depending on the artifacts available in your system, one of the following approaches can be used:
 
-[**Processor Payment Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-3) **:** Submit a processor-issued token that represents the previously authorized payment instrument.
+[**Processor Payment Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) **:** Submit a processor-issued token that represents the previously authorized payment instrument.
 
-[**Network Transaction ID with Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-4) : Provide the original network transaction identifier along with the associated primary card data required for authorization.
+[**Network Transaction ID with Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) : Provide the original network transaction identifier along with the associated primary card data required for authorization.
 
-[**Network Transaction ID with Network Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-5) **:** Submit the network transaction identifier in combination with the corresponding network tokenized card credentials.
+[**Network Transaction ID with Network Token**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) **:** Submit the network transaction identifier in combination with the corresponding network tokenized card credentials.
 
-[**Limited Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#option-6) **:** Use a reduced card data set captured at the time of subscription creation to authorize subsequent MITs.
+[**Limited Card Data**](https://api-reference.hyperswitch.io/v1/payments/payments--confirm#body-recurring-details) **:** Use a reduced card data set captured at the time of subscription creation to authorize subsequent MITs.
 
 ### FAQs
 

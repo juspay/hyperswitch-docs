@@ -11,12 +11,12 @@ metaLinks:
 
 ### Control the 3DS flows
 
-In a typical [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type) flow that triggers 3DS:
+In a typical [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type-one-of-0) flow that triggers 3DS:
 
 1. The user enters their payment information, which confirms a Payment, or attaches a Payment Method to a Customer.
 2. Hyperswitch assesses if the transaction supports and requires 3DS intelligence engine, and other criteria.
 
-To invoke 3DS through the underlying PSP pass the below parameter in the [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type) call:
+To invoke 3DS through the underlying PSP pass the below parameter in the [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create#body-authentication-type-one-of-0) call:
 
 ```javascript
 // Set authentication type in the Payments call

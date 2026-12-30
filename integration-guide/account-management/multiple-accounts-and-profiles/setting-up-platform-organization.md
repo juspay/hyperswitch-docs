@@ -33,7 +33,7 @@ After creation, the dashboard automatically switches to your new Platform Organi
 ***
 
 {% hint style="info" %}
-To convert your existing organization to a platform organization, please contact your administrator. This action requires elevated permissions and cannot be performed directly. Contact us for further assistance on [Slack](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-2jqxe307y-UkEVSiSMHgoXsBhu4eLlzQ), via [Contact Us](https://hyperswitch.io/contact-us), or email us at [support.global@juspay.io](mailto:support.global@juspay.io).
+To convert your existing organization to a platform organization, please contact your administrator. This action requires elevated permissions and cannot be performed directly. Contact us for further assistance on [Slack](https://inviter.co/hyperswitch-slack), via [Contact Us](https://hyperswitch.io/contact-us), or email us at [support.global@juspay.io](mailto:support.global@juspay.io).
 {% endhint %}
 
 ***

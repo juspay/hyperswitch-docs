@@ -99,11 +99,11 @@ For available options, refer to the API reference [**here**](https://api-referen
 
 Choose a layout for the details section of the payment links.
 
-Please reach out to our [**Support**](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-2wpd0of0y-j61LQxcOsUEAeNMgFnSmxg) for adding any custom layouts needed for this.
+Please reach out to our [**Support**](https://inviter.co/hyperswitch-slack) for adding any custom layouts needed for this.
 
 **SDK layout**
 
-Configure layout for the payment widget of the payment links. For a list of available options, refer to this section - [**SDK layouts**](https://sites.gitbook.com/preview/site_gbSsq/~/revisions/Bk4ZQ060dHFoocGBrSEZ/integration-guide/payment-experience/payment/payment-links/pages/wh9FmgOtGk5Wc1Wa41z3#id-1.-layouts).
+Configure layout for the payment widget of the payment links. For a list of available options, refer to this section - [**SDK layouts**](https://docs.hyperswitch.io/integration-guide/web/customization#id-1.-layouts).
 
 **Render only payment widget**
 
@@ -187,7 +187,7 @@ A boolean value for toggling the visibility of Juspay Hyperswitch branding in th
 
 Use the API to configure payment link settings at the business profile level. These settings are automatically applied to any payment link created for the associated profile.
 
-Refer to API reference for updating business profile [here](https://api-reference.hyperswitch.io/v1/business-profile/business-profile--update#response-payment-link-config).
+Refer to API reference for updating business profile [here](https://api-reference.hyperswitch.io/v1/business-profile/business-profile--update#response-payment-link-config-one-of-0).
 
 ```bash
 curl --location '{{BASE_URL}}/account/{{MERCHANT_ID}}/business_profile/{{PROFILE_ID}}' \

@@ -51,7 +51,7 @@ Our [GitHub repo](https://github.com/juspay/hyperswitch?utm_source=chatgpt.com) 
 
 #### 💬 Slack
 
-For real-time conversations, join the [Hyperswitch Slack](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-39d4w0043-CgAyb75Kn0YldNyZpd8hWA).
+For real-time conversations, join the [Hyperswitch Slack](https://inviter.co/hyperswitch-slack).
 
 * Chat with maintainers and contributors
 * Find answers quickly
@@ -74,6 +74,6 @@ Slack is our most active space! Please drop in and say hi!
 👉 **Start your journey today:**
 
 * ⭐ [Star us on GitHub](https://github.com/juspay/hyperswitch?utm_source=chatgpt.com)
-* 💬 [Join the Slack community](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-39d4w0043-CgAyb75Kn0YldNyZpd8hWA)
+* 💬 [Join the Slack community](https://inviter.co/hyperswitch-slack)
 * 🗓️ [Register for the next Community Sync](https://www.linkedin.com/company/90383802/admin/notifications/all/?viewEvents=true)
 * 📺 [Join Office Hours](https://meet.google.com/grq-pxuh-zvr)

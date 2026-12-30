@@ -61,6 +61,6 @@ For role-based access details, see [Manage Your Team](../manage-your-team.md).
 
 ### Next Steps
 
-* Run your first payment: [Quick Start: Make a Payment](quick-start.md#5.-make-a-payment).
+* Run your first payment: [Quick Start: Make a Payment](quick-start.md#id-5.-make-a-payment).
 * Understand the Org / Merchant / Profile hierarchy in depth: [Organization, Merchant Account, and Business Profile](hyperswitch-account-structure.md).
 * Considering a Platform setup instead: [Pick the Right Setup for Your Business](pick-the-right-setup.md).

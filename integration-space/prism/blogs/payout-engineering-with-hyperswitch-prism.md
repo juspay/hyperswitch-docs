@@ -317,6 +317,6 @@ Replace `adyen` with `stripe`, `paypal`, or `wise`. Nothing else changes.
 ---
 
 **Source, docs, and full connector catalogue: [github.com/juspay/hyperswitch-prism](https://github.com/juspay/hyperswitch-prism)**
-Questions: [Hyperswitch Slack community](https://join.slack.com/t/hyperswitch-io/shared_invite/zt-362xmn7hg-ujdw8Wvx_~BgNTLrCcdCPw)
+Questions: [Hyperswitch Slack community](https://inviter.co/hyperswitch-slack)
 
 *Open source under Apache 2.0, maintained by the team at [Juspay](https://juspay.in).*

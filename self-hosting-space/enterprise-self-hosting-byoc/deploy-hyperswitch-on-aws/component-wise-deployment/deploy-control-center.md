@@ -31,7 +31,7 @@ This setup includes:
 
 > **Note**
 >
-> You can directly start from [Step 3](deploy-control-center.md#step-3-setup-hyperswitch) if you have installed and configured AWS CLI
+> You can directly start from [Step 3](deploy-control-center.md#step-3-setup-juspay-hyperswitch) if you have installed and configured AWS CLI
 
 #### Step 1 - Install or Update the AWS CLI
 
@@ -107,7 +107,7 @@ For this step you would need the following from you AWS account
 1. Access key ID
 2. Secret Access Key
 
-You can create or manage your access keys from the Security Credentials tab inside your AWS Console. For more information, [click here](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey)
+You can create or manage your access keys from the Security Credentials tab inside your AWS Console. For more information, [click here](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-key-self-managed.html#Using_CreateAccessKey)
 
 Once you have the keys run the below command
 
