@@ -54,16 +54,16 @@ Sign up to [Saleor](https://auth.saleor.io/realms/saleor-cloud/login-actions/reg
 2. Click on `Add new configuration`, which opens a popup to select non Indian payments. This will open a form to collect credentials.
 
 * Enter a unique configuration name. This name will be used later to assign the configuration to Saleor channels.
-* Enter your Hyperswitch API key. For instructions on how to create an API Key with Hyperswitch, refer to [this guide](https://docs.hyperswitch.io/hyperswitch-cloud/account-setup#user-content-create-an-api-key-1).
+* Enter your Hyperswitch API key. For instructions on how to create an API Key with Hyperswitch, refer to [this guide](https://docs.hyperswitch.io/configurations/developers#api-keys).
 * Enter your Hyperswitch Publishable Key. You can find this key under the `Developers > API Keys` section of Hyperswitch dashboard.
 * Enter your Hyperswitch Payment Response Hash Key. You can find this key under the `Developers > API Keys` section of Hyperswitch dashboard.
 
 <figure><img src="../../../.gitbook/assets/hyperswitchPublishableKey.png" alt=""><figcaption></figcaption></figure>
 
-* Enter your Hyperswitch Profile ID. For more information on Profile ID, please refer to [this guide](https://docs.hyperswitch.io/features/account-management/multiple-accounts-and-profiles)
+* Enter your Hyperswitch Profile ID. For more information on Profile ID, please refer to [this guide](../../../integration-guide/account-management/multiple-accounts-and-profiles/README.md)
 
 3. Click on `Save Configuration`
-4. Once you save the configuration, You will be provided with a webhook URL, please update it in your [Hyperswitch dashboard](https://docs.hyperswitch.io/hyperswitch-cloud/webhooks)
+4. Once you save the configuration, You will be provided with a webhook URL, please update it in your [Hyperswitch dashboard](../../../integration-guide/webhooks.md)
 
 > **Note:** To customize, your payment page. Please contact [Hyperswitch support](https://hyperswitch-io.slack.com/join/shared_invite/zt-2jqxmpsbm-WXUENx022HjNEy~Ark7Orw#/shared-invite/email)
 
@@ -73,7 +73,7 @@ Sign up to [Saleor](https://auth.saleor.io/realms/saleor-cloud/login-actions/reg
 2. Click on `Add new configuration`, which opens a popup to select Indian payments. This will open a form to collect credentials.
 
 * Enter a unique configuration name. This name will be used later to assign the configuration to Saleor channels.
-* Enter your Hypercheckout API key. You can get API key in Hypercheckout dashboard under `Payments > Setting > Security`. For more instructions on how to create an API Key, refer to [this guide](https://docs.juspay.in/dashboard/docs/ec-operations/settings-module#Settings-Security).
+* Enter your Hypercheckout API key. You can get API key in Hypercheckout dashboard under `Payments > Setting > Security`. For more instructions on how to create an API Key, refer to [this guide](https://juspay.io/in/docs/hyper-checkout/web/overview/pre-requisites).
 *   Enter your Hypercheckout merchant id. You can find this by clicking on your account symbol in navbar.
 
     <figure><img src="../../../.gitbook/assets/hyperCheckoutMid.png" alt=""><figcaption></figcaption></figure>
@@ -256,7 +256,7 @@ You can pass additional fields while initiating the transaction through the $dat
 
 Handle Response for Initializing Non-Indian Payment Transactions
 
-* You can use `clientSecret` and `publishableKey` to invoke the [Hyperswitch SDK](https://docs.hyperswitch.io/learn-more/sdk-reference)\
+* You can use `clientSecret` and `publishableKey` to invoke the [Hyperswitch SDK](../../../integration-guide/payment-experience/sdk-reference/README.md)\
   OR
 * You can use the `paymentLinks.web` to redirect the customer to Hyperswitch payment page. Additionally, this URL can also be embedded within an iframe
 

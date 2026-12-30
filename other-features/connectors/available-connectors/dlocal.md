@@ -26,4 +26,4 @@ dLocal Limited is a Uruguayan financial technology company. dLocal powers local 
 2. You should have a registered Hyperswitch account. You can access your account from the [Hyperswitch dashboard](https://app.hyperswitch.io/register).
 3. dLocal API keys **Login**, **Secret Key** and **Trans Key** can be found in your dLocal dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate dLocal on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate dLocal on Hyperswitch control center.

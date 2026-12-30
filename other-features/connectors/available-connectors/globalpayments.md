@@ -30,4 +30,4 @@ Global Payments allows businesses to accept over 140 payment types across severa
 3. GlobalPayments **App Key**, **App ID**, and **Account Name** keys and other details can be found in your GlobalPayments dashboard under **My Account** > **My Apps & Keys**.
 4. Select all the payment methods you wish to use GlobalPayments for. Ensure that these match the ones configured on your GlobalPayments dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate GlobalPayments on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate GlobalPayments on Hyperswitch control center.

@@ -202,9 +202,9 @@ Juspay Hyperswitch provides multiple ways to set up a sandbox environment depend
 
 **Option A: Hyperswitch Cloud Sandbox**
 
-Sandbox URL: https://sandbox.hyperswitch.io
+Sandbox URL: `https://sandbox.hyperswitch.io`
 
-SDK sandbox endpoint: https://beta.hyperswitch.io/v1
+SDK sandbox endpoint: `https://beta.hyperswitch.io/v1`
 
 Publishable keys for sandbox environments start with `pk_snd_`
 
@@ -299,8 +299,8 @@ paymentSession = PaymentSession(
 )
 ```
 
-5. Create the payment session on your backend to generate the client secret.
-6. Initialize the payment session with the client secret and present the payment sheet.
+5. Create the payment on your backend and return the `sdk_authorization` from the response to your app.
+6. Initialize the payment session with the `sdk_authorization` and present the payment sheet.
 
 Documentation:\
 [Swift with REST API Integration](../integration-guide/payment-experience/pay-then-vault/mobile/ios/swift-with-rest-api-integration.md)
@@ -428,8 +428,8 @@ Discover: 6011111111111117
 
 **Decline scenarios**
 
-Card declined: 4000000000000002\
-Insufficient funds: 4000000000009995\
+Card declined: 4000000000000002 / 5105105105105100\
+Connector error (fails on test connectors; succeeds on `stripe_test`): 4000000000009995\
 Lost card: 4000000000009987\
 Stolen card: 4000000000009979
 
@@ -450,276 +450,6 @@ Documentation:\
 
 <details>
 
-<summary>How do I integrate Hyperswitch iOS SDK with my Swift or Objective-C app?</summary>
-
-Integrate the Juspay Hyperswitch iOS SDK using CocoaPods. The SDK requires iOS 15.1 or later and supports Swift and SwiftUI implementations.
-
-**Integration steps**
-
-1. Add the Hyperswitch SDK to your Podfile.
-
-```ruby
-pod 'hyperswitch-sdk-ios'
-```
-
-2. Install dependencies.
-
-pod install
-
-3. Initialize the SDK with your publishable key.
-
-import Hyperswitch\
-paymentSession = PaymentSession(publishableKey: \<YOUR\_PUBLISHABLE\_KEY>)
-
-4. For open source deployments, configure custom backend endpoints.
-
-paymentSession = PaymentSession(\
-publishableKey: \<YOUR\_PUBLISHABLE\_KEY>,\
-customBackendUrl: \<YOUR\_SERVER\_URL>,\
-customLogUrl: \<YOUR\_LOG\_URL>\
-)
-
-5. Create the payment session on your backend to generate the client secret.
-6. Initialize the payment session with the client secret and present the payment sheet.
-
-Documentation:\
-[Swift with REST API Integration](../integration-guide/payment-experience/pay-then-vault/mobile/ios/swift-with-rest-api-integration.md)
-
-</details>
-
-<details>
-
-<summary>How do I integrate Hyperswitch Android SDK with my Kotlin or Java app?</summary>
-
-Integrate the Juspay Hyperswitch Android SDK using Gradle. The SDK requires Android 7.0 (API level 24) or later, Android Gradle Plugin 8.13 or later, and AndroidX.
-
-**Integration steps**
-
-1. Add the classpath to your project-level build.gradle.
-
-buildscript {\
- dependencies {\
-  classpath "io.hyperswitch:hyperswitch-gradle-plugin:$latest\_version"\
- }\
-}
-
-2. Add the plugin to your app-level build.gradle.
-
-plugins {\
- id 'io.hyperswitch.plugin'\
-}
-
-3. Configure SDK options.
-
-hyperswitch {\
- sdkVersion = "1.1.5"\
- features = \[HyperFeature.SCANCARD, HyperFeature.NETCETERA]\
-}
-
-4. Implement HyperInterface in your Activity and initialize PaymentSession.
-
-val paymentSession = PaymentSession(applicationContext, "YOUR\_PUBLISHABLE\_KEY")
-
-5. Present the payment sheet and handle results.
-
-Documentation:\
-[Kotlin with REST API Integration](../integration-guide/payment-experience/pay-then-vault/mobile/android/kotlin-with-rest-api-integration.md)
-
-</details>
-
-<details>
-
-<summary>How do I migrate from Stripe iOS or Android SDK to Hyperswitch?</summary>
-
-Hyperswitch provides a migration path from Stripe SDK integrations.
-
-**iOS migration**
-
-Install dependencies.
-
-npm install @juspay-tech/react-native-hyperswitch @juspay-tech/hyper-node
-
-Update server-side import.
-
-From:\
-const stripe = require("stripe")("your\_stripe\_api\_key");
-
-To:\
-const stripe = require("@juspay-tech/hyper-node")("your\_hyperswitch\_api\_key");
-
-Update Podfile sources.
-
-source '[https://github.com/juspay/hyperswitch-pods.git](https://github.com/juspay/hyperswitch-pods.git)'\
-source '[https://cdn.cocoapods.org/](https://cdn.cocoapods.org/)'
-
-Replace Stripe dependency.
-
-From:\
-pod 'StripePaymentSheet'
-
-To:\
-pod 'hyperswitch', '1.0.0-alpha01'
-
-Update imports from StripePaymentSheet to hyperswitch.
-
-**Android migration**
-
-Install dependency.
-
-npm install @juspay-tech/hyperswitch-node
-
-Replace dependency.
-
-From:\
-implementation 'com.stripe:stripe-android:20.27.3'
-
-To:\
-implementation 'io.hyperswitch:hyperswitch-android:1.0.1'
-
-Update imports from com.stripe.android.\* to io.hyperswitch.\*.
-
-Documentation:\
-[Migrate from Stripe (iOS)](../other-features/payment-orchestration/quickstart/migrate-from-stripe/ios.md)\
-[Migrate from Stripe (Android)](../other-features/payment-orchestration/quickstart/migrate-from-stripe/android.md)
-
-</details>
-
-<details>
-
-<summary>What mobile-specific payment flows are supported?</summary>
-
-Hyperswitch supports multiple wallet payment methods on mobile.
-
-**Apple Pay**
-
-• Available in 75+ countries\
-• Supported on iOS (in-app) and Web (Safari)\
-• Requires Apple Developer Account, Merchant ID, and domain verification\
-• Supports both Hyperswitch decryption and PSP decryption flows
-
-**Google Pay**
-
-• Available in 70+ countries on Web and Android\
-• iOS support limited to US and India\
-• Supports in-app and web transactions\
-• Requires Google Pay test cards for sandbox testing\
-• Production deployment requires Google approval
-
-**Other wallets**
-
-• PayPal\
-• Samsung Pay
-
-The Android SDK also provides widgets for Google Pay, PayPal, and Express Checkout.
-
-Documentation:\
-[Apple Pay](https://docs.hyperswitch.io/integrations/wallets/apple-pay)\
-[Google Pay](https://docs.hyperswitch.io/integrations/wallets/google-pay)
-
-</details>
-
-<details>
-
-<summary>How do I handle deep linking for mobile redirects such as 3DS or wallets?</summary>
-
-Hyperswitch supports native 3DS authentication designed to minimize redirections.
-
-**Native 3DS authentication**
-
-• In-line 3DS challenge flows\
-• Frictionless authentication using risk-based evaluation\
-• Native OTP experience instead of web views
-
-External 3DS providers such as Netcetera and 3DSecure.io can be integrated.
-
-**Redirect flow handling**
-
-The SDK automatically handles redirects for:
-
-• 3DS card payments\
-• Bank redirects such as iDEAL, Giropay, eps\
-• Wallet flows such as PayPal and Klarna\
-• Bank transfer flows
-
-Documentation:\
-[Native 3DS Authentication](../integration-guide/workflows/3ds-decision-manager/native-3ds-authentication-for-mobile-payments.md)
-
-</details>
-
-<details>
-
-<summary>Can I customize the payment sheet appearance on mobile?</summary>
-
-Yes. Hyperswitch provides customization options for payment sheet UI on both iOS and Android.
-
-**Fonts**
-
-Configure custom fonts using:
-
-• typography.fontResId on Android\
-• configuration.appearance.font.base on iOS
-
-**Colors**
-
-appBarIcon: icons in payment page\
-component: background of inputs\
-componentBorder: border color for components\
-error: error message colors\
-primary: primary theme color\
-surface: payment page background\
-placeholderText: input placeholder text
-
-**Shapes**
-
-cornerRadiusDp: corner radius for input fields\
-borderStrokeWidthDp: border width for components
-
-Example Android configuration:
-
-val appearance = PaymentSheet.Appearance(\
- typography = PaymentSheet.Typography(10.0f, R.font.MY\_FONT)\
-)
-
-Documentation:\
-[Customization (Android)](../integration-guide/payment-experience/pay-then-vault/mobile/android/customization.md)\
-[Customization (iOS)](../integration-guide/payment-experience/pay-then-vault/mobile/ios/customization.md)
-
-</details>
-
-<details>
-
-<summary>What is the SDK size and performance impact on mobile apps?</summary>
-
-Hyperswitch provides two SDK variants.
-
-**Lite SDK**
-
-• Artifact size under 300 KB\
-• Web-based UI components\
-• Minimal dependencies\
-• Faster initialization\
-• Full payment processing capabilities
-
-**Full SDK**
-
-• Larger artifact size\
-• Native UI components\
-• Additional features including card scanning and Netcetera 3DS
-
-**Platform requirements**
-
-Android: 7.0 (API 24)\
-Android Lite: 7.0 (API 24)\
-iOS: 15.1
-
-Documentation:\
-[Lite SDK (Android)](../integration-guide/payment-experience/pay-then-vault/mobile/android/lite-sdk.md)\
-[Lite SDK (iOS)](../integration-guide/payment-experience/pay-then-vault/mobile/ios/lite-sdk.md)
-
-</details>
-
-<details>
-
 <summary>Does the SDK support multiple payment methods and region-specific flows?</summary>
 
 Yes. The Hyperswitch SDK supports multiple payment methods and adapts to regional payment requirements.
@@ -729,7 +459,8 @@ Yes. The Hyperswitch SDK supports multiple payment methods and adapts to regiona
 * Cards: Visa, Mastercard, Amex, Discover, Diners, and others
 * Wallets: Apple Pay, Google Pay, PayPal, Samsung Pay
 * Bank redirects: iDEAL, Giropay, EPS, and others
-* Bank transfers: ACH, SEPA, BACS, BECS, Multibanco
+* Bank transfers: ACH, SEPA, BACS, Multibanco, and others
+* Bank debits: ACH, SEPA, BACS, BECS
 * Buy Now Pay Later: Klarna, Afterpay, and others
 
 **Region-specific flows**
@@ -740,8 +471,7 @@ Yes. The Hyperswitch SDK supports multiple payment methods and adapts to regiona
 
 Payment methods displayed in the checkout are determined by the connector and payment method configuration set in the relevant business profile, allowing different payment method sets to be presented for different regions or storefronts.
 
-The complete list of supported payment methods and connectors is available at:\
-https://juspay.io/integrations
+The complete list of supported payment methods and connectors is available on the [Juspay integrations page](https://juspay.io/integrations).
 
 Documentation:\
 [Payment Experience](../integration-guide/payment-experience/README.md)\
@@ -828,7 +558,7 @@ External 3DS providers such as Netcetera and 3DSecure.io can be integrated.
 
 **Redirect flow handling**
 
-The SDK automatically handles redirects for 3DS card payments, bank redirects (iDEAL, Giropay, eps), wallet flows (PayPal and Klarna), and bank transfer flows.
+The SDK automatically handles redirects for 3DS card payments, bank redirects (iDEAL, Giropay, eps), wallet and pay later flows (PayPal and Klarna), and bank transfer flows.
 
 Documentation:\
 [Native 3DS Authentication](../integration-guide/workflows/3ds-decision-manager/native-3ds-authentication-for-mobile-payments.md)
@@ -954,7 +684,7 @@ Use the payment methods service routes instead, under `/v1/customers` and `/v1/p
 
 <summary>Can I customise orchestration logic based on business rules?</summary>
 
-Yes. Hyperswitch supports rule-based routing that allows merchants to define orchestration logic based on payment method, payment method type, transaction amount, currency, customer country, card network, and business profile.
+Yes. Hyperswitch supports rule-based routing that allows merchants to define orchestration logic based on payment method, payment method type, transaction amount, currency, customer country, and card network. Routing rules are configured per business profile.
 
 Traffic can also be split across multiple connectors using percentage-based volume distribution.
 
@@ -974,8 +704,7 @@ Documentation:\
 
 <summary>What payment methods are available in different regions?</summary>
 
-The complete list of supported payment methods and processor integrations can be viewed at:\
-https://juspay.io/integrations
+The complete list of supported payment methods and processor integrations is on the [Juspay integrations page](https://juspay.io/integrations).
 
 </details>
 
@@ -1055,7 +784,7 @@ The Multi-Armed Bandit (MAB) model continuously evaluates processor performance,
 
 **Smart retries**
 
-Retryable error categories include system malfunction, processing temporarily unavailable, transaction not permitted on network, invalid cryptogram, and network token not supported.
+When auto retries are enabled for your merchant account or business profile (`is_auto_retries_enabled`, off by default on a profile), Hyperswitch retries a failed payment on another eligible connector if a Gateway Status Map (GSM) rule marks that connector's error as retryable.
 
 Documentation:\
 [Intelligent Routing](../integration-guide/workflows/intelligent-routing/README.md)\
@@ -1110,8 +839,6 @@ Documentation:\
 ```
 GET /health        # liveness: the router process is up
 GET /health/ready  # deep check
-```text
-https://live.hyperswitch.io/api/health
 ```
 
 `/health/ready` checks database connectivity, Redis connectivity, vault availability, analytics component health, outgoing network connectivity, and other dependencies enabled in your deployment.
@@ -1156,13 +883,13 @@ The Multi-Armed Bandit (MAB) model continuously evaluates processor performance,
 
 **Smart retries**
 
-Retryable categories include system malfunction, processing temporarily unavailable, transaction not permitted on network, invalid cryptogram, and network token not supported.
+When auto retries are enabled for your merchant account or business profile (`is_auto_retries_enabled`, off by default on a profile), Hyperswitch retries a failed payment on another eligible connector if a Gateway Status Map (GSM) rule marks that connector's error as retryable.
 
 **Configuration options**
 
 * `exploration_percent`
-* routing bucket size
-* aggregation pipeline size
+* routing bucket size (`current_block_threshold`)
+* aggregation pipeline size (`min_aggregates_size`, `max_aggregates_size`)
 
 Documentation:\
 [Intelligent Routing](../integration-guide/workflows/intelligent-routing/README.md)\
@@ -1376,9 +1103,10 @@ Hyperswitch classifies decline codes into retryable and non-retryable categories
 
 * **Cascading retry**: retry through an alternative processor
 * **Step-up retry**: retry with 3DS authentication added for suspected fraud declines
+* **Clear PAN retry**: when a network token payment fails with a token error, retries with the card number instead (enabled per profile)
 * **Network retry**: retry through alternative debit networks where available
 
-The `manual_retry_allowed` flag permits customers to retry payments manually, for example by updating card details or selecting a different payment method.
+When manual retries are enabled for your profile, the payment response field `manual_retry_allowed` tells you whether the customer can retry a failed payment under the same payment, for example with updated card details or a different payment method.
 
 Documentation:\
 [Smart Retries](../integration-guide/workflows/smart-retries/README.md)\
@@ -1390,20 +1118,12 @@ Documentation:\
 
 <summary>What do different decline codes mean?</summary>
 
-| Decline Code                       | Meaning                                                                    |
-| ---------------------------------- | -------------------------------------------------------------------------- |
-| `insufficient_funds`               | Customer account does not have enough funds                                |
-| `do_not_honor` / `card_declined`   | Generic decline: card cannot be used for the purchase                     |
-| `fraudulent`                       | Transaction declined due to suspected fraud                                |
-| `call_issuer`                      | Issuer declined for unspecified reason; customer should contact their bank |
-| `card_not_supported`               | Card does not support the requested transaction type                       |
-| `invalid_cvc`                      | Card security code is invalid                                              |
-| `incorrect_number`                 | Card number is invalid                                                     |
-| `invalid_expiry_month/year`        | Card expiration date is invalid                                            |
-| `account_closed`                   | Bank account linked to the payment method has been closed                  |
-| `pickup_card`                      | Card cannot be used: reported lost or stolen                              |
-| `pin_try_exceeded`                 | Maximum number of PIN attempts exceeded                                    |
-| `card_decline_rate_limit_exceeded` | Card declined too many times: cannot be retried for 24 hours              |
+Decline codes in `error_code` and `error_message` come from the processor, so each connector uses its own values. To handle declines the same way across connectors, use the unified fields Hyperswitch adds to a failed payment:
+
+* `unified_code` and `unified_message`: the category, for example `UE_1000` (issue with payment method details) or `UE_3000` (technical issue with the processor)
+* `error_details.unified_details.standardised_code`: the specific reason, for example `insufficient_funds`, `invalid_cvv`, `card_lost_or_stolen`, or `do_not_honor`
+
+The full list is on the [Error codes](https://api-reference.hyperswitch.io/essentials/error_codes) page of the API reference.
 
 Documentation:\
 [Understanding Decline Codes](../integration-guide/workflows/smart-retries/processor-error-code-mapping.md)
@@ -1420,9 +1140,10 @@ Bank-level declines originate from the card issuer and are outside the merchant'
 
 * **Cascading retry**: attempts the payment through an alternative processor
 * **Step-up retry**: retries with 3DS authentication when fraud is suspected
+* **Clear PAN retry**: retries with the card number instead of the network token for token-related errors
 * **Network retry**: attempts through different debit networks when available
 
-The `manual_retry_allowed` setting allows customers to update card details or use a different payment method.
+When manual retries are enabled for your profile, check the `manual_retry_allowed` field in the payment response to see whether the customer can retry with updated card details or a different payment method.
 
 Documentation:\
 [Smart Retries](../integration-guide/workflows/smart-retries/README.md)\
@@ -1434,15 +1155,12 @@ Documentation:\
 
 <summary>How do I differentiate fraud declines from other decline types?</summary>
 
-Inspect the `error_code` field in the payment response.
+Check the failed payment's `error_details.unified_details.standardised_code`:
 
-**Fraud-related decline codes**
+* `suspected_fraud`: the issuer flagged the payment as fraud
+* `psp_fraud_engine_decline`: the processor's fraud engine declined it
 
-| Error Code           | Description                                       |
-| -------------------- | ------------------------------------------------- |
-| `fraudulent`         | Processor declined due to suspected fraud         |
-| `merchant_blacklist` | Transaction blocked by a merchant-level blocklist |
-| `risk_decline`       | Transaction declined by a risk or fraud engine    |
+A payment blocked by your Hyperswitch blocklist has `error_code` `HE-03`. A payment rejected by a fraud check (FRM) has the fraud check status, such as `fraud`, in `error_code`.
 
 Fraud declines should generally not be retried automatically, as repeated attempts may trigger additional fraud flags.
 
@@ -1456,28 +1174,9 @@ https://api-reference.hyperswitch.io/essentials/error_codes
 
 <summary>Which decline codes are retryable (soft) vs non-retryable (hard)?</summary>
 
-**Retryable (soft) declines**
+Hyperswitch does not use a fixed list. Whether an error is retried is decided by Gateway Status Map (GSM) rules, set per connector and error code (and per issuer decline code and card network when available). Each rule can trigger a cascading retry on another connector, a 3DS step-up retry, a clear PAN retry, or no retry.
 
-| Decline Code                           | Reason                                              |
-| -------------------------------------- | --------------------------------------------------- |
-| `processing_temporarily_unavailable`   | Processor or network temporarily unavailable        |
-| `system_malfunction`                   | Technical issue at the processor                    |
-| `transaction_not_permitted_on_network` | Network-level restriction that may resolve on retry |
-| `invalid_cryptogram`                   | Cryptographic token issue that may resolve on retry |
-| `network_token_not_supported`          | Network token not supported by this processor       |
-
-**Non-retryable (hard) declines**
-
-| Decline Code                       | Reason                                  |
-| ---------------------------------- | --------------------------------------- |
-| `insufficient_funds`               | Insufficient balance                    |
-| `fraudulent`                       | Transaction flagged as fraudulent       |
-| `lost_card`                        | Card reported as lost                   |
-| `stolen_card`                      | Card reported as stolen                 |
-| `expired_card`                     | Card has expired                        |
-| `pickup_card`                      | Card cannot be used                     |
-| `do_not_honor`                     | Issuer declined without specific reason |
-| `card_decline_rate_limit_exceeded` | Card declined too many times            |
+For guidance on a failed payment, check `error_details.unified_details.recommended_action`, for example `do_not_retry`, `retry_later`, or `retry_with_different_payment_method_data`.
 
 Documentation:\
 [Understanding Decline Codes](../integration-guide/workflows/smart-retries/processor-error-code-mapping.md)
@@ -1488,21 +1187,24 @@ Documentation:\
 
 <summary>What is the structure of error responses?</summary>
 
-| Field     | Type   | Description                                                |
-| --------- | ------ | ---------------------------------------------------------- |
-| `type`    | string | Error category (e.g. `invalid_request`, `connector_error`) |
-| `message` | string | Human-readable description of the error                    |
-| `code`    | string | Hyperswitch-specific error code                            |
-| `reason`  | string | Additional context about the error, if available           |
+The fields are returned inside a top-level `error` object.
+
+| Field     | Type   | Description                                                         |
+| --------- | ------ | ------------------------------------------------------------------- |
+| `type`    | string | Error category (e.g. `invalid_request`, `api`, `connector`, `blocked`) |
+| `message` | string | Human-readable description of the error                             |
+| `code`    | string | Hyperswitch-specific error code                                     |
+| `reason`  | string | Extra detail, returned only on some errors                          |
 
 **Example**
 
 ```json
 {
-  "type": "invalid_request",
-  "message": "Missing required field: amount",
-  "code": "IR_06",
-  "reason": "The amount field is required to create a payment"
+  "error": {
+    "type": "invalid_request",
+    "message": "Missing required param: amount",
+    "code": "IR_04"
+  }
 }
 ```
 
@@ -1510,7 +1212,9 @@ Documentation:\
 
 * `400`: Invalid request or missing required fields
 * `401`: Authentication failure
+* `403`: Access forbidden
 * `404`: Resource not found
+* `405`: Method not allowed
 * `422`: Unprocessable entity
 * `500`: Internal server error
 
@@ -1523,14 +1227,9 @@ https://api-reference.hyperswitch.io/essentials/error_codes
 
 <summary>How are connector-specific error codes normalised?</summary>
 
-Hyperswitch maps processor-specific error codes into a unified set of error enums.
+Hyperswitch keeps the processor's own code in `error_code` and `error_message`, and adds a unified error through Gateway Status Map (GSM) rules: `unified_code` (`UE_1000` to `UE_9000`), `unified_message`, and `error_details.unified_details.standardised_code`.
 
-| Connector | Raw error code       | Hyperswitch error code |
-| --------- | -------------------- | ---------------------- |
-| Stripe    | `card_declined`      | `card_declined`        |
-| Adyen     | `Refused`            | `card_declined`        |
-| Stripe    | `insufficient_funds` | `insufficient_funds`   |
-| Adyen     | `NotEnoughBalance`   | `insufficient_funds`   |
+For example, an insufficient-funds decline from Stripe and one from Adyen both get `unified_code` `UE_1000` and `standardised_code` `insufficient_funds`, while their `error_code` values stay different.
 
 Documentation:\
 https://docs.hyperswitch.io/explore-hyperswitch/workflows/smart-retries/processor-error-code-mapping\
@@ -1590,12 +1289,13 @@ Documentation:\
 
 <summary>How does Hyperswitch recover failed payments automatically?</summary>
 
-When a payment fails, Hyperswitch analyses the error code and automatically retries through an alternative connector for retryable declines.
+When auto retries are enabled for your merchant account or business profile (off by default on a profile), Hyperswitch looks up the failed payment's error in its Gateway Status Map (GSM) rules and, if the error is retryable, retries through another eligible connector.
 
 **Retry types**
 
 * **Cascading retry**: routes through an alternative processor
 * **Step-up retry**: retries with 3DS authentication added for suspected fraud declines
+* **Clear PAN retry**: retries with the card number instead of the network token for token-related errors
 * **Network retry**: retries through alternative debit networks where available
 
 Elimination routing automatically deprioritises connectors with elevated failure rates.
@@ -1609,13 +1309,11 @@ Documentation:\
 
 <summary>How are soft declines handled differently from hard declines?</summary>
 
-**Soft declines (retryable)**: temporary failures caused by processor or network issues. Hyperswitch automatically retries through alternative connectors.
-
-Examples: `processing_temporarily_unavailable`, `system_malfunction`, `invalid_cryptogram`
+**Soft declines (retryable)**: temporary failures caused by processor or network issues. When auto retries are enabled, Hyperswitch retries them through alternative connectors.
 
 **Hard declines (non-retryable)**: definitive rejections that will not succeed regardless of the connector. Hyperswitch does not automatically retry hard declines.
 
-Examples: `fraudulent`, `stolen_card`, `expired_card`, `insufficient_funds`, `do_not_honor`
+Whether a given processor error counts as soft or hard is set by Gateway Status Map (GSM) rules for that connector.
 
 Documentation:\
 [Smart Retries](../integration-guide/workflows/smart-retries/README.md)\
@@ -1662,7 +1360,7 @@ See the refund events in [Webhooks](../integration-guide/webhooks.md).
 Refund status is visible in the **Payment Operations dashboard**.
 
 Documentation:\
-https://api-reference.hyperswitch.io/v1/refunds/refunds--retrieve#refunds-retrieve
+[Refunds - Retrieve (API reference)](https://api-reference.hyperswitch.io/v1/refunds/refunds--retrieve)
 
 </details>
 
@@ -1673,7 +1371,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--retrieve#refunds-retrie
 Yes. Each partial refund is a separate operation. The sum of previous non-failed refund amounts and the new amount must not exceed `amount_captured`. See [Full and partial refund amounts](../integration-guide/payment-suite/refunds.md#full-and-partial-refund-amounts).
 
 Documentation:\
-https://api-reference.hyperswitch.io/v1/refunds/refunds--create#refunds-create
+[Refunds - Create (API reference)](https://api-reference.hyperswitch.io/v1/refunds/refunds--create)
 
 </details>
 
@@ -1684,7 +1382,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--create#refunds-create
 Hyperswitch does not define a fixed set of reason codes. The `reason` field is an optional free-text string in the v1 request, and Hyperswitch stores it on the refund. Whether it is passed to the processor depends on the connector; for example, the Stripe connector does not send it to Stripe. See the request-field guidance in [Refunds](../integration-guide/payment-suite/refunds.md#create-a-refund).
 
 Documentation:\
-https://api-reference.hyperswitch.io/v1/refunds/refunds--create
+[Refunds - Create (API reference)](https://api-reference.hyperswitch.io/v1/refunds/refunds--create)
 
 </details>
 
@@ -1695,7 +1393,7 @@ https://api-reference.hyperswitch.io/v1/refunds/refunds--create
 For a full refund before any earlier non-failed refund, omit `amount`. For a partial refund, send `amount` in the currency's lowest denomination. The total is limited by `amount_captured`, not the original requested payment amount. See [Full and partial refund amounts](../integration-guide/payment-suite/refunds.md#full-and-partial-refund-amounts).
 
 Documentation:\
-https://api-reference.hyperswitch.io/v1/refunds/refunds--create
+[Refunds - Create (API reference)](https://api-reference.hyperswitch.io/v1/refunds/refunds--create)
 
 </details>
 
@@ -1722,7 +1420,7 @@ curl http://localhost:8080/health/ready
 
 * Elimination routing: deprioritises connectors with elevated failure rates
 * Smart retries: routes failed transactions to alternative connectors
-* Fallback routing: defaults to a secondary connector if a primary is unavailable
+* Fallback routing: uses your configured connector priority order when no routing rule applies
 
 Documentation:\
 [Monitoring](https://docs.hyperswitch.io/self-hosting/guides-for-self-hosting/going-live/for-on-prem-setup/monitoring)\
@@ -1789,7 +1487,7 @@ Documentation:\
 6. Hyperswitch imports the data into its vault.
 7. Updated customer and payment method reference IDs are shared with you.
 
-**Required fields**: `card_number` (PAN), `card_expiry_month`, `card_expiry_year`, `payment_instrument_id`, `original_network_transaction_id`
+**Required fields**: `card_number` (PAN), `card_expiry_month`, `card_expiry_year`, `payment_instrument_id`. `original_network_transaction_id` is also required if you use connector-agnostic merchant-initiated transactions.
 
 Documentation:\
 [Data Migration from PSP to Hyperswitch](../integration-guide/account-management/data-migration/import-data-to-hyperswitch.md)
@@ -1812,7 +1510,7 @@ POST /account/:merchant_id/business_profile/:profile_id/toggle_connector_agnosti
 { "enabled": true }
 ```
 
-Supported processors currently include Stripe, Adyen, and Cybersource.
+Supported processors include Adyen, Archipel, Authorize.net, Checkout.com, Cybersource, JPMorgan, Nuvei, PayPal, Stripe, Worldpay Vantiv, and others listed under `network_transaction_id_supported_connectors` in the Hyperswitch configuration.
 
 Documentation:\
 [PG Agnostic Card Forwarding](../other-features/tokenization-and-saved-cards/pg-agnostic-recurring-payments.md)
@@ -1946,11 +1644,11 @@ Documentation:\
 
 Navigate to **Workflow → 3DS Exemption Rules**.
 
-**Condition parameters**: Card network, issuer country, transaction amount, currency, customer device type, transaction type (CIT or MIT).
+**Condition parameters**: Transaction amount, currency, card BIN, card network, issuer name and country, acquirer country and fraud rate, and customer device platform, type and screen size.
 
-**Outcome options**: Request 3DS exemption / Apply 3DS authentication / No preference (default).
+**Outcome options**: No 3DS (default) / Challenge requested / Challenge preferred / No preference / Request 3DS exemption.
 
-**Supported exemption types**: Low-value, Transaction Risk Analysis (TRA), merchant-initiated transaction, recurring transaction.
+**Supported exemption types**: Low-value and Transaction Risk Analysis (TRA).
 
 Documentation:\
 [3DS Intelligence Engine](../integration-guide/workflows/3ds-decision-manager/3ds-intelligence-engine/README.md)
@@ -1991,7 +1689,7 @@ Documentation:\
 | 3DS 2.1 | Current standard  | SCA compliant, device data collection     |
 | 3DS 2.2 | Latest version    | Improved exemption support                |
 
-Hyperswitch automatically uses 3DS 2.x if supported by the issuer, falling back to 3DS 1.0 if not.
+With an external 3DS provider, Hyperswitch runs 3DS 2.x authentication when the card supports it. If the card does not support 3DS 2.x, authentication is left to the processor's own 3DS flow.
 
 Documentation:\
 [3DS / Strong Customer Authentication](../integration-guide/workflows/3ds-decision-manager/README.md)
@@ -2017,7 +1715,7 @@ Yes. Include the external authentication data in the Payments Create API request
 }
 ```
 
-**Required fields**: `ds_trans_id`, `authentication_value` (CAVV/AEV), `eci`
+**Required fields**: `authentication_cryptogram` (CAVV), `ds_trans_id`, `version`, `eci`, `transaction_status`
 
 Documentation:\
 [Import 3D Secure results](../integration-guide/workflows/3ds-decision-manager/import-3d-secure-results.md)
@@ -2030,7 +1728,7 @@ Documentation:\
 
 **Test card**: 3DS success: 4000003800000446
 
-**Demo playground**: https://demostore3ds.netlify.app/
+**Demo playground**: [3DS demo store](https://demostore3ds.netlify.app/)
 
 Navigate to **Workflow → 3DS Exemption Rules** to create test rules and verify rule behaviour.
 
@@ -2061,7 +1759,7 @@ Documentation:\
 Hyperswitch supports **SCA** requirements under **PSD2** in the European Economic Area.
 
 * 3DS 2.x support (versions 2.0, 2.1, and 2.2)
-* Exemption management: low-value, TRA, MIT, and recurring
+* Exemption management: low-value and TRA exemption requests
 * 3DS intelligence engine: automatically applies merchant-defined exemption rules
 * Delegated authentication support
 
@@ -2118,7 +1816,7 @@ Documentation:\
 
 <summary>Are webhooks delivered in order? How should I handle out-of-order events?</summary>
 
-Webhook events are delivered asynchronously and may arrive out of order. Use the `updated` timestamp field and only apply updates if the incoming event reflects a more recent state than what is already stored.
+Webhook events are delivered asynchronously and may arrive out of order. Use the object's last-updated timestamp (`updated` on payments, `updated_at` on refunds) and only apply updates if the incoming event reflects a more recent state than what is already stored.
 
 Documentation:\
 [Webhooks](../integration-guide/webhooks.md)
@@ -2129,7 +1827,7 @@ Documentation:\
 
 <summary>What timeout should my webhook endpoint support?</summary>
 
-Return an HTTP 2XX response quickly, process heavy business logic asynchronously, and return a success response once the event has been accepted for processing.
+Hyperswitch waits up to 30 seconds for a response. If there's no response in that time, the delivery counts as failed and is retried. Return an HTTP 2XX response quickly, process heavy business logic asynchronously, and return a success response once the event has been accepted for processing.
 
 Documentation:\
 [Webhooks](../integration-guide/webhooks.md)
@@ -2140,7 +1838,7 @@ Documentation:\
 
 <summary>What webhook events are available?</summary>
 
-**Payment**: `payment_succeeded` · `payment_failed` · `payment_processing` · `payment_cancelled` · `payment_authorized` · `payment_captured`
+**Payment**: `payment_succeeded` · `payment_failed` · `payment_processing` · `payment_cancelled` · `payment_cancelled_post_capture` · `payment_authorized` · `payment_partially_authorized` · `payment_captured` · `payment_expired` · `action_required`
 
 **Refund**: see the current refund event list in [Webhooks](../integration-guide/webhooks.md).
 
@@ -2203,6 +1901,11 @@ Documentation:\
 | Merchant Operator  | Merchant     | Manage operational workflows and view analytics     |
 | Profile Operator   | Profile      | Perform operational tasks within a profile          |
 | Customer Support   | Merchant     | View transactions and search payments               |
+| Profile Customer Support | Profile | View transactions and search payments within a profile |
+| Merchant View Only | Merchant     | Read-only access across the merchant                |
+| Profile View Only  | Profile      | Read-only access within a profile                   |
+| Merchant IAM Admin | Merchant     | Manage team members and their roles                 |
+| Profile IAM Admin  | Profile      | Manage team members within a profile                |
 
 Documentation:\
 [Manage Your Team](../integration-guide/account-management/manage-your-team.md)
@@ -2216,11 +1919,11 @@ Documentation:\
 <summary>How do I simulate specific error codes and decline scenarios for testing?</summary>
 
 Generic decline: 4000000000000002\
-Insufficient funds: 4000000000009995\
+Connector error (fails on test connectors; succeeds on `stripe_test`): 4000000000009995\
 Lost card: 4000000000009987\
 Stolen card: 4000000000009979
 
-Hyperswitch standardises upstream processor error codes into common enums such as `insufficient_funds`, `expired_card`, `card_declined`, and `risk_decline`.
+Hyperswitch maps upstream processor error codes to unified error codes, returned in `unified_code` and `unified_message` on the failed payment, under categories such as `UE_1000` (issue with payment method details) and `UE_3000` (technical issue with the processor).
 
 Documentation:\
 https://api-reference.hyperswitch.io/essentials/error_codes
@@ -2233,7 +1936,7 @@ https://api-reference.hyperswitch.io/essentials/error_codes
 
 3DS success card: 4000003800000446
 
-Navigate to **Workflow → 3DS Exemption Rules** to configure custom rules. Demo playground: https://demostore3ds.netlify.app/
+Navigate to **Workflow → 3DS Exemption Rules** to configure custom rules. Demo playground: [3DS demo store](https://demostore3ds.netlify.app/)
 
 Documentation:\
 [3DS / Strong Customer Authentication](../integration-guide/workflows/3ds-decision-manager/README.md)
@@ -2247,9 +1950,7 @@ Documentation:\
 1. Create an HTTP or HTTPS endpoint on your server.
 2. Navigate to **Developer → Payment Settings → Webhook Setup** in the Control Centre.
 
-**Endpoints**\
-Sandbox: `sandbox.hyperswitch.io/webhooks/{merchant_id}/{merchant_connector_id}`\
-Production: `api.hyperswitch.io/webhooks/{merchant_id}/{merchant_connector_id}`
+Enter your endpoint URL there. To reach a local server, expose it with a public HTTPS tunnel and use that URL. The `/webhooks/{merchant_id}/{merchant_connector_id}` URLs are where processors send events to Hyperswitch, not where you receive them.
 
 Generate an HMAC-SHA512 signature using the `payment_response_hash_key` and compare against the `x-webhook-signature-512` header. Hyperswitch retries delivery for up to **24 hours** if no HTTP 2XX response is received.
 
@@ -2261,6 +1962,10 @@ Documentation:\
 <details>
 
 <summary>What test bank account numbers are available for ACH or SEPA testing?</summary>
+
+For ACH, use account number `000123456789` with routing number `110000000` in sandbox. Test account details vary by processor, so check your processor's test data for SEPA, BACS, and BECS.
+
+Settlement times:
 
 | Method | Region         | Currency | Settlement time        |
 | ------ | -------------- | -------- | ---------------------- |
@@ -2278,9 +1983,7 @@ Documentation:\
 
 <summary>How do I run load tests through Hyperswitch? Are test calls billed?</summary>
 
-\`\`\` npm install -g 'https://github.com/knutties/newman.git#feature/newman-dir' \`\`\` \`\`\` cargo run --package test\_utils --bin test\_utils -- \ --connector-name= \ --base-url=http://127.0.0.1:8080 \ --admin-api-key=test\_admin \`\`\`
-
-Routing simulation tool: https://hyperswitch-ten.vercel.app/
+Use the k6-based load-testing tool in the [`loadtest/`](https://github.com/juspay/hyperswitch/tree/main/loadtest) directory of the Hyperswitch repository. It runs in Docker against your own Hyperswitch deployment; see its README for the options. Run load tests against a self-hosted instance with test connectors rather than the hosted sandbox.
 
 Documentation:\
 [Testing Payments](test-payments-through-newman-wrapped-in-rust.md)
@@ -2301,7 +2004,7 @@ Documentation:\
 | Card payouts   | Global         | Multiple | 1–3 business days                |
 | Wallet payouts | Global         | Multiple | Near real-time to 1 business day |
 
-Full connector list: https://juspay.io/integrations
+Full connector list: [Juspay integrations page](https://juspay.io/integrations)
 
 Documentation:\
 [Payouts](https://docs.hyperswitch.io/integrations/connectors-integrations/payouts)
@@ -2314,7 +2017,7 @@ Documentation:\
 
 When a payout fails, the status is updated to `failed` and a webhook event is sent with failure details. Before you resubmit a retryable failure, retrieve the payout to confirm its status, so that you don't create a second payout. For non-retryable failures such as invalid account details, resolve the underlying issue before resubmitting.
 
-**Payout webhook events**: `payout_success` · `payout_failed` · `payout_processing` · `payout_cancelled` · `payout_initiated` · `payout_expired` · `payout_reversed`
+**Payout webhook events**: `payout_success` · `payout_failed` · `payout_cancelled` · `payout_initiated` · `payout_expired` · `payout_reversed` · `payout_not_permitted` · `payout_review_required`
 
 Documentation:\
 [Payouts](https://docs.hyperswitch.io/integrations/connectors-integrations/payouts)
@@ -2330,7 +2033,11 @@ Documentation:\
 | Status                 | Description                |
 | ---------------------- | -------------------------- |
 | `initiated`            | Submitted to the processor |
-| `processing`           | Being processed            |
+| `pending`              | Being processed by the processor |
+| `requires_creation` / `requires_confirmation` / `requires_payout_method_data` | Awaiting creation, confirmation, or payout method details |
+| `requires_review`      | Awaiting manual review     |
+| `not_permitted`        | Refused by the processor (final) |
+| `ineligible`           | Payout method or payee found ineligible (not final) |
 | `success`              | Completed successfully     |
 | `failed`               | Failed                     |
 | `cancelled`            | Cancelled                  |
@@ -2446,7 +2153,7 @@ Documentation:\
 
 <summary>How do I avoid overpaying due to blind retries?</summary>
 
-Hyperswitch classifies decline codes into retryable and non-retryable categories. Non-retryable declines such as `fraudulent`, `stolen_card`, `expired_card`, and `do_not_honor` are not retried, preventing fee accumulation on transactions that cannot succeed. Retries are only initiated for soft declines where an alternative connector has a reasonable likelihood of succeeding.
+Hyperswitch classifies decline codes into retryable and non-retryable categories. Declines that GSM rules mark as non-retryable, such as a stolen card or an invalid card number, are not retried, preventing fee accumulation on transactions that cannot succeed. Retries are only initiated for soft declines where an alternative connector has a reasonable likelihood of succeeding.
 
 Documentation:\
 [Smart Retries](../integration-guide/workflows/smart-retries/README.md)\
@@ -2492,7 +2199,7 @@ When a primary connector returns a retryable error, Hyperswitch automatically re
 
 Elimination routing proactively deprioritises connectors with elevated error rates so failover decisions are informed by real-time connector health data.
 
-**Supported retry types**: Cascading retry (alternative processor) · Step-up retry (adds 3DS) · Network retry (alternative debit networks)
+**Supported retry types**: Cascading retry (alternative processor) · Step-up retry (adds 3DS) · Clear PAN retry (falls back from network token to card number) · Network retry (alternative debit networks)
 
 Documentation:\
 [Smart Retries](../integration-guide/workflows/smart-retries/README.md)\
@@ -2585,7 +2292,7 @@ Hyperswitch supports payment acceptance across multiple regions, currencies, and
 
 Routing rules can be configured based on customer country and currency. Hyperswitch supports 3DS 2.x and PSD2 SCA requirements for European transactions.
 
-Full list of supported payment methods: https://juspay.io/integrations
+Full list of supported payment methods: [Juspay integrations page](https://juspay.io/integrations)
 
 Documentation:\
 [Setup Payment Methods](https://docs.hyperswitch.io/integrations/connectors-integrations/payment-processor-capabilities/payment-methods-setup)\

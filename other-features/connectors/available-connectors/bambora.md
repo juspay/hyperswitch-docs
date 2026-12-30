@@ -27,4 +27,4 @@ Bambora, a Worldline solution, designs and operates leading digital payment and 
 3. The Bambora keys **Passcode** and **Merchant ID** can be found in your Bambora dashboard.
 4. Select all the payment methods you wish to use Bambora for. Ensure that this is the same as the ones configured on your Bambora dashboard.
 
-Follow the [steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Bambora on the Hyperswitch control center.
+Follow the [steps](../activate-connector-on-hyperswitch/README.md) to activate Bambora on the Hyperswitch control center.

@@ -76,7 +76,7 @@ Store the webhook signing key in Hyperswitch’s connector webhook `secret` fiel
 4. Your Checkout.com API key, Processing Channel ID, and Secret Key are available in your Checkout.com dashboard under the [Developers section](https://dashboard.sandbox.checkout.com/developers/get-started).
 5. To configure a webhook endpoint, navigate to the webhooks section of your Checkout.com dashboard and create a new webhook.
 
-[Steps to activate Checkout.com on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Checkout.com on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ***
 

@@ -27,4 +27,4 @@ FIS Worldpay is a payment processor that offers businesses a range of payment so
 3. Worldpay **Username** and **Password** can be found in your Worldpay dashboard.
 4. Select all the payment methods you wish to use Worldpay for. Ensure that this is the same as the ones configured on your Worldpay dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Worldpay on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Worldpay on Hyperswitch control center.

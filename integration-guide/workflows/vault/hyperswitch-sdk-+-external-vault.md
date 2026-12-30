@@ -72,6 +72,6 @@ The connector returns the transaction status (e.g., "Succeeded" or "Failed") to 
 
 **Integration Documentation:**
 
-* [**Unified Checkout Integration guide**](https://docs.hyperswitch.io/explore-hyperswitch/merchant-controls/integration-guide)
+* [**Unified Checkout Integration guide**](../../../other-features/merchant-controls/integration-guide.md)
 * [**Payment Create API**](https://api-reference.hyperswitch.io/v1/payments/payments--create)
-* [**Unified Checkout: Saving Payment Methods**](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/quickstart/tokenization-and-saved-cards/save-a-payment-method)
+* [**Unified Checkout: Saving Payment Methods**](../../payment-suite/payments/save-a-payment-method/README.md)

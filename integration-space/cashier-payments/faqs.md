@@ -6,11 +6,11 @@ Juspay handles the payments surface: deposit authorization, 3DS, card eligibilit
 
 #### **Does the Suite support integrated fraud-service flows alongside payments?**&#x20;
 
-Yes — and this is where Juspay's orchestrator model does more than a typical PSP integration. FRM providers (Signifyd, Riskified, Cybersource Decision Manager, Stripe Radar, or the operator's in-house FRM) are integrated as connectors into the same orchestration runtime that handles payments. A single deposit transaction triggers one orchestrated flow: FRM scoring → 3DS decision (keyed off the FRM score) → routing → authorization → settlement, with shared transaction signals and shared analytics across every step. This means the 3DS Decision Manager can route on FRM risk-score thresholds, the Smart Router can deprioritize PSPs that produce high chargeback rates against a given FRM segment, and analytics show fraud and payment outcomes in one dashboard rather than two disconnected ones. Pre-authorization FRM, post-authorization FRM, and chargeback-management flows are all supported.
+Yes — and this is where Juspay's orchestrator model does more than a typical PSP integration. FRM providers (Signifyd, Riskified, Cybersource Decision Manager, Sanlam Payshield, nSure) are integrated as connectors into the same orchestration runtime that handles payments. A single deposit transaction triggers one orchestrated flow: routing → FRM check (pre-authorization) → authorization → settlement, with shared transaction data and analytics across every step. This means FRM decisions can block or hold a payment before it reaches the processor, and analytics show fraud and payment outcomes in one dashboard rather than two disconnected ones. Pre-authorization FRM, post-authorization FRM, and chargeback-management flows are all supported.
 
 #### **Can I keep full control over the cashier UI?**&#x20;
 
-Yes. There are three integration patterns, and the last two give the merchant full UI control:
+Yes. There are two integration patterns that give the merchant full UI control:
 
 * **Headless SDK** — the merchant builds every UI component; the SDK is API-only on the client and handles tokenization, 3DS challenge orchestration, and redirects under the hood. Card data is routed by the SDK directly to Juspay's vault, so the merchant stays out of PCI scope despite owning the entire UI.
 * **Server-to-server with the Cards SDK** — the merchant owns the UI and the backend integration with Juspay's REST APIs; only the card-input field is iframed via the Cards SDK. Same SAQ A scope, more backend work, maximum decoupling from third-party JavaScript.

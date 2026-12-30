@@ -44,7 +44,7 @@ Example: **#2167AE**
 
 You can display a custom logo in the details section of the payment links by providing a URL.
 
-Example: https://hyperswitch.io/favicon.ico
+Example: `https://hyperswitch.io/favicon.ico`
 
 <figure><img src="../../../../.gitbook/assets/payment-links-details-section.png" alt=""><figcaption><p>Primary theme</p></figcaption></figure>
 

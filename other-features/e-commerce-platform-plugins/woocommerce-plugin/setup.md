@@ -20,7 +20,7 @@ This section covers the steps to setup WooCommerce plugin on your website and ma
 
 #### 1.1 Download the Plugin
 
-[Download the Plugin](https://hyperswitch.io/zip/hyperswitch-checkout.zip)
+[Download the Plugin](https://wordpress.org/plugins/hyperswitch-checkout/)
 
 #### 1.2 Installing the Plugin
 
@@ -42,7 +42,7 @@ Click on "Pay via Hyperswitch" to land on the Hyperswitch Plugin Settings page. 
 
 Configure various Payment Controls, such as Capture Method, Webhooks and Saved Customer Payment Methods when Hyperswitch is selected during checkout.
 
-This plugin is built to seamlessly tailor the payment experience to match your website's branding by blending the payment form into your WordPress theme. You can further customize the "Appearance" and "Layout" of the payment form using styles or pre-built themes. Read more about customization [here](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization).
+This plugin is built to seamlessly tailor the payment experience to match your website's branding by blending the payment form into your WordPress theme. You can further customize the "Appearance" and "Layout" of the payment form using styles or pre-built themes. Read more about customization [here](../../../integration-guide/payment-experience/payment/web/customization.md).
 
 <figure><img src="https://hyperswitch.io/img/site/wordpress_hyperswitch_settings.png" alt=""><figcaption></figcaption></figure>
 

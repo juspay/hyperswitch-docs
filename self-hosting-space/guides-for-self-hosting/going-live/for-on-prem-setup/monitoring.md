@@ -173,13 +173,13 @@ To configure Grafana's data sources and dashboard, follow these steps:
     This will provide you with the password required to log in.
 3. Log in to Grafana using the obtained credentials.
 4. Add Grafana Loki as a data source:
-   * Access the Grafana interface via http://localhost:8080/ or the respective URL if you have exposed it differently.
+   * Access the Grafana interface via `http://localhost:8080/` or the respective URL if you have exposed it differently.
    * Navigate to the Data Sources section in the Grafana UI.
    * Click on "Add data source."
    * Configure the data source with the following details:
      * Name: Choose a descriptive name for the data source.
      * Type: Select "Loki" from the list of available data sources.
-     * HTTP URL: Use the endpoint of the Grafana Loki gateway service. In your case, it appears to be: http://loki-loki-distributed-gateway.grafana-loki.svc.cluster.local.
+     * HTTP URL: Use the endpoint of the Grafana Loki gateway service. In your case, it appears to be: `http://loki-loki-distributed-gateway.grafana-loki.svc.cluster.local`.
    * Test the data source to ensure it's working correctly.
    * Save the data source configuration.
 
@@ -189,7 +189,7 @@ Now you have successfully configured Grafana's data source with Grafana Loki, an
 
 Logging from the payment checkout web client is crucial for tracking and monitoring the flow of payments. It provides a transparent record of events, errors, and user interactions, aiding developers and support teams in identifying issues, debugging, and ensuring the security and reliability of payment processes. Well-implemented logging enhances traceability and facilitates a more efficient resolution of potential problems in the payment checkout experience.
 
-Logs are sent to the server via non-blocking Beacon API requests. This means that even if the logging endpoint configured is incorrect, it would not affect the core payment functionalities. You can find more about the structure of logging request payload in the `beaconApiCall` function in the [`OrcaLogger.res`](https://github.com/juspay/hyperswitch-web/blob/main/src/orca-log-catcher/OrcaLogger.res) file.
+Logs are sent to the server via non-blocking Beacon API requests. This means that even if the logging endpoint configured is incorrect, it would not affect the core payment functionalities. You can find more about the structure of logging request payload in the `beaconApiCall` function in the [`HyperLogger.res`](https://github.com/juspay/hyperswitch-web/blob/main/src/hyper-log-catcher/HyperLogger.res) file.
 
 If you want to collect logs, you can do so by setting up an endpoint on your server to receive, process and persist logs.
 

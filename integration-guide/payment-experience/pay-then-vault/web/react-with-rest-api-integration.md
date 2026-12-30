@@ -73,7 +73,7 @@ useEffect(() => {
 
 #### 2.5 Initialise `HyperElements`
 
-Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization) to the `HyperElements` component.
+Pass the promise from `loadHyper` to the `HyperElements` component. This allows the child components to access the Hyper service via the `HyperElements` parent component. Additionally, pass the client secret as an [options](../../payment/web/customization.md) to the `HyperElements` component.
 
 ```js
 <div className="App">

@@ -24,19 +24,19 @@ Here's a quick summary of everything you would need for going live with Juspay H
 
 ### API Keys
 
-* [ ] Change all the default values for all API key fields in the config file ( [Ref](https://github.com/juspay/hyperswitch-helm/tree/main/charts/incubator/hyperswitch-stack#app-server-secrets)). This applies whether you are using Helm charts or not.
+* [ ] Change all the default values for all API key fields in the config file ( [Ref](https://github.com/juspay/hyperswitch-helm/blob/main/charts/hyperswitch-stack/values.yaml)). This applies whether you are using Helm charts or not.
 
 ### Apple Pay Certificate
 
 * [ ] To enable Apple Pay payments, request the required certificate: `Hyperswitch-app.server.secrets.apple_pay_merchant_cert`.\
-  Follow the official setup guide: [Apple Pay Setup](https://docs.hyperswitch.io/explore-hyperswitch/payment-flows-and-management/quickstart/payment-methods-setup/wallets/apple-pay/ios-application).
+  Follow the official setup guide: [Apple Pay Setup](https://docs.hyperswitch.io/integrations/wallets/apple-pay/ios-application).
 
 ### Deploying the Application
 
 <table data-card-size="large" data-view="cards"><thead><tr><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>On Kubernetes</strong></mark></td><td><a href="../../../">..</a></td></tr><tr><td><mark style="color:blue;"><strong>On AWS</strong></mark></td><td><a href="../../../enterprise-self-hosting-byoc/deploy-hyperswitch-on-aws/">deploy-hyperswitch-on-aws</a></td></tr></tbody></table>
 
 {% hint style="info" %}
-The above installation guides include vault as well, but you will need to activate the vault by following the steps mentioned in [this guide](https://github.com/juspay/hyperswitch-helm/tree/main/charts/incubator/hyperswitch-stack#-step-1---deploy-card-vault).
+The above installation guides include vault as well, but you will need to activate the vault by following the steps mentioned in [this guide](https://github.com/juspay/hyperswitch-helm/tree/main/charts/hyperswitch-stack#-step-1---deploy-card-vault).
 {% endhint %}
 
 ### Outgoing Proxy
@@ -62,7 +62,7 @@ Juspay Hyperswitch does not share card BIN data automatically. BIN (Bank Identif
 ### PCI Compliance
 
 * [ ] Make sure your system is meeting the PCI compliance requirements for your business
-* [ ] If you are storing card data make sure your [card vault is set up](https://github.com/juspay/hyperswitch-helm/tree/main/charts/incubator/hyperswitch-stack#-step-1---deploy-card-vault) as per our instructions.
+* [ ] If you are storing card data make sure your [card vault is set up](https://github.com/juspay/hyperswitch-helm/tree/main/charts/hyperswitch-stack#-step-1---deploy-card-vault) as per our instructions.
 
 ### Connector Configurations <a href="#connector-configurations" id="connector-configurations"></a>
 
@@ -101,17 +101,17 @@ To access the PCI Attestation of Compliance (AOC) document on Juspay Hyperswitch
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#error-handling)Error Handling <a href="#error-handling" id="error-handling"></a>
 
 * [ ] Make sure your API integration is set up to handle all the possible error scenarios.
-* [ ] Ensure your Unified Checkout (SDK) integration is set up to handle all the possible error scenarios (refer this [link](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/errorCodes)).
+* [ ] Ensure your Unified Checkout (SDK) integration is set up to handle all the possible error scenarios (refer this [link](https://api-reference.hyperswitch.io/essentials/error_codes)).
 * [ ] Ensure that your integration can handle the entire payments lifecycle and test various scenarios using actual payment details.
 
 {% hint style="warning" %}
-For more details, kindly refer to the [state machine diagrams](https://docs.hyperswitch.io/learn-more/payment-flows).
+For more details, kindly refer to the [state machine diagrams](https://docs.hyperswitch.io/about-hyperswitch/sdk-payment-flows).
 {% endhint %}
 
 ### [​](https://api-reference.hyperswitch.io/essentials/go-live#customize-and-sanity-check-the-payment-experience)Customize and sanity check the payment experience <a href="#customize-and-sanity-check-the-payment-experience" id="customize-and-sanity-check-the-payment-experience"></a>
 
 * [ ] Ensure the pay button is properly highlighted to the customer.
-* [ ] Ensure a blended look and feel of the payment experience using the [styling APIs](https://hyperswitch.io/docs/sdkIntegrations/unifiedCheckoutWeb/customization) of Unified Checkout.
+* [ ] Ensure a blended look and feel of the payment experience using the [styling APIs](https://docs.hyperswitch.io/integration-guide/payment-experience/payment/web/customization) of Unified Checkout.
 
 {% hint style="success" %}
 You are good to go to run Juspay Hyperswitch in production and provide your customers with a safe, reliable, and smooth payment experience.
