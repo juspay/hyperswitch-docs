@@ -128,7 +128,7 @@ return (
     <Button
       variant="primary"
       title="Checkout"
-      onPress={openPaymentSheet}
+      onPress={checkout}
     />
   </Screen>
 );

@@ -33,6 +33,6 @@ Surcharge can be applied to a payment using `surcharge_details` field in [paymen
 
 To test the Surcharge Manager, after activating the rule, we can make a Test Payment using the [Hyperswitch Dashboard](https://app.hyperswitch.io/sdk)
 
-{% content-ref url="/broken/pages/l28HCGRBvHUVXZcSIrCF" %}
-[Broken link](/broken/pages/l28HCGRBvHUVXZcSIrCF)
+{% content-ref url="../../../other-features/connectors/activate-connector-on-hyperswitch/test-a-payment-with-connector.md" %}
+[Try a Payment](../../../other-features/connectors/activate-connector-on-hyperswitch/test-a-payment-with-connector.md)
 {% endcontent-ref %}

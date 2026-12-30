@@ -12,7 +12,7 @@ metaLinks:
 
 ### Overview
 
-Connectors are integrations that allow Juspay Hyperswitch to talk to external payment services such as PSPs, Acquirers, [APMs](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment/enable-alternate-payment-method-widgets), [Card vaults](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault), [3DS authentications](https://docs.hyperswitch.io/explore-hyperswitch/workflows/3ds-decision-manager), [Fraud management](https://docs.hyperswitch.io/explore-hyperswitch/workflows/fraud-and-risk-management), [Subscription](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/subscriptions), Payouts and more. They act as bridges between your Hyperswitch setup and the third-party services that move or manage money for your business.
+Connectors are integrations that allow Juspay Hyperswitch to talk to external payment services such as PSPs, Acquirers, [APMs](../../integration-guide/payment-experience/payment/enable-alternate-payment-method-widgets/README.md), [Card vaults](../../integration-guide/workflows/vault/README.md), [3DS authentications](../../integration-guide/workflows/3ds-decision-manager/README.md), [Fraud management](../../integration-guide/workflows/fraud-and-risk-management/README.md), [Subscription](../payment-orchestration/subscriptions.md), Payouts and more. They act as bridges between your Hyperswitch setup and the third-party services that move or manage money for your business.
 
 Every provider has its own APIs, authentication methods, and feature sets. Hyperswitch standardizes these differences through connectors, exposing a single unified Payments API. This means you can add, switch, or remove processors without rewriting your code—just plug in credentials and start transacting.
 
@@ -61,16 +61,16 @@ Hyperswitch supports a wide variety of connectors to manage your entire financia
 
 * Core Payments: Payment Processors, Acquirers & APMs.
 * Platforms: Payment platforms and Payouts Processors.
-* Recurring Billing: [Subscription Providers](https://docs.hyperswitch.io/explore-hyperswitch/payment-orchestration/subscriptions).
+* Recurring Billing: [Subscription Providers](../payment-orchestration/subscriptions.md).
 * Security & Risk:
-  * [Card Vaults](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault)
-  * [3DS Authentications](https://docs.hyperswitch.io/explore-hyperswitch/workflows/3ds-decision-manager)
-  * [Fraud Management](https://docs.hyperswitch.io/explore-hyperswitch/workflows/fraud-and-risk-management)
+  * [Card Vaults](../../integration-guide/workflows/vault/README.md)
+  * [3DS Authentications](../../integration-guide/workflows/3ds-decision-manager/README.md)
+  * [Fraud Management](../../integration-guide/workflows/fraud-and-risk-management/README.md)
 
 ### Quick Links
 
 | Resource                                                                                                               | Description                                                           |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [**Activate Connector**](https://docs.hyperswitch.io/explore-hyperswitch/connectors/activate-connector-on-hyperswitch) | A detailed guide on how to configure a connector and payment methods. |
+| [**Activate Connector**](activate-connector-on-hyperswitch/README.md) | A detailed guide on how to configure a connector and payment methods. |
 | [**Integrations Directory**](https://juspay.io/integrations)                                                           | Learn more about all the available connectors and payments methods.   |
 | [**Request Integration**](https://hyperswitch-io.slack.com/ssb/redirect)                                               | Don't see your processor? Raise an integration request on Slack.      |

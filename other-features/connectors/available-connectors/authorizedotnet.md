@@ -23,4 +23,4 @@ Authorize.net, a Visa solution, is a US-based payment gateway service provider, 
 3. The Authorize.net **API Login ID** and **Transaction Key** can be found in your Authorize.net dashboard under the Account section (Security settings).
 4. Choose the payment methods you want to utilize with Authorize.net by navigating to Account -> Digital Payment Solutions in the Authorize.net dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Authorize.net on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate Authorize.net on Hyperswitch control center.

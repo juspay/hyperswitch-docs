@@ -41,7 +41,7 @@ The merchant loads the **Hyperswitch Unified Checkout SDK**, which embeds the **
 
 <summary><strong>New User Payment Flow</strong></summary>
 
-* The merchant loads the [Hyperswitch Payments SDK](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment) via a [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create) request. The Hyperswitch SDK in turn loads the external vault SDK configured in the merchant account.
+* The merchant loads the [Hyperswitch Payments SDK](../../payment-experience/pay-then-vault/README.md) via a [Payments Create API](https://api-reference.hyperswitch.io/v1/payments/payments--create) request. The Hyperswitch SDK in turn loads the external vault SDK configured in the merchant account.
 * The end user enters their card details directly into the external vault SDK's secure iframe/fields.
 * The external vault SDK tokenizes the card and returns a `vault_token` along with card metadata (last four digits, card brand, expiry) to the Hyperswitch SDK.
 * The Hyperswitch SDK sends a [Payment Confirm API](https://api-reference.hyperswitch.io/v1/payments/payments--confirm) request containing the `vault_token` and card metadata to the self-hosted Hyperswitch backend.
@@ -69,7 +69,7 @@ The merchant loads the **Hyperswitch Unified Checkout SDK**, which embeds the **
 
 <summary><strong>Merchant-Initiated Transaction (MIT) Flow</strong></summary>
 
-* The merchant triggers an [MIT or Recurring transaction](https://docs.hyperswitch.io/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments) using the `payment_method_id.`
+* The merchant triggers an [MIT or Recurring transaction](../../payment-suite/payments/recurring-payments.md) using the `payment_method_id.`
 * Hyperswitch resolves the `payment_method_id` to identify the associated `psp_token` and processes the payment by sending the transaction to the corresponding PSP as a MIT
 
 </details>
@@ -169,8 +169,8 @@ To enable an external vault with your self-hosted Hyperswitch instance, follow t
 
 ### Related Documentation
 
-* [Vault — Modular Vaulting in Hyperswitch](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault)
-* [SaaS Orchestration with Third-Party Vault](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault/saas-orchestration-with-third-party-vault)
-* [Payments SDK Integration](https://docs.hyperswitch.io/explore-hyperswitch/payment-experience/payment)
-* [Recurring Payments](https://docs.hyperswitch.io/about-hyperswitch/payment-suite-1/payments-cards/recurring-payments)
+* [Vault — Modular Vaulting in Hyperswitch](README.md)
+* [SaaS Orchestration with Third-Party Vault](saas-orchestration-with-third-party-vault.md)
+* [Payments SDK Integration](../../payment-experience/pay-then-vault/README.md)
+* [Recurring Payments](../../payment-suite/payments/recurring-payments.md)
 * [PCI DSS 4.0 Compliance](https://hyperswitch.io/pci.pdf)

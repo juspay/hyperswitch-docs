@@ -54,10 +54,10 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 
@@ -134,10 +134,10 @@ curl --location 'https://sandbox.hyperswitch.io/payments' \
 --data-raw '{
     "amount": 6540,
     "currency": "USD",
-    "profile_id": <enter the relevant profile id>,
+    "profile_id": "<profile_id>",
     "customer_id": "customer123",
     "description": "Its my first payment request",
-    "return_url": "https://example.com", // 
+    "return_url": "https://example.com"
 }'
 ```
 

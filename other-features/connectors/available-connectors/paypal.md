@@ -29,4 +29,4 @@ PayPal provides a secure, open payment gateway. Merchants can choose that PayPal
 3. PayPal's **Client Secret** and **Client ID** can be found in your PayPal dashboard.
 4. Select all the payment methods you wish to use PayPal for. Ensure that this is the same as the ones configured on your PayPal dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate PayPal on Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate PayPal on Hyperswitch control center.

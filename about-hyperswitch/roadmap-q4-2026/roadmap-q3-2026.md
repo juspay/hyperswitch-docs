@@ -106,7 +106,7 @@ Decoupling the Vault UI from the SDK, enabling teams to build fully customized p
 * Barclaycard - 3DS Payments
 * PayPal - Returning customer flow
 
-[Learn more about the existing connectors supported by Hyperswitch](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+[Learn more about the existing connectors supported by Hyperswitch](https://docs.hyperswitch.io/integrations)
 
 ***
 
@@ -126,7 +126,7 @@ Introducing stronger validation and review workflows before reconciliation begin
 
 Redesigning the reconciliation experience to make day-to-day operations faster and more intuitive, with improved workflows, better exception handling, clearer navigation, and more actionable operational insights.
 
-[Learn more about existing reconciliation features](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/reconciliation)
+[Learn more about existing reconciliation features](../../other-features/payments-modules/reconciliation-product/README.md)
 
 ***
 

@@ -29,4 +29,4 @@ Billwerk+ Pay is an acquirer independent payment gateway that helps you get the 
 3. Billwerk+ Pay's **Private API Key** and **Public API Key** can be found in your Billwerk+ Pay dashboard under **Developers > API Credentials**.
 4. Select all the payment methods you wish to use Billwerk+ Pay for via Hyperswitch. Ensure that these match the ones configured on your Billwerk+ Pay dashboard under the **Configurations** tab.
 
-[Steps to activate Billwerk+ Pay on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Billwerk+ Pay on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)

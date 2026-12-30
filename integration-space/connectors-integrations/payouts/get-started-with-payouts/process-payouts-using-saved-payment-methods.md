@@ -22,7 +22,7 @@ Juspay Hyperswitch allows you to store payment method details in a secure, PCI-c
 
 ### Tokenizing Payment Methods
 
-Payment methods are persisted in the [Hyperswitch Vault](https://docs.hyperswitch.io/explore-hyperswitch/workflows/vault) through two primary entry points:
+Payment methods are persisted in the [Hyperswitch Vault](https://docs.hyperswitch.io/integration-guide/workflows/vault) through two primary entry points:
 
 * Pre-transaction storage: Create a payment method for a specific customer using the [/payment\_methods API](https://api-reference.hyperswitch.io/v1/payment-methods/paymentmethods--create). This action stores details directly in the secure locker.
 * Post-transaction storage: Details are automatically vaulted following a successful transaction if specific flags are set:
@@ -60,7 +60,7 @@ Utilize the Hyperswitch Dashboard and the specialized Postman collection to test
 
 Before implementing saved payment method workflows, ensure the following:
 
-* [Payout processors](https://docs.hyperswitch.io/explore-hyperswitch/connectors/payouts/get-started-with-payouts) are configured and active.
+* [Payout processors](README.md) are configured and active.
 * An API Key is generated in the [Developers section](https://www.google.com/search?q=/docs/dashboard/developers) of the dashboard.
 * The Merchant ID is retrieved from your [Dashboard home page](https://app.hyperswitch.io).
 

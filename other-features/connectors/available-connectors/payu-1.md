@@ -30,4 +30,4 @@ PayU is a payment service provider that allows online businesses to accept and p
 3. PayU's **API Key** and **Merchant POS ID** can be found in your PayU dashboard under My Shops.
 4. Select all the payment methods you wish to use PayU for. Ensure that this is the same as the ones configured on your PayU dashboard.
 
-[Steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate PayU on the Hyperswitch control center.
+[Steps](../activate-connector-on-hyperswitch/README.md) to activate PayU on the Hyperswitch control center.

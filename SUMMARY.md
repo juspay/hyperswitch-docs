@@ -295,6 +295,7 @@
       * [Statuses in Reconciliation](other-features/payments-modules/reconciliation-product/statuses-in-reconciliation.md)
       * [Merchant & Profile Mapping in Recon](other-features/payments-modules/reconciliation-product/merchant-and-profile-mapping-in-recon.md)
       * [Roadmap](other-features/payments-modules/reconciliation-product/roadmap.md)
+      * [API Key Guide](other-features/payments-modules/reconciliation-product/api-key-guide.md)
       * [Reconciliation User Guides](other-features/payments-modules/reconciliation-product/reconciliation-user-guides/README.md)
         * [Know your setup](other-features/payments-modules/reconciliation-product/reconciliation-user-guides/know-your-setup.md "Know Your Setup")
         * [Uploading Your Files (Pipelines)](other-features/payments-modules/reconciliation-product/reconciliation-user-guides/uploading-your-files-pipelines.md)

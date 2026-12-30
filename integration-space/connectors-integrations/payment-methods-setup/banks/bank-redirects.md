@@ -33,7 +33,7 @@ app.post("/create-payment", async (req, res) => {
       amount: 100,
       shipping: {
         address: {
-          country: "EU",
+          country: "NL",
         },
       },
     });

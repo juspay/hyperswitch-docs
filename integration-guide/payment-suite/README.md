@@ -29,7 +29,7 @@ The actual pipelines that translate the transaction (e.g., Stripe, Adyen, Worldp
 
 The secure locker for sensitive card data to enable "One-Click" recurring payments without the user re-entering details.
 
-Each Component can be handled by Hyperswitch, managed or self-deployed by your own team, or even sourced from a third-party provider e.g. Vault ([reference](https://docs.hyperswitch.io/~/revisions/wA01t1OV6BPUckMZ2Pvg/explore-hyperswitch/workflows/vault/connect-external-vaults-to-hyperswitch-orchestration))
+Each Component can be handled by Hyperswitch, managed or self-deployed by your own team, or even sourced from a third-party provider e.g. Vault ([reference](../workflows/vault/connect-external-vaults-to-hyperswitch-orchestration.md))
 
 ***
 
@@ -52,12 +52,12 @@ Choose the integration method that best aligns with your payment flow requiremen
 
 **High-level Flow:**
 
-1. Merchant will call the [/payments](https://api-reference.hyperswitch.io/v1/payments/payments--create) API and load the [Payment SDK](https://docs.hyperswitch.io/about-hyperswitch/sdk-payment-flows).
+1. Merchant will call the [/payments](https://api-reference.hyperswitch.io/v1/payments/payments--create) API and load the [Payment SDK](../../about-hyperswitch/sdk-payment-flows.md).
 2. SDK securely collects payment details.
 3. SDK triggers payment confirmation.
 4. SDK communicates with Hyperswitch backend.
 5. Hyperswitch:
-   * Applies [routing logic](https://docs.hyperswitch.io/~/revisions/iPtyU5MKxmgIsGywgRhI/explore-hyperswitch/workflows/intelligent-routing)
+   * Applies [routing logic](../workflows/intelligent-routing/README.md)
    * Sends request to configured PSP
    * Manages authorization/capture
    * Returns final payment status
@@ -86,12 +86,12 @@ Choose the integration method that best aligns with your payment flow requiremen
 
 * Option A: Process via Hyperswitch Orchestration by calling /payments API.
   * Use this option if you want Hyperswitch to:
-    * Apply [routing logic](https://docs.hyperswitch.io/~/revisions/iPtyU5MKxmgIsGywgRhI/explore-hyperswitch/workflows/intelligent-routing)
+    * Apply [routing logic](../workflows/intelligent-routing/README.md)
     * Select the optimal connector
-    * Manage [retries](https://docs.hyperswitch.io/~/revisions/iPtyU5MKxmgIsGywgRhI/explore-hyperswitch/workflows/smart-retries) and failover
+    * Manage [retries](../workflows/smart-retries/README.md) and failover
     * Handle authorization and capture lifecycle
   * This is the recommended model for merchants adopting Hyperswitch orchestration.
-* Option B: Process via Proxy API by calling [/proxy](https://docs.hyperswitch.io/~/revisions/wbGQKlHTQ8NT2yPUGcD2/about-hyperswitch/payment-suite-1/payment-method-card/proxy) API.
+* Option B: Process via Proxy API by calling [/proxy](payment-method-card/proxy.md) API.
   * Use this option if:
     * You do not want to change your existing PSP integration immediately
     * You want Hyperswitch to act as a passthrough layer

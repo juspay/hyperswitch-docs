@@ -60,7 +60,7 @@ CyberSource connects to Hyperswitch as a `PaymentGateway` connector using `Signa
 3. CyberSource API credentials — **API Key**, **Secret Key**, and **Merchant ID** — are found in your CyberSource dashboard.
 4. Select all payment methods you wish to use CyberSource for. Ensure these match the ones configured in your CyberSource dashboard.
 
-[Steps to activate CyberSource on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate CyberSource on the Hyperswitch control center](../../activate-connector-on-hyperswitch/README.md)
 
 ***
 

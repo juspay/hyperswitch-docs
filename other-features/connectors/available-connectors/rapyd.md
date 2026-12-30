@@ -28,4 +28,4 @@ Rapyd allows businesses to accept and send payments to any business or consumer 
 3. The Rapyd **Access Key** and **API Secret** can be found in your Rapyd dashboard under **Developers** > **Access & Secret Keys**.
 4. Select all the payment methods you wish to use Rapyd for. Ensure that these match the ones configured on your Rapyd dashboard.
 
-Follow these [steps](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch) to activate Rapyd on the Hyperswitch control center.
+Follow these [steps](../activate-connector-on-hyperswitch/README.md) to activate Rapyd on the Hyperswitch control center.

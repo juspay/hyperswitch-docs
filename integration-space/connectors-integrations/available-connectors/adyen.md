@@ -142,7 +142,7 @@ Adyen recognizes 34 named webhook event codes. Four are active only when payout 
 | `PAYOUT_EXPIRE` | `PayoutExpire` | Payout expires when payout support is enabled. |
 | `PAYOUT_REVERSED` | `PayoutReversed` | Payout is reversed when payout support is enabled. |
 
-Hyperswitch verifies each webhook by calculating an HMAC-SHA256 signature over the notification fields and comparing it with the supplied HMAC signature from `additional_data.hmac_signature`. In the Adyen dashboard, copy the key from **Developers → Webhooks → your webhook → HMAC key**, then configure it in your connector webhook settings. See [Adyen HMAC documentation](https://docs.adyen.com/development-resources/webhooks/verify-hmac-signatures/#enable-hmac-signatures) for setup steps and [`verify_webhook_source()`](https://github.com/juspay/hyperswitch/blob/f35edab780c97dd12efdd366246ff3f7fbc0e940/crates/hyperswitch_connectors/src/connectors/adyen.rs#L2061-L2097) for the implementation.
+Hyperswitch verifies each webhook by calculating an HMAC-SHA256 signature over the notification fields and comparing it with the supplied HMAC signature from `additional_data.hmac_signature`. In the Adyen dashboard, copy the key from **Developers → Webhooks → your webhook → HMAC key**, then configure it in your connector webhook settings. See [Adyen HMAC documentation](https://docs.adyen.com/development-resources/webhooks/secure-webhooks/verify-hmac-signatures) for setup steps and [`verify_webhook_source()`](https://github.com/juspay/hyperswitch/blob/f35edab780c97dd12efdd366246ff3f7fbc0e940/crates/hyperswitch_connectors/src/connectors/adyen.rs#L2061-L2097) for the implementation.
 
 ---
 
@@ -159,7 +159,7 @@ Hyperswitch verifies each webhook by calculating an HMAC-SHA256 signature over t
 7. Select all payment methods you wish to use Adyen for. Ensure these match the ones configured in your Adyen dashboard under **Settings → Payment methods**.
 8. Navigate to **Developers → Webhooks** in your Adyen dashboard and create a new standard webhook.
 
-[Steps to activate Adyen on the Hyperswitch control center](https://docs.hyperswitch.io/hyperswitch-cloud/connectors/activate-connector-on-hyperswitch)
+[Steps to activate Adyen on the Hyperswitch control center](../activate-connector-on-hyperswitch/README.md)
 
 ---
 
@@ -190,4 +190,4 @@ Symptom: Sofort payments fail or are unavailable. Fix: Adyen has discontinued So
 
 ---
 
-Connector implementation: `crates/hyperswitch_connectors/src/connectors/adyen.rs`. For Adyen for Platforms (marketplace payouts), see the separate [Adyen for Platforms](adyen-for-platforms.md) page.
+Connector implementation: `crates/hyperswitch_connectors/src/connectors/adyen.rs`.

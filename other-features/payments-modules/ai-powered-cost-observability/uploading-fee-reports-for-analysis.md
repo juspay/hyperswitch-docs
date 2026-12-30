@@ -82,4 +82,4 @@ By integrating Juspay Hyperswitch's reconciliation module, businesses can:
 
 4. The merchant will be granted **Merchant admin** access to the Reconciliation dashboard and will have the ability to add their internal team members as **Users** with customisable permissions from the Admin tab.
 
-[Know more about Juspay Hyperswitch Reconciliation module and how to use it](../../../explore-hyperswitch/payments-modules/ai-powered-cost-observability/getting-started-with-recon.md).
+[Know more about Juspay Hyperswitch Reconciliation module and how to use it](../reconciliation-product/README.md).

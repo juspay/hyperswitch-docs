@@ -70,7 +70,7 @@ There are a lot of problems to be solved in payments, but our majority of our cu
 * Loonio: Manual capture support
 * Gigadat: Manual capture support
 
-[Learn more about the existing connectors supported in Hyperswitch here.](https://docs.hyperswitch.io/explore-hyperswitch/connectors)
+[Learn more about the existing connectors supported in Hyperswitch here.](https://docs.hyperswitch.io/integrations)
 
 ### Reducing payment operations
 
@@ -81,7 +81,7 @@ There are a lot of problems to be solved in payments, but our majority of our cu
 * **Manual corrections** will enable merchants to fix recon mismatches with an audit trail.
 * **SFTP support** for fetching settlement files for Adyen, Amex
 
-[Learn more about the existing Reconciliation features and workflows here](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/reconciliation).
+[Learn more about the existing Reconciliation features and workflows here](../../other-features/payments-modules/reconciliation-product/README.md).
 
 ### Reliability & Systems
 
@@ -93,7 +93,7 @@ There are a lot of problems to be solved in payments, but our majority of our cu
 
 **Agentic interface for juspay hyperswitch**: Deploying and running Juspay hyperswitch Enterprise Edition is bound to become easier with a Specialized Agentic Interface to explore, trace, analyse. We will be launching a beta version supporting Bring-your-own-LLM support.
 
-[Learn more about the existing Revenue Recovery features and workflows here.](https://docs.hyperswitch.io/about-hyperswitch/payments-modules/revenue-recovery)
+[Learn more about the existing Revenue Recovery features and workflows here.](../../other-features/payments-modules/revenue-recovery/README.md)
 
 **Want to contribute to the roadmap?**
 

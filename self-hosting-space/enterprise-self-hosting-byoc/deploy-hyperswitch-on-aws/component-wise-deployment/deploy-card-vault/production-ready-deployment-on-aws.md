@@ -92,7 +92,7 @@ chmod 400 locker-jump.pem
 ssh -i locker-jump.pem ec2-user@$JUMP_SERVER_ID
 ```
 
-* Use the custodian keys to activate the locker (You can find the cURLs [here](https://api-reference.hyperswitch.io/api-reference/key-custodian/unlock-the-locker)) These cURLs are also displayed at the end of the script.
+* Use the custodian keys to activate the locker (You can find the cURLs [here](https://api-reference.hyperswitch.io/locker-api-reference/key-custodian/unlock-the-locker)) These cURLs are also displayed at the end of the script.
 * The locker\_public key and the tenant\_private key to use the locker with your application (Juspay Hyperswitch or otherwise) would be generated and available in the Parameter Store. **Use the commands provided to fetch them.**
 
 ```bash
@@ -123,7 +123,7 @@ To start using it with Juspay Hyperswitch update the following environment varia
 ```bash
 ROUTER__LOCKER__HOST= # add the ip address of the ec2 instance created
 ROUTER__JWEKEY__VAULT_ENCRYPTION_KEY= # add the JWE public key of locker generated above
-ROUTER__JWEKEY__VAULT_PUBLIC_KEY= # add the JWE private key of tenant generated above
+ROUTER__JWEKEY__VAULT_PRIVATE_KEY= # add the JWE private key of tenant generated above
 ```
 
 ### Next step:

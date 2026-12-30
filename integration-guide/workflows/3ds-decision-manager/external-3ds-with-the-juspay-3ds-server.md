@@ -560,3 +560,16 @@ async function confirmFinalStatus(paymentId, clientSecret) {
 
 * **Test OTP:** on the challenge page, choose any of the answers offered in the multiple-choice prompt.
 * **Test card:** `2221008123677736`. This card is specific to Nuvei as the authorizing processor.
+
+### Self-hosted deployments
+
+If you self-host Hyperswitch, your deployment must connect to the Hyperswitch authentication service. Get its base URL and an API key from the Hyperswitch team, then:
+
+1.  Add the service to your router configuration:
+
+    ```toml
+    [micro_services.authentication_service]
+    base_url = "<authentication service base url>"
+    api_key = "<authentication service api key>"
+    ```
+2. In Superposition, set `system.should_enable_authentication_service` to `true` for your organization or merchant. An organization-level value takes precedence over a merchant-level one.

@@ -19,7 +19,7 @@ Use this guide to integrate Juspay Hyperswitch SDK to your Flutter app.
 * [Android Gradle Plugin](https://developer.android.com/studio/releases/gradle-plugin) 8.5+
 * [Gradle](https://gradle.org/releases/) 8.8+
 * [AndroidX](https://developer.android.com/jetpack/androidx/)
-* iOS 13.0 and above
+* iOS 15.1 and above
 * CocoaPods
 * npm
 
@@ -58,7 +58,7 @@ This command configures the necessary Flutter plugins for your project using the
 
 #### 3.1 Initialize the Hyperswitch SDK
 
-Initialize `Hyper` onto your app with your publishable key with the `Hyper` constructor. To get a Publishable Key please find it [here](https://app.hyperswitch.io/developers).
+Initialize `Hyper` onto your app with your publishable key with the `Hyper` constructor. To get a Publishable Key please find it [here](https://app.hyperswitch.io/dashboard/developer-api-keys).
 
 ```dart
 import 'package:flutter_hyperswitch/flutter_hyperswitch.dart';

@@ -467,8 +467,7 @@ visaCheckout.trackEvent({
 For additional support:
 
 * Contact Visa support team at support@visa.com
-* Visit our developer portal at https://developer.visa.com
-* Join our developer community at https://community.visa.com
+* Visit the [Visa Developer portal](https://developer.visa.com)
 
 ### Documentation
 

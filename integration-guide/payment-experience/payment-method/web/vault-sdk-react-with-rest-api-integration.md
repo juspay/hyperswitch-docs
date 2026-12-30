@@ -48,7 +48,7 @@ const app = express();
 app.post(`/create-payment-methods-session`, async (req, res) => {
   try {
     const response = await fetch(
-      `https://sandbox.hyperswitch.io/v1/payment-methods-session`,
+      `https://sandbox.hyperswitch.io/v1/payment-method-sessions`,
       {
         method: "POST",
         headers: {

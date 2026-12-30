@@ -107,7 +107,7 @@ Configure your self-hosted Hyperswitch backend to connect to the SaaS Hyperswitc
 2. Configure your API key and Profile ID in the orchestration layer
 3. Test the connection by creating a test payment method token
 
-For detailed self-hosting setup instructions, refer to the [Self-Hosting Guide](../../../self-hosting-space/hyperswitch-open-source/).
+For detailed self-hosting setup instructions, refer to the [Self-Hosting Guide](https://docs.hyperswitch.io/self-hosting).
 
 ## Key Concepts
 
@@ -150,14 +150,14 @@ This deployment model is ideal for:
 
 ## Next Steps
 
-1. [Set up your self-hosted Hyperswitch orchestration](../../../self-hosting-space/hyperswitch-open-source/)
+1. [Set up your self-hosted Hyperswitch orchestration](https://docs.hyperswitch.io/self-hosting)
 2. [Configure vault integration](configuration.md) with SaaS Hyperswitch Vault
 3. [Integrate the Hyperswitch SDK](../../payment-experience/payment/) for payment collection
 4. [Set up webhooks](../../webhooks.md) for payment notifications
 
 ## Related Documentation
 
-- [Self-Hosting Guide](../../../self-hosting-space/hyperswitch-open-source/)
+- [Self-Hosting Guide](https://docs.hyperswitch.io/self-hosting)
 - [Vault SDK Integration](sdk-integration.md)
 - [Server-to-Server Tokenization](server-to-server-vault-tokenization.md)
 - [Recurring Payments](../../payment-suite/payments/recurring-payments.md)

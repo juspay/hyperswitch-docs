@@ -12,7 +12,7 @@ metaLinks:
 The Juspay Hyperswitch Payment Methods Management SDK provides a secure solution for merchants to handle and store payment information without the burden of PCI DSS compliance requirements. By leveraging Hyperswitch's Vault service, merchants can securely store customer payment methods (credit cards, digital wallets, etc.) while minimizing their exposure to sensitive payment data.
 
 {% hint style="info" %}
-**Full SDK reference:** This page provides a quick-start guide. For the complete React + JS integration walkthrough (including `confirmTokenization`, error handling, and appearance customization), see [Vault SDK Integration](../../../workflows/vault/sdk-integration.md).
+**Full SDK reference:** This page provides a quick-start guide. For the complete React + JS integration walkthrough (including `confirmTokenization`, error handling, and appearance customization), see [Vault SDK Integration](../../workflows/vault/sdk-integration.md).
 {% endhint %}
 
 ### Key Features
@@ -26,7 +26,7 @@ The Juspay Hyperswitch Payment Methods Management SDK provides a secure solution
 
 ### Prerequisites
 
-Before integrating, generate your **Vault API Key** and note your **Profile ID**. See [Vault Configuration](../../../workflows/vault/configuration.md).
+Before integrating, generate your **Vault API Key** and note your **Profile ID**. See [Vault Configuration](../../workflows/vault/configuration.md).
 
 ### Integration Guide
 
@@ -36,7 +36,7 @@ First, you'll need to set up your server to create payment method sessions, whic
 
 **Obtaining Your API Keys**
 
-* Get your API key from the [Hyperswitch dashboard](https://app.hyperswitch.io/developers?tabIndex=1) under Developers -> API Keys section. You'll need both your API key and profile ID for server and client integration.
+* Get your API key from the [Hyperswitch dashboard](https://app.hyperswitch.io/dashboard/developer-api-keys) under Developers -> API Keys section. You'll need both your API key and profile ID for server and client integration.
 
 **Creating a Payment Methods Session Endpoint**
 
@@ -83,7 +83,7 @@ app.post("/create-payment-method-session", async (req, res) => {
 });
 ```
 
-> **Note**: Replace `YOUR_PROFILE_ID` and `YOUR_API_KEY` with your actual credentials. See [Vault Configuration](../../../workflows/vault/configuration.md).
+> **Note**: Replace `YOUR_PROFILE_ID` and `YOUR_API_KEY` with your actual credentials. See [Vault Configuration](../../workflows/vault/configuration.md).
 
 API reference: [Payment Method Session — Create](https://api-reference.hyperswitch.io/v2/payment-method-session/payment-method-session--create-v1)
 
