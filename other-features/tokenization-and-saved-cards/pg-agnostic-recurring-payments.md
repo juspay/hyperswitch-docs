@@ -32,55 +32,31 @@ For example, you can save a card with Checkout.com and charge it later through A
 
 #### Charge a saved card through another processor
 
+Before you start, enable PG agnostic MITs on the profile (see [How to enable PG agnostic MITs?](#how-to-enable-pg-agnostic-mits)). The first processor must also return a network transaction ID for the saved card.
+
 1. Save the card on the first payment. Send `customer_id`, `"setup_future_usage": "off_session"` and `customer_acceptance`. Store the `payment_method_id` from the response.
-2. Choose the processor for the later charge. Either activate a [routing rule](../../integration-guide/workflows/intelligent-routing/rule-based-routing.md#create-and-activate-a-rule-with-the-v1-api) for the second processor, or send `routing` in the charge with both `connector` and `merchant_connector_id`.
+2. Choose the processor for the later charge. Either activate a [routing configuration](../../integration-guide/workflows/intelligent-routing/README.md#create-and-activate-a-payment-routing-config-with-the-v1-api) for the second processor, or send `routing` in the charge with both `connector` and `merchant_connector_id`.
 3. Charge the saved card.
 
-```bash
-curl --request POST \
-  --url https://sandbox.hyperswitch.io/payments \
-  --header 'Content-Type: application/json' \
-  --header 'api-key: <your_secret_key>' \
-  --data '{
-    "amount": 10000,
-    "currency": "USD",
-    "confirm": true,
-    "customer_id": "cus_123",
-    "off_session": true,
-    "recurring_details": { "type": "payment_method_id", "data": "pm_..." }
-  }'
-```
-
-4. Check `connector` in the response. It names the processor that took the payment. A `routing` object without `merchant_connector_id` is accepted and has no effect, so the payment can go to the first processor and still return `succeeded`.
+   ```bash
+   curl --request POST \
+     --url https://sandbox.hyperswitch.io/payments \
+     --header 'Content-Type: application/json' \
+     --header 'api-key: <your_secret_key>' \
+     --data '{
+       "amount": 10000,
+       "currency": "USD",
+       "confirm": true,
+       "customer_id": "cus_123",
+       "off_session": true,
+       "recurring_details": { "type": "payment_method_id", "data": "pm_..." }
+     }'
+   ```
+4. Check `connector` in the response. It names the processor that took the payment. If you send `routing` without `merchant_connector_id`, the payment goes to the profile's default fallback processor instead, which can be the first processor, and still returns `succeeded`.
 
 #### Charge a card with a network transaction ID from another processor
 
-Use this when the card is not saved in Hyperswitch and you hold the card details and the network transaction ID from your earlier processor.
-
-```bash
-curl --request POST \
-  --url https://sandbox.hyperswitch.io/payments \
-  --header 'Content-Type: application/json' \
-  --header 'api-key: <your_secret_key>' \
-  --data '{
-    "amount": 10000,
-    "currency": "USD",
-    "confirm": true,
-    "off_session": true,
-    "payment_method": "card",
-    "payment_method_type": "credit",
-    "recurring_details": {
-      "type": "network_transaction_id_and_card_details",
-      "data": {
-        "card_number": "4242424242424242",
-        "card_exp_month": "10",
-        "card_exp_year": "30",
-        "card_holder_name": "Jo Doe",
-        "network_transaction_id": "<network_transaction_id>"
-      }
-    }
-  }'
-```
+Use this when the card is not saved in Hyperswitch and you hold the card details and the network transaction ID from your earlier processor. See [Processing MIT payments without a saved payment method](../../integration-guide/payment-suite/payments/save-a-payment-method/README.md#processing-mit-payments-without-a-saved-payment-method) for the request body.
 
 `"payment_method": "card"` is required at the top level of this request. Without it the server answers `400` `IR_39` with `No eligible connector was found for the current payment method configuration`, even when a supporting processor is connected. The card details go inside `recurring_details.data`, not in `payment_method_data`.
 

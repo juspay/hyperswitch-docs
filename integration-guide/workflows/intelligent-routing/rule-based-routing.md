@@ -115,44 +115,11 @@ Activating a different configuration replaces the currently active configuration
 
 <figure><img src="../../../.gitbook/assets/decision-engine-rule-based-active.png" alt="Rule-Based list showing USD card routing marked Active, with Stripe as its destination and a Rule activated successfully confirmation."><figcaption><p>Confirm that your configuration is Active and review its conditions and destination processor.</p></figcaption></figure>
 
-### Create And Activate A Rule With The v1 API
+### Choose The Processor For One Payment
 
-This example sends all card payments to one processor. Send your secret key in the `api-key` header of each request.
+To create and activate a routing configuration with the API instead of the dashboard, see [Create and activate a payment routing config with the v1 API](README.md#create-and-activate-a-payment-routing-config-with-the-v1-api).
 
-1. Find your `profile_id` and the processor's `merchant_connector_id`. Both `profile_id` and `merchant_id` are in every payment response. To list the processors connected to your account, send `GET /account/{merchant_id}/connectors`.
-2. Create the rule. `profile_id` is required. Without it the server answers `400` `IR_04` with `Missing required param: profile_id`.
-
-```bash
-curl --request POST \
-  --url https://sandbox.hyperswitch.io/routing \
-  --header 'Content-Type: application/json' \
-  --header 'api-key: <your_secret_key>' \
-  --data '{
-    "name": "cards_to_authorizedotnet",
-    "description": "Send all card payments to Authorize.net",
-    "profile_id": "pro_...",
-    "algorithm": {
-      "type": "priority",
-      "data": [
-        { "connector": "authorizedotnet", "merchant_connector_id": "mca_..." }
-      ]
-    }
-  }'
-```
-
-3. Activate it. A new rule does nothing until it is activated. Use the `id` from the create response and send an empty JSON object.
-
-```bash
-curl --request POST \
-  --url https://sandbox.hyperswitch.io/routing/{routing_algorithm_id}/activate \
-  --header 'Content-Type: application/json' \
-  --header 'api-key: <your_secret_key>' \
-  --data '{}'
-```
-
-4. Check that it worked. Create a payment and read `connector` in the response. It names the processor that took the payment. `GET /routing/active` shows the active rule.
-
-To choose the processor for a single payment without changing the rule, send `routing` in `POST /payments` with both the processor name and its `merchant_connector_id`.
+To choose the processor for a single payment without changing the active configuration, send `routing` in `POST /payments` with both the processor name and its `merchant_connector_id`.
 
 ```json
 "routing": {
@@ -161,7 +128,7 @@ To choose the processor for a single payment without changing the rule, send `ro
 }
 ```
 
-If `merchant_connector_id` is missing, the server accepts the request and routes the payment by the active rule instead. Always check `connector` in the response.
+If `merchant_connector_id` is missing, the server still accepts the request, but the payment doesn't follow your active configuration either: it goes to the profile's default fallback processor. Check `connector` in the response to see which processor took the payment.
 
 ### Example Payment Outcomes
 
